@@ -26,7 +26,7 @@
       background: var(--bg);
       color: var(--dark);
       line-height: 1.5;
-      padding-bottom: 76px;
+      padding-bottom: 78px;
     }
 
     .container {
@@ -41,7 +41,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -87,7 +87,6 @@
       font-weight: 800;
       color: var(--green-dark);
       line-height: 1.1;
-      letter-spacing: -0.3px;
     }
     .brand-text span {
       display: block;
@@ -108,13 +107,13 @@
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      transition: 0.2s;
+      -webkit-tap-highlight-color: transparent;
     }
     .lang-btn.active {
       background: var(--green);
@@ -123,14 +122,12 @@
     }
 
     /* Hero */
-    .hero {
-      padding: 28px 0 24px;
-    }
+    .hero { padding: 24px 0 20px; }
     .hero-card {
       background: linear-gradient(135deg, #15803d 0%, #16a34a 60%, #22c55e 100%);
       color: var(--white);
       border-radius: 24px;
-      padding: 28px 22px;
+      padding: 26px 20px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 14px 30px rgba(22, 163, 74, 0.22);
@@ -138,12 +135,12 @@
     .hero-card::after {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
       background: rgba(249, 115, 22, 0.22);
-      right: -70px;
-      top: -70px;
+      right: -60px;
+      top: -60px;
       pointer-events: none;
     }
     .badge {
@@ -156,14 +153,14 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(26px, 5vw, 40px);
+      font-size: clamp(24px, 5vw, 38px);
       line-height: 1.15;
       font-weight: 800;
       margin-bottom: 12px;
-      max-width: 650px;
+      max-width: 640px;
       position: relative;
       z-index: 1;
     }
@@ -171,7 +168,7 @@
       font-size: 15px;
       opacity: 0.94;
       max-width: 560px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       position: relative;
       z-index: 1;
     }
@@ -187,14 +184,13 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
+      padding: 13px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
     }
     .btn:active { transform: scale(0.98); }
     .btn-orange {
@@ -202,66 +198,44 @@
       color: var(--white);
       box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
     }
-    .btn-white {
-      background: var(--white);
-      color: var(--green-dark);
-    }
+    .btn-white { background: var(--white); color: var(--green-dark); }
     .btn-outline {
       background: var(--green-soft);
       color: var(--green-dark);
       border: 1px solid #bbf7d0;
     }
 
-    /* Quick stats */
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .stat-box {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 12px;
+      padding: 13px 10px;
       text-align: center;
     }
     .stat-box strong {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--green-dark);
       font-weight: 800;
     }
-    .stat-box span {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .stat-box span { font-size: 12px; color: var(--muted); }
 
     /* Sections */
-    section { padding: 24px 0; }
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .sec-head h2 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-    .sec-head p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    section { padding: 22px 0; }
+    .sec-head { margin-bottom: 14px; }
+    .sec-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 3px; }
 
     /* Promos */
     .promo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
     }
     .promo-card {
@@ -273,7 +247,6 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      position: relative;
     }
     .promo-tag {
       display: inline-block;
@@ -285,8 +258,8 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .promo-card h3 { font-size: 17px; font-weight: 700; }
-    .promo-card p { font-size: 13px; color: var(--muted); }
+    .promo-card h3 { font-size: 17px; font-weight: 700; margin-top: 6px; }
+    .promo-card p { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .promo-price {
       display: flex;
       align-items: baseline;
@@ -294,10 +267,10 @@
       padding-top: 8px;
       border-top: 1px dashed var(--border);
     }
-    .promo-price strong { font-size: 20px; color: var(--green-dark); }
+    .promo-price strong { font-size: 19px; color: var(--green-dark); }
     .promo-price s { font-size: 13px; color: #9ca3af; }
 
-    /* Categories */
+    /* Photo Category Cards */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -309,25 +282,183 @@
     .cat-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+      padding: 0;
+      font-family: inherit;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
-    .cat-emoji {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--green-soft);
+    .cat-card:active { transform: scale(0.98); }
+    .cat-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .cat-img-wrap {
+      width: 100%;
+      height: 125px;
+      background: linear-gradient(135deg, #dcfce7, #ffedd5);
+      position: relative;
+      overflow: hidden;
+    }
+    .cat-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cat-count {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(17, 24, 39, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .cat-body {
+      padding: 12px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 6px;
+    }
+    .cat-body strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--dark);
+    }
+    .cat-body span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .cat-open-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-top: 4px;
+    }
+
+    /* Product Modal Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
       justify-content: center;
-      font-size: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.22s ease-out;
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(35px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-hero {
+      position: relative;
+      height: 155px;
+      background: #15803d;
       flex-shrink: 0;
     }
-    .cat-card strong { display: block; font-size: 15px; }
-    .cat-card span { display: block; font-size: 12px; color: var(--muted); }
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .modal-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.15));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px 18px;
+      color: #fff;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.92);
+      color: var(--dark);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-list {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .product-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+    }
+    .product-info strong { display: block; font-size: 14px; color: var(--dark); }
+    .product-info span { font-size: 12px; color: var(--muted); }
+    .product-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .product-price {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+    .wa-mini {
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
 
     /* Payments */
     .pay-banner {
@@ -339,7 +470,7 @@
     .pay-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
+      gap: 10px;
       margin-top: 14px;
     }
     .pay-item {
@@ -347,7 +478,7 @@
       align-items: center;
       gap: 12px;
       background: var(--bg);
-      padding: 14px;
+      padding: 13px;
       border-radius: 14px;
     }
     .pay-icon {
@@ -355,7 +486,6 @@
       height: 40px;
       border-radius: 10px;
       background: var(--orange-soft);
-      color: var(--orange);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -379,7 +509,7 @@
     .search-input:focus { border-color: var(--green); }
     .branch-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
     }
     .branch-card {
@@ -392,7 +522,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .branch-card h3 { font-size: 16px; font-weight: 700; }
+    .branch-card h3 { font-size: 15px; font-weight: 700; }
     .branch-meta { font-size: 13px; color: var(--muted); }
     .branch-card a {
       align-self: flex-start;
@@ -405,12 +535,12 @@
       border-radius: 8px;
     }
 
-    /* Form */
+    /* Contact Form */
     .contact-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
@@ -431,12 +561,7 @@
       text-decoration: none;
     }
     .form-group { margin-bottom: 12px; }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 12px 14px;
@@ -447,23 +572,21 @@
       background: var(--bg);
     }
 
-    /* Footer */
     footer {
       text-align: center;
-      padding: 24px 16px;
+      padding: 22px 16px;
       color: var(--muted);
       font-size: 13px;
       border-top: 1px solid var(--border);
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    /* Mobile bottom bar */
     .mobile-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 10px 14px;
@@ -493,27 +616,26 @@
       </div>
       <div class="brand-text">
         <strong>Дастрас</strong>
-        <span data-i18n="brand_sub">Мағозаи хӯрокворӣ</span>
+        <span data-i18n="brand_sub">Сеть супермаркетов</span>
       </div>
     </a>
 
     <div class="lang-switch" role="group" aria-label="Language">
-      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
-      <button class="lang-btn" id="btn-tj" onclick="setLang('tj')">TJ</button>
+      <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+      <button type="button" class="lang-btn" id="btn-tj">TJ</button>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <!-- HERO -->
   <section class="hero">
     <div class="hero-card">
       <div class="badge">🕒 <span data-i18n="hero_badge">Ежедневно 07:00–23:00 • Душанбе</span></div>
       <h1 data-i18n="hero_title">Свежие продукты рядом с домом по доступным ценам</h1>
       <p data-i18n="hero_desc">Сеть супермаркетов «Дастрас» — ежедневные поставки свежих овощей, молочной продукции, выпечки и товаров для дома в удобных локациях Душанбе.</p>
       <div class="hero-actions">
-        <a href="#branches" class="btn btn-orange" data-i18n="btn_branches">Найти ближайший филиал</a>
-        <a href="tel:+992985556060" class="btn btn-white" data-i18n="btn_call">📞 Позвонить</a>
+        <a href="#categories" class="btn btn-orange" data-i18n="btn_catalog">Смотреть отделы</a>
+        <a href="#branches" class="btn btn-white" data-i18n="btn_branches">Наши филиалы</a>
       </div>
     </div>
 
@@ -533,15 +655,11 @@
     </div>
   </section>
 
-  <!-- PROMOS -->
   <section id="promos">
     <div class="sec-head">
-      <div>
-        <h2 data-i18n="promo_title">Выгодные предложения недели</h2>
-        <p data-i18n="promo_sub">Регулярные скидки на популярные продукты во всех магазинах сети</p>
-      </div>
+      <h2 data-i18n="promo_title">Выгодные предложения недели</h2>
+      <p data-i18n="promo_sub">Регулярные скидки на популярные продукты во всех магазинах сети</p>
     </div>
-
     <div class="promo-grid">
       <div class="promo-card">
         <div>
@@ -551,10 +669,9 @@
         </div>
         <div class="promo-price">
           <strong data-i18n="p1_price">от 8 сомони</strong>
-          <s>12 сомони</s>
+          <s>12</s>
         </div>
       </div>
-
       <div class="promo-card">
         <div>
           <span class="promo-tag">-15%</span>
@@ -563,10 +680,9 @@
         </div>
         <div class="promo-price">
           <strong data-i18n="p2_price">от 11 сомони</strong>
-          <s>13 сомони</s>
+          <s>13</s>
         </div>
       </div>
-
       <div class="promo-card">
         <div>
           <span class="promo-tag" data-i18n="tag_hit">Хит недели</span>
@@ -580,26 +696,14 @@
     </div>
   </section>
 
-  <!-- CATEGORIES -->
   <section id="categories">
     <div class="sec-head">
-      <div>
-        <h2 data-i18n="cat_title">Отделы супермаркета</h2>
-        <p data-i18n="cat_sub">Всё необходимое для семьи за один визит</p>
-      </div>
+      <h2 data-i18n="cat_title">Отделы супермаркета</h2>
+      <p data-i18n="cat_sub">Нажмите на любой отдел, чтобы открыть популярные товары и цены</p>
     </div>
-
-    <div class="cat-grid">
-      <div class="cat-card"><div class="cat-emoji">🥬</div><div><strong data-i18n="c1">Овощи и фрукты</strong><span data-i18n="c1_s">Свежий отбор каждый день</span></div></div>
-      <div class="cat-card"><div class="cat-emoji">🥛</div><div><strong data-i18n="c2">Молочный отдел</strong><span data-i18n="c2_s">Молоко, сыры, йогурты</span></div></div>
-      <div class="cat-card"><div class="cat-emoji">🥖</div><div><strong data-i18n="c3">Хлеб и выпечка</strong><span data-i18n="c3_s">Свежая лепёшка и сладости</span></div></div>
-      <div class="cat-card"><div class="cat-emoji">🥩</div><div><strong data-i18n="c4">Мясо и колбасы</strong><span data-i18n="c4_s">Сертифицированный халяль</span></div></div>
-      <div class="cat-card"><div class="cat-emoji">🧃</div><div><strong data-i18n="c5">Напитки и бакалея</strong><span data-i18n="c5_s">Чай, кофе, крупы, соки</span></div></div>
-      <div class="cat-card"><div class="cat-emoji">🧴</div><div><strong data-i18n="c6">Товары для дома</strong><span data-i18n="c6_s">Бытовая химия и гигиена</span></div></div>
-    </div>
+    <div class="cat-grid" id="catGrid"></div>
   </section>
 
-  <!-- PAYMENTS -->
   <section>
     <div class="pay-banner">
       <h2 style="font-size:20px;font-weight:800;" data-i18n="pay_title">Удобные способы оплаты</h2>
@@ -616,53 +720,4 @@
         <div class="pay-item">
           <div class="pay-icon">💳</div>
           <div><strong data-i18n="pm3">Электронные кошельки</strong><span data-i18n="pm3_s">Поддержка популярных сервисов</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BRANCHES -->
-  <section id="branches">
-    <div class="sec-head">
-      <div>
-        <h2 data-i18n="br_title">Наши филиалы в Душанбе</h2>
-        <p data-i18n="br_sub">Выберите ближайший магазин «Дастрас» и постройте маршрут</p>
-      </div>
-    </div>
-
-    <input type="text" id="branchSearch" class="search-input" placeholder="Поиск по улице или ориентиру..." oninput="filterBranches()">
-    <div class="branch-grid" id="branchList"></div>
-  </section>
-
-  <!-- CONTACT & B2B -->
-  <section id="contact">
-    <div class="contact-card">
-      <div>
-        <h2 style="font-size:22px;font-weight:800;" data-i18n="ct_title">Контакты и сотрудничество</h2>
-        <p style="font-size:14px;color:var(--muted);margin-top:6px;" data-i18n="ct_desc">По вопросам наличия товаров, предложений от поставщиков и трудоустройства свяжитесь с нами по телефону или в WhatsApp.</p>
-
-        <div class="phone-list">
-          <a class="phone-link" href="tel:+992985556060">📞 +992 985 55 60 60</a>
-          <a class="phone-link" href="tel:+992984556060">📞 +992 984 55 60 60</a>
-        </div>
-        <p style="font-size:13px;color:var(--muted);margin-top:14px;" data-i18n="ct_hours">Режим работы магазинов: ежедневно с 07:00 до 23:00.</p>
-      </div>
-
-      <form onsubmit="sendWhatsApp(event)">
-        <div class="form-group">
-          <label data-i18n="f_topic">Тема обращения</label>
-          <select id="waTopic">
-            <option value="Вопрос покупателя" data-i18n="opt_buyer">Вопрос покупателя</option>
-            <option value="Сотрудничество / Поставщик" data-i18n="opt_supplier">Предложение от поставщика</option>
-            <option value="Вакансия / Работа в Дастрас" data-i18n="opt_job">Работа в сети «Дастрас»</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label data-i18n="f_name">Ваше имя</label>
-          <input type="text" id="waName" required placeholder="Рустам">
-        </div>
-        <div class="form-group">
-          <label data-i18n="f_msg">Сообщение</label>
-          <textarea id="waMsg" rows="3" required placeholder="Напишите ваш вопрос или предложение..."></textarea>
-        </div>
-        <button type="submit"
+       
