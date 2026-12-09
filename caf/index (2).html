@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAF — Кафе в Душанбе | Меню, доставка и бронь столиков</title>
+  <style>
+    :root {
+      --bg: #11110f;
+      --surface: #1b1a17;
+      --surface-2: #24231e;
+      --border: #2f2d27;
+      --gold: #f5c842;
+      --gold-dark: #d9a81e;
+      --gold-soft: rgba(245, 200, 66, 0.14);
+      --text: #f7f5f0;
+      --muted: #a39f93;
+      --green: #22c55e;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 17, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #1a1916;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cart-header-btn.has-items {
+      background: var(--gold);
+      color: #11110f;
+      border-color: var(--gold);
+    }
+    .cart-badge {
+      background: var(--gold);
+      color: #11110f;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-header-btn.has-items .cart-badge {
+      background: #11110f;
+      color: var(--gold);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #11110f;
+    }
+
+    /* Hero */
+    .hero { padding: 20px 0 18px; }
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 330px;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid var(--border);
+      background: #1a1916;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 28px 20px 24px;
+      background: linear-gradient(to top, rgba(17,17,15,0.96) 15%, rgba(17,17,15,0.55) 65%, rgba(17,17,15,0.2) 100%);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+    }
+    .pill-gold {
+      background: var(--gold-soft);
+      border-color: rgba(245, 200, 66, 0.35);
+      color: var(--gold);
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5.5vw, 42px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 10px;
+      max-width: 620px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: #d6d2c7;
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-gold {
+      background: var(--gold);
+      color: #11110f;
+      box-shadow: 0 8px 22px rgba(245, 200, 66, 0.25);
+    }
+    .btn-dark {
+      background: rgba(255,255,255,0.1);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #072210;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 10px;
+      text-align: center;
+    }
+    .info-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .info-box span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 24px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 23px; font-weight: 800; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #11110f;
+      border-color: var(--gold);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 740px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-img-wrap {
+      width: 100%;
+      height: 142px;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dish-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(17,17,15,0.78);
+      color: var(--gold);
+      border: 1px solid rgba(245,200,66,0.35);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .dish-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 10px;
+    }
+    .dish-body h3 {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .dish-body p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .dish-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .add-btn {
+      background: var(--gold);
+      color: #11110f;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .add-btn:active { transform: scale(0.96); }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--gold);
+      border-radius: 10px;
+      height: 32px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #11110f;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      color: #11110f;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* Location & Contacts */
+    .loc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 760px) {
+      .loc-card { grid-template-columns: 1.1fr 0.9fr; }
+    }
+    .loc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .loc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .loc-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .loc-item strong { display: block; font-size: 14px; }
+    .loc-item span { font-size: 12px; color: var(--muted); }
+
+    .booking-teaser {
+      background: linear-gradient(145deg, #242117, #171612);
+      border: 1px solid rgba(245, 200, 66, 0.3);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .booking-teaser h3 { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .booking-teaser p { font-size: 14px; color: #d6d2c7; }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 19px; font-weight: 800; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .cart-row strong { display: block; font-size: 14px; }
+    .cart-row span { font-size: 12px; color: var(--muted); }
+    .form-field { margin-bottom: 10px; }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--gold-soft);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .total-box strong { font-size: 20px; color: var(--gold); }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(17, 17, 15, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 60;
+    }
+    .bottom-default {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bottom-cart {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: none;
+    }
+    .bottom-bar.cart-mode .bottom-default { display: none; }
+    .bottom-bar.cart-mode .bottom-cart { display: block; }
+    .floating-cart-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--gold);
+      color: #11110f;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    @media (min-width: 768px) {
+      .bottom-bar:not(.cart-mode) { display: none; }
+      body { padding-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <div class="brand-logo">CAF</div>
+      <div class="brand-text">
+        <strong>Caf</strong>
+        <span data-i18n="brand_sub">Европейское кафе • Душанбе</span>
+      </div>
+    </a>
+
+    <div class="header-right">
+      <button type="button" class="cart-header-btn" id="headerCartBtn" aria-label="Корзина">
+        <span>🛒</span>
+        <span class="cart-badge" id="headerCartCount">0</span>
+      </button>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+        <button type="button" class="lang-btn" id="btn-tj">TJ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-card">
+      <img class="hero-bg" src="https://images.pexels.com/photos/29839738/pexels-photo-29839738.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="CAF Душанбе">
+      <div class="hero-overlay">
+        <div class="hero-badges">
+          <span class="pill pill-gold">★ 4.4 • 2ГИС</span>
+          <span class="pill">🕒 <span data-i18n="hero_hours">Ежедневно 07:00–23:00</span></span>
+          <span class="pill">📍 <span data-i18n="hero_addr">ул. Бухоро, 23/25</span></span>
+        </div>
+        <h1 data-i18n="hero_title">Место, куда хочется возвращаться</h1>
+        <p data-i18n="hero_desc">Ранние завтраки с 07:00, европейская кухня, сочный стейк из форели, пицца из печи и освежающие фреши в 3 минутах от ТЦ «Ситора».</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-gold" id="heroBookBtn" data-i18n="btn_book">📅 Забронировать столик</button>
+          <a href="#menu" class="btn btn-dark" data-i18n="btn_menu">Смотреть меню</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-box">
+        <strong>07:00–23:00</strong>
+        <span data-i18n="st_hours">Завтраки и ужины</span>
+      </div>
+      <div class="info-box">
+        <strong>~95 SM</strong>
+        <span data-i18n="st_check">Средний чек</span>
+      </div>
+      <div class="info-box">
+        <strong>3 мин</strong>
+        <span data-i18n="st_loc">От ТЦ «Ситора»</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="sec-head">
+      <h2 data-i18n="menu_title">Меню Caf</h2>
+      <p data-i18n="menu_sub">Собирайте блюда в корзину для доставки или самовывоза — заказ уходит в WhatsApp за 1 клик</p>
+    </div>
+
+    <div class="tabs" id="menuTabs">
+      <button type="button" class="tab-btn active" data-cat="all" data-i18n="tab_all">Всё меню</button>
+      <button type="button" class="tab-btn" data-cat="main" data-i18n="tab_main">Основное</button>
+      <button type="button" class="tab-btn" data-cat="drinks" data-i18n="tab_drinks">Напитки</button>
+      <button type="button" class="tab-btn" data-cat="breakfast" data-i18n="tab_breakfast">Завтраки с 07:00</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <section id="contacts">
+    <div class="loc-card">
+      <div>
+        <h2 style="font-size:22px;font-weight:800;" data-i18n="loc_title">Ждём вас в Caf</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px;" data-i18n="loc_sub">Район Шохмансур, 3 минуты пешком от ТЦ «Ситора»</p>
+
+        <div class="loc-list">
+          <a class="loc-item" href="https://maps.google.com/?q=улица+Бухоро+23/25+Душанбе" target="_blank">
+            <div class="loc-icon">📍</div>
+            <div>
+              <strong data-i18n="addr_full">ул. Бухоро, 23/25, Душанбе</strong>
+              <span data-i18n="addr_hint">Открыть маршрут на карте →</span>
+            </div>
+          </a>
+          <a class="loc-item" href="tel:+992970999000">
+            <div class="loc-icon">📞</div>
+            <div>
+              <strong>+992 970 99 90 00</strong>
+              <span data-i18n="phone_main">Основной номер для брони и заказов</span>
+            </div>
+          </a>
+          <a class="loc-item" href="tel:+992930990000">
+            <div class="loc-icon">☎️</div>
+            <div>
+              <strong>+992 930 99 00 00</strong>
+              <span data-i18n="phone_add">Дополнительный номер кафе</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="booking-teaser">
+        <div>
+          <span class="pill pill-gold" style="margin-bottom:10px;" data-i18n="book_badge">Без звонков и ожидания</span>
+          <h3 data-i18n="book_card_title">Бронь столика за 15 секунд</h3>
+          <p style="margin-top:8px;" data-i18n="book_card_desc">Планируете завтрак, деловой обед или уютный вечер? Выберите время и количество гостей — мы сразу подтвердим столик в WhatsApp.</p>
+        </div>
+        <button type="button" class="btn btn-gold" id="cardBookBtn" style="width:100%;" data-i18n="btn_book">📅 Забронировать столик</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" data-i18n="footer_text">© 2026 Кафе «Caf» • ул. Бухоро, 23/25, Душанбе</div>
+</footer>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-default">
+    <button type="button" class="btn btn-gold" id="mobBookBtn" data-i18n="mob_book">📅 Бронь столика</button>
+    <a href="tel:+992970999000" class="btn btn-dark" data-i18n="mob_call">📞 Позвонить</a>
+  </div>
+  <div class="bottom-cart">
+    <button type="button" class="floating-cart-btn" id="floatingCartBtn">
+      <span id="floatingCartLabel">🛒 Заказ (0)</span>
+      <span id="floatingCartTotal">0 сомони →</span>
+    </button>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 data-i18n="cart_title">Ваш заказ</h3>
+      <button type="button" class="modal-close" id="cartCloseBtn">✕</button>
+    </div>
+    <div class="modal-body" id="cartList"></div>
+    <div class="modal-footer" id="cartFooter" style="display:none;">
+      <div class="form-field">
+        <select id="orderType">
+          <option value="Доставка" data-i18n="opt_delivery">Доставка по Душанбе</option>
+          <option value="Самовывоз (ул. Бухоро, 23/25)" data-i18n="opt_pickup">Самовывоз из Caf (Бухоро, 23/25)</option>
+          <option value="К столику в кафе" data-i18n="opt_table">Предзаказ к столику</option>
+        </select>
+      </div>
+      <div class="form-row-2">
+        <div class="form-field"><input type="text" id="orderName" placeholder="Ваше имя"></div>
+        <div class="form-field"><input type="text" id="orderAddr" placeholder="Адрес / время"></div>
+      </div>
+      <div class="total-box">
+        <span data-i18n="cart_total">Итого:</span>
+        <strong id="cartTotalText">0 сомони</strong>
+      </div>
+      <button type="button" class="btn btn-green" id="sendOrderBtn" style="width:100%;" data-i18n="btn_order_wa">Отправить заказ в WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-backdrop" id="bookModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 data-i18n="book_modal_title">Бронирование столика</h3>
+      <button type="button" class="modal-close" id="bookCloseBtn">✕</button>
+    </div>
+    <form id="bookForm">
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label data-i18n="b_date">Дата</label>
+            <input type="date" id="bookDate" required>
+          </div>
+          <div class="form-field">
+            <label data-i18n="b_time">Время (07:00–23:00)</label>
+            <input type="time" id="bookTime" value="19:00" required>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label data-i18n="b_guests">Гостей</label>
+            <select id="bookGuests">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5-6">5–6</option>
+              <option value="7+">7+</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label data-i18n="b_name">Ваше имя</label>
+            <input type="text" id="bookName" required placeholder="Алишер">
+          </div>
+        </div>
+        <div class="form-field">
+          <label data-i18n="b_note">Пожелание (необязательно)</label>
+          <input type="text" id="bookNote" placeholder="Столик у окна / детский стульчик">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-gold" style="width:100%;" data-i18n="b_submit">Подтвердить в WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const dishes = [
+    {
+      id: "m1", cat: "main", tag_ru: "Хит", tag_tj: "Хит",
+      img: "https://images.pexels.com/photos/29880327/pexels-photo-29880327.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Тефтели со спагетти", tj: "Тефтели бо спагетти",
+      desc_ru: "Сочные мясные тефтели в томатном соусе со спагетти и сыром",
+      desc_tj: "Тефтелии болаззат дар соуси помидорӣ бо спагетти ва панир",
+      price: 55
+    },
+    {
+      id: "m5", cat: "main", tag_ru: "Из печи", tag_tj: "Аз танӯр",
+      img: "https://images.pexels.com/photos/5903231/pexels-photo-5903231.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Пицца «Ассорти»", tj: "Питсаи «Ассорти»",
+      desc_ru: "Фирменное тонкое тесто, тягучая моцарелла и мясное ассорти",
+      desc_tj: "Хамири тунук, панири мотсарелла ва гӯшти ассорти",
+      price: 85
+    },
+    {
+      id: "m6", cat: "main", tag_ru: "От шефа", tag_tj: "Аз ошпаз",
+      img: "https://images.pexels.com/photos/36869542/pexels-photo-36869542.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Стейк из форели", tj: "Стейк аз гулмоҳӣ",
+      desc_ru: "Нежное филе форели на гриле с лимоном и пряным соусом",
+      desc_tj: "Гулмоҳии бирён дар грил бо лимӯ ва соуси махсус",
+      price: 98
+    },
+    {
+      id: "m3", cat: "main", tag_ru: "", tag_tj: "",
+      img: "https://images.pexels.com/photos/18265285/pexels-photo-18265285.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Борщ с говядиной", tj: "Борш бо гӯшти гов",
+      desc_ru: "Насыщенный домашний борщ со свежей зеленью и сметаной",
+      desc_tj: "Борши гарм бо гӯшти гов, кабудӣ ва қаймоқ",
+      price: 45
+    },
+    {
+      id: "m2", cat: "main", tag_ru: "", tag_tj: "",
+      img: "https://images.pexels.com/photos/7936642/pexels-photo-7936642.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Запечённая картошка", tj: "Картошкаи пухта",
+      desc_ru: "Румяные картофельные дольки с ароматными травами и соусом",
+      desc_tj: "Картошкаи тиллоӣ бо гиёҳҳои хушбӯй ва соус",
+      price: 28
+    },
+    {
+      id: "m4", cat: "main", tag_ru: "", tag_tj: "",
+      img: "https://images.pexels.com/photos/10183543/pexels-photo-10183543.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Наггетсы с фри", tj: "Наггетс бо картошкаи фри",
+      desc_ru: "Хрустящие куриные наггетсы с золотистым картофелем фри",
+      desc_tj: "Наггетси мурғии хуштаъм бо картошкаи фри ва соус",
+      price: 42
+    },
+    {
+      id: "bf1", cat: "breakfast", tag_ru: "с 07:00", tag_tj: "аз 07:00",
+      img: "https://images.pexels.com/photos/9009494/pexels-photo-9009494.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Фирменный завтрак Caf", tj: "Наҳории махсуси Caf",
+      desc_ru: "Сытный утренний сет: глазунья, хрустящий тост, свежие овощи и соус",
+      desc_tj: "Тухмбирён, нони бирёншуда, сабзавоти тару тоза ва соус",
+      price: 58
+    },
+    {
+      id: "d1", cat: "drinks", tag_ru: "Фреш", tag_tj: "Табиӣ",
+      img: "https://images.pexels.com/photos/4443459/pexels-photo-4443459.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Морковный фреш", tj: "Афшураи сабзӣ",
+      desc_ru: "Свежевыжатый витаминный сок из сладкой моркови",
+      desc_tj: "Афшураи тару тоза аз сабзии ширин",
+      price: 25
+    },
+    {
+      id: "d2", cat: "drinks", tag_ru: "Хит", tag_tj: "Хит",
+      img: "https://images.pexels.com/photos/3028139/pexels-photo-3028139.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Шоколадный милкшейк", tj: "Милкшейки шоколадӣ",
+      desc_ru: "Густой молочный коктейль на основе насыщенного какао и пломбира",
+      desc_tj: "Коктейли ширини ширӣ бо шоколад ва яхмос",
+      price: 32
+    },
+    {
+      id: "d3", cat: "drinks", tag_ru: "", tag_tj: "",
+      img: "https://images.pexels.com/photos/4051777/pexels-photo-4051777.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Банановый милкшейк", tj: "Милкшейки бананӣ",
+      desc_ru: "Нежный сливочный милкшейк со спелым бананом",
+      desc_tj: "Коктейли мулоими ширӣ бо банани тару тоза",
+      price: 30
+    },
+    {
+      id: "d4", cat: "drinks", tag_ru: "Детокс", tag_tj: "Витамин",
+      img: "https://images.pexels.com/photos/4663898/pexels-photo-4663898.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Яблоко — щавель", tj: "Себ ва туршак",
+      desc_ru: "Освежающий зелёный микс из сочного яблока и свежего щавеля",
+      desc_tj: "Нӯшокии сабзи тару тоза аз себ ва туршак",
+      price: 28
+    }
+  ];
+
+  const dishMap = {};
+  dishes.forEach(function(d) { dishMap[d.id] = d; });
+
+  const dict = {
+    ru: {
+      brand_sub: "Европейское кафе • Душанбе",
+      hero_hours: "Ежедневно 07:00–23:00",
+      hero_addr: "ул. Бухоро, 23/25",
+      hero_title: "Место, куда хочется возвращаться",
+      hero_desc: "Ранние завтраки с 07:00, европейская кухня, сочный стейк из форели, пицца из печи и освежающие фреши в 3 минутах от ТЦ «Ситора».",
+      btn_book: "📅 Забронировать столик",
+      btn_menu: "Смотреть меню",
+      st_hours: "Завтраки и ужины",
+      st_check: "Средний чек",
+      st_loc: "От ТЦ «Ситора»",
+      menu_title: "Меню Caf",
+      menu_sub: "Собирайте блюда в корзину для доставки или самовывоза — заказ уходит в WhatsApp за 1 клик",
+      tab_all: "Всё меню",
+      tab_main: "Основное",
+      tab_drinks: "Напитки",
+      tab_breakfast: "Завтраки с 07:00",
+      currency: "сомони",
+      add_btn: "+ В заказ",
+      loc_title: "Ждём вас в Caf",
+      loc_sub: "Район Шохмансур, 3 минуты пешком от ТЦ «Ситора»",
+      addr_full: "ул. Бухоро, 23/25, Душанбе",
+      addr_hint: "Открыть маршрут на карте →",
+      phone_main: "Основной номер для брони и заказов",
+      phone_add: "Дополнительный номер кафе",
+      book_badge: "Без звонков и ожидания",
+      book_card_title: "Бронь столика за 15 секунд",
+      book_card_desc: "Планируете завтрак, деловой обед или уютный вечер? Выберите время и количество гостей — мы сразу подтвердим столик в WhatsApp.",
+      footer_text: "© 2026 Кафе «Caf» • ул. Бухоро, 23/25, Душанбе",
+      mob_book: "📅 Бронь столика",
+      mob_call: "📞 Позвонить",
+      cart_title: "Ваш заказ",
+      cart_empty: "Корзина пуста. Добавьте блюда из меню!",
+      cart_total: "Итого:",
+      cart_word: "Заказ",
+      opt_delivery: "Доставка по Душанбе",
+      opt_pickup: "Самовывоз из Caf (Бухоро, 23/25)",
+      opt_table: "Предзаказ к столику",
+      btn_order_wa: "Отправить заказ в WhatsApp",
+      book_modal_title: "Бронирование столика",
+      b_date: "Дата",
+      b_time: "Время (07:00–23:00)",
+      b_guests: "Гостей",
+      b_name: "Ваше имя",
+      b_note: "Пожелание (необязательно)",
+      b_submit: "Подтвердить в WhatsApp",
+      ph_name: "Ваше имя",
+      ph_addr: "Адрес или время",
+      ph_note: "Столик у окна / тихая зона"
+    },
+    tj: {
+      brand_sub: "Қаҳвахонаи аврупоӣ • Душанбе",
+      hero_hours: "Ҳар рӯз 07:00–23:00",
+      hero_addr: "кӯч. Бухоро, 23/25",
+      hero_title: "Ҷое, ки мехоҳӣ боз баргардӣ",
+      hero_desc: "Наҳориҳои субҳгоҳӣ аз 07:00, таомҳои аврупоӣ, стейки гулмоҳӣ, питсаи гарм ва афшураҳои табиӣ дар 3 дақиқа аз МС «Ситора».",
+      btn_book: "📅 Брон кардани миз",
+      btn_menu: "Дидани меню",
+      st_hours: "Наҳорӣ ва шом",
+      st_check: "Нархи миёна",
+      st_loc: "Аз МС «Ситора»",
+      menu_title: "Менюи Caf",
+      menu_sub: "Таомҳоро ба сабад илова кунед — фармоиш дар 1 лаҳза ба WhatsApp фиристода мешавад",
+      tab_all: "Ҳамаи меню",
+      tab_main: "Таомҳои асосӣ",
+      tab_drinks: "Нӯшокиҳо",
+      tab_breakfast: "Наҳорӣ аз 07:00",
+      currency: "сомонӣ",
+      add_btn: "+ Илова",
+      loc_title: "Шуморо дар Caf интизорем",
+      loc_sub: "Ноҳияи Шоҳмансур, 3 дақиқа пиёда аз МС «Ситора»",
+      addr_full: "кӯч. Бухоро, 23/25, Душанбе",
+      addr_hint: "Кушодани роҳ дар харита →",
+      phone_main: "Рақами асосӣ барои брон ва фармоиш",
+      phone_add: "Рақами иловагии кафе",
+      book_badge: "Бе занг ва интизорӣ",
+      book_card_title: "Брони миз дар 15 сония",
+      book_card_desc: "Наҳорӣ, хӯроки нисфирӯзӣ ё вохӯрии шомро ба нақша гирифтед? Вақт ва шумораи меҳмононро интихоб кунед — дар WhatsApp тасдиқ мекунем.",
+      footer_text: "© 2026 Кафе «Caf» • кӯч. Бухоро, 23/25, Душанбе",
+      mob_book: "📅 Брони миз",
+      mob_call: "📞 Занг задан",
+      cart_title: "Фармоиши шумо",
+      cart_empty: "Сабад холист. Таомҳоро аз меню илова кунед!",
+      cart_total: "Ҳамагӣ:",
+      cart_word: "Фармоиш",
+      opt_delivery: "Расонидан дар Душанбе",
+      opt_pickup: "Гирифтан аз Caf (Бухоро, 23/25)",
+      opt_table: "Пешфармоиш ба миз",
+      btn_order_wa: "Фиристодани фармоиш ба WhatsApp",
+      book_modal_title: "Брон кардани миз",
+      b_date: "Сана",
+      b_time: "Вақт (07:00–23:00)",
+      b_guests: "Меҳмонон",
+      b_name: "Номи шумо",
+      b_note: "Хоҳиш (ихтиёрӣ)",
+      b_submit: "Тасдиқ дар WhatsApp",
+      ph_name: "Номи шумо",
+      ph_addr: "Суроға ё вақт",
+      ph_note: "Миз дар назди тиреза"
+    }
+  };
+
+  let currentLang = "ru";
+  let activeCat = "all";
+  let cart = {};
+
+  function getStats() {
+    let count = 0, total = 0;
+    Object.keys(cart).forEach(function(id) {
+      if (cart[id] > 0 && dishMap[id]) {
+        count += cart[id];
+        total += cart[id] * dishMap[id].price;
+      }
+    });
+    return { count: count, total: total };
+  }
+
+  function changeQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    renderMenu();
+    updateCartBars();
+    if (document.getElementById("cartModal").classList.contains("open")) renderCart();
+  }
+
+  function qtyHTML(id) {
+    const q = cart[id] || 0;
+    if (q === 0) return '<button type="button" class="add-btn" data-add="' + id + '">' + dict[currentLang].add_btn + '</button>';
+    return (
+      '<div class="qty-control">' +
+        '<button type="button" class="qty-btn" data-dec="' + id + '">−</button>' +
+        '<span class="qty-val">' + q + '</span>' +
+        '<button type="button" class="qty-btn" data-inc="' + id + '">+</button>' +
+      '</div>'
+    );
+  }
+
+  function bindQty(el) {
+    el.querySelectorAll("[data-add]").forEach(function(b) {
+      b.addEventListener("click", function() { changeQty(b.getAttribute("data-add"), 1); });
+    });
+    el.querySelectorAll("[data-inc]").forEach(function(b) {
+      b.addEventListener("click", function() { changeQty(b.getAttribute("data-inc"), 1); });
+    });
+    el.querySelectorAll("[data-dec]").forEach(function(b) {
+      b.addEventListener("click", function() { changeQty(b.getAttribute("data-dec"), -1); });
+    });
+  }
+
+  function renderMenu() {
+    const grid = document.getElementById("menuGrid");
+    const list = activeCat === "all" ? dishes : dishes.filter(function(d) { return d.cat === activeCat; });
+    grid.innerHTML = list.map(function(d) {
+      const tag = currentLang === "ru" ? d.tag_ru : d.tag_tj;
+      return (
+        '<div class="dish-card">' +
+          '<div class="dish-img-wrap">' +
+            '<img src="' + d.img + '" alt="' + d[currentLang] + '" loading="lazy">' +
+            (tag ? '<span class="dish-tag">' + tag + '</span>' : '') +
+          '</div>' +
+          '<div class="dish-body">' +
+            '<div><h3>' + d[currentLang] + '</h3><p>' + (currentLang === "ru" ? d.desc_ru : d.desc_tj) + '</p></div>' +
+            '<div class="dish-footer">' +
+              '<span class="dish-price">' + d.price + ' ' + dict[currentLang].currency + '</span>' +
+              qtyHTML(d.id) +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+    bindQty(grid);
+  }
+
+  function updateCartBars() {
+    const s = getStats();
+    document.getElementById("headerCartCount").textContent = s.count;
+    document.getElementById("headerCartBtn").classList.toggle("has-items", s.count > 0);
+    document.getElementById("bottomBar").classList.toggle("cart-mode", s.count > 0);
+    document.getElementById("floatingCartLabel").textContent = "🛒 " + dict[currentLang].cart_word + " (" + s.count + ")";
+    document.getElementById("floatingCartTotal").textContent = s.total + " " + dict[currentLang].currency + " →";
+  }
+
+  function renderCart() {
+    const list = document.getElementById("cartList");
+    const footer = document.getElementById("cartFooter");
+    const ids = Object.keys(cart).filter(function(id) { return cart[id] > 0 && dishMap[id]; });
+
+    if (!ids.length) {
+      list.innerHTML = '<div style="text-align:center;padding:34px 12px;color:var(--muted);">' + dict[currentLang].cart_empty + '</div>';
+      footer.style.display = "none";
+      return;
+    }
+
+    list.innerHTML = ids.map(function(id) {
+      const d = dishMap[id];
+      const q = cart[id];
+      return (
+        '<div class="cart-row">' +
+          '<div><strong>' + d[currentLang] + '</strong><span>' + d.price + ' × ' + q + ' = ' + (d.price * q) + ' ' + dict[currentLang].currency + '</span></div>' +
+          qtyHTML(id) +
+        '</div>'
+      );
+    }).join("");
+    bindQty(list);
+    document.getElementById("cartTotalText").textContent = getStats().total + " " + dict[currentLang].currency;
+    footer.style.display = "block";
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "tj" ? "tg" : "ru";
+    document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+    document.getElementById("btn-tj").classList.toggle("active", lang === "tj");
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[lang][k]) el.textContent = dict[lang][k];
+    });
+    document.getElementById("orderName").placeholder = dict[lang].ph_name;
+    document.getElementById("orderAddr").placeholder = dict[lang].ph_addr;
+    document.getElementById("bookNote").placeholder = dict[lang].ph_note;
+    renderMenu();
+    updateCartBars();
+    if (document.getElementById("cartModal").classList.contains("open")) renderCart();
+  }
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeCat = btn.getAttribute("data-cat");
+      renderMenu();
+    });
+  });
+
+  // Lang
+  document.getElementById("btn-ru").addEventListener("click", function() { setLang("ru"); });
+  document.getElementById("btn-tj").addEventListener("click", function() { setLang("tj"); });
+
+  // Cart triggers
+  document.getElementById("headerCartBtn").addEventListener("click", function() { renderCart(); openModal("cartModal"); });
+  document.getElementById("floatingCartBtn").addEventListener("click", function() { renderCart(); openModal("cartModal"); });
+  document.getElementById("cartCloseBtn").addEventListener("click", function() { closeModal("cartModal"); });
+  document.getElementById("cartModal").addEventListener("click", function(e) { if (e.target === this) closeModal("cartModal"); });
+
+  // Send order to WhatsApp
+  document.getElementById("sendOrderBtn").addEventListener("click", function() {
+    const ids = Object.keys(cart).filter(function(id) { return cart[id] > 0 && dishMap[id]; });
+    if (!ids.length) return;
+    const s = getStats();
+    const cur = dict[currentLang].currency;
+    const type = document.getElementById("orderType").value;
+    const name = document.getElementById("orderName").value.trim();
+    const addr = document.getElementById("orderAddr").value.trim();
+    const lines = [currentLang === "tj" ? "Салом! Фармоиши нав дар кафе «Caf»:" : "Салом! Новый заказ в кафе «Caf»:", ""];
+    ids.forEach(function(id, i) {
+      const d = dishMap[id];
+      lines.push((i + 1) + ". " + d[currentLang] + " × " + cart[id] + " = " + (d.price * cart[id]) + " " + cur);
+    });
+    lines.push("", (currentLang === "tj" ? "Ҳамагӣ: " : "Итого: ") + s.total + " " + cur);
+    lines.push((currentLang === "tj" ? "Намуд: " : "Способ: ") + type);
+    if (name) lines.push((currentLang === "tj" ? "Ном: " : "Имя: ") + name);
+    if (addr) lines.push((currentLang === "tj" ? "Суроға / вақт: " : "Адрес / время: ") + addr);
+    window.open("https://wa.me/992970999000?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+
+  // Booking triggers
+  ["heroBookBtn", "cardBookBtn", "mobBookBtn"].forEach(function(id) {
+    document.getElementById(id).addEventListener("click", function() { openModal("bookModal"); });
+  });
+  document.getElementById("bookCloseBtn").addEventListener("click", function() { closeModal("bookModal"); });
+  document.getElementById("bookModal").addEventListener("click", function(e) { if (e.target === this) closeModal("bookModal"); });
+
+  // Default booking date = today
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("bookDate").value = today;
+
+  document.getElementById("bookForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const date = document.getElementById("bookDate").value;
+    const time = document.getElementById("bookTime").value;
+    const guests = document.getElementById("bookGuests").value;
+    const name = document.getElementById("bookName").value.trim();
+    const note = document.getElementById("bookNote").value.trim();
+    const lines = [
+      currentLang === "tj" ? "Салом! Мехоҳам дар кафе «Caf» миз брон кунам:" : "Салом! Хочу забронировать столик в кафе «Caf»:",
+      (currentLang === "tj" ? "Сана: " : "Дата: ") + date,
+      (currentLang === "tj" ? "Вақт: " : "Время: ") + time,
+      (currentLang === "tj" ? "Шумораи меҳмонон: " : "Гостей: ") + guests,
+      (currentLang === "tj" ? "Ном: " : "Имя: ") + name
+    ];
+    if (note) lines.push((currentLang === "tj" ? "Хоҳиш: " : "Пожелание: ") + note);
+    window.open("https://wa.me/992970999000?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+
+  setLang("ru");
+</script>
+</body>
+</html>
