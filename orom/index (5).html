@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OROM Dental Clinic — Современная стоматология для всей семьи в Душанбе</title>
+  <style>
+    :root {
+      --teal: #0e838f;
+      --teal-dark: #0a636d;
+      --teal-soft: #e6f6f7;
+      --navy: #142c47;
+      --navy-soft: #edf2f7;
+      --bg: #f6f9fa;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #5b6b7c;
+      --border: #dce6ea;
+      --green: #16a34a;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 131, 143, 0.28);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.05;
+      color: var(--navy);
+    }
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--teal);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(14, 131, 143, 0.3);
+    }
+
+    /* Hero */
+    .hero { padding: 20px 0 18px; }
+    .hero-card {
+      background: linear-gradient(135deg, #102a43 0%, #0e6f7b 55%, #12919e 100%);
+      color: var(--white);
+      border-radius: 26px;
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 34px rgba(16, 42, 67, 0.2);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      right: -75px;
+      top: -75px;
+      pointer-events: none;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .pill-free {
+      background: #ffffff;
+      color: var(--teal-dark);
+      border-color: #ffffff;
+    }
+    .hero h1 {
+      font-size: clamp(25px, 5vw, 40px);
+      line-height: 1.13;
+      font-weight: 800;
+      margin-bottom: 12px;
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      font-size: 15px;
+      opacity: 0.94;
+      max-width: 580px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(14, 131, 143, 0.28);
+    }
+    .btn-outline {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid #bce4e8;
+    }
+
+    /* Quick stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 8px;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--teal-dark);
+      font-weight: 800;
+    }
+    .stat-box span { font-size: 11px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 22px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.3px; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+
+    /* Highlights */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 740px) {
+      .why-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+    }
+    .why-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .why-card strong { display: block; font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+    .why-card span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    /* Services Grid */
+    .srv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .srv-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .srv-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .srv-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .srv-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .srv-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .srv-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--teal-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .srv-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .srv-badge.kids {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .srv-badge.tech {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+    .srv-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .srv-card p { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .srv-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid #bce4e8;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .srv-btn:active { background: var(--teal); color: var(--white); }
+
+    /* Free Consult Banner */
+    .consult-banner {
+      background: linear-gradient(135deg, #142c47, #0e7480);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .consult-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px;
+      }
+    }
+    .consult-banner h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .consult-banner p { font-size: 14px; opacity: 0.92; max-width: 560px; }
+
+    /* Location & Contacts */
+    .loc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 760px) {
+      .loc-card { grid-template-columns: 1fr 1fr; }
+    }
+    .loc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .loc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .loc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .loc-item strong { display: block; font-size: 14px; color: var(--navy); }
+    .loc-item span { font-size: 12px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Inline Form */
+    .form-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .form-box h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .form-field { margin-bottom: 10px; }
+    .form-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.64);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; }
+    .modal-footer { padding: 12px 18px 18px; border-top: 1px solid var(--border); }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 10px;
+      z-index: 60;
+    }
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4C4.8 4 3.5 5.8 3.5 8.2c0 2.7 1.1 5.6 2 8.2.5 1.4 1.2 3.1 2.2 3.1 1 0 1.4-1.7 1.9-3.2.4-1.2.9-2.3 2.4-2.3s2 1.1 2.4 2.3c.5 1.5.9 3.2 1.9 3.2 1 0 1.7-1.7 2.2-3.1.9-2.6 2-5.5 2-8.2C20.5 5.8 19.2 4 17 4c-1.8 0-3.1.9-5 .9S8.8 4 7 4z"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>OROM</strong>
+        <span data-i18n="brand_sub">Dental Clinic</span>
+      </div>
+    </a>
+
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+      <button type="button" class="lang-btn" id="btn-tj">TJ</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-badges">
+        <span class="pill pill-free" data-i18n="badge_free">✨ Бесплатная консультация</span>
+        <span class="pill">★ 5.0 • 2ГИС</span>
+        <span class="pill">📍 <span data-i18n="badge_addr">ул. Шотемура, 42</span></span>
+      </div>
+      <h1 data-i18n="hero_title">Современная стоматология для всей семьи</h1>
+      <p data-i18n="hero_desc">Бережное лечение взрослых и детей без боли и страха: имплантация, ортодонтия, собственное 3D КЛКТ-оборудование, лазерная стоматология и опытная команда врачей в центре Душанбе.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-white" id="heroBookBtn" data-i18n="btn_book_free">📅 Записаться на консультацию</button>
+        <a href="#services" class="btn btn-glass" data-i18n="btn_services">Все услуги клиники</a>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <strong>0 SM</strong>
+        <span data-i18n="st_consult">Первая консультация</span>
+      </div>
+      <div class="stat-box">
+        <strong>3D КЛКТ</strong>
+        <span data-i18n="st_ct">КТ зубов на месте</span>
+      </div>
+      <div class="stat-box">
+        <strong>08:00–17:00</strong>
+        <span data-i18n="st_hours">Удобный приём</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">👨‍👩‍👧‍👦</div>
+        <strong data-i18n="w1_t">Взрослым и детям</strong>
+        <span data-i18n="w1_d">Отдельные детские терапевты, ортодонты и хирурги</span>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔬</div>
+        <strong data-i18n="w2_t">КЛКТ и лазер</strong>
+        <span data-i18n="w2_d">Точная 3D-диагностика зубов и щадящее лазерное лечение</span>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🦷</div>
+        <strong data-i18n="w3_t">Все специалисты</strong>
+        <span data-i18n="w3_d">Имплантолог, ортопед, пародонтолог и гнатолог в одной клинике</span>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🗣️</div>
+        <strong data-i18n="w4_t">Комфортное общение</strong>
+        <span data-i18n="w4_d">Приём на русском, таджикском и фарси</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="sec-head">
+      <h2 data-i18n="srv_title">Направления клиники OROM</h2>
+      <p data-i18n="srv_sub">Выберите нужное направление — запишем вас на бесплатный осмотр и план лечения</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-cat="all" data-i18n="tab_all">Все услуги</button>
+      <button type="button" class="tab-btn" data-cat="adult" data-i18n="tab_adult">Взрослым</button>
+      <button type="button" class="tab-btn" data-cat="kids" data-i18n="tab_kids">Детская стоматология</button>
+      <button type="button" class="tab-btn" data-cat="diag" data-i18n="tab_diag">КЛКТ и лазер</button>
+    </div>
+
+    <div class="srv-grid" id="srvGrid"></div>
+  </section>
+
+  <section>
+    <div class="consult-banner">
+      <div>
+        <h2 data-i18n="cb_title">Бесплатная консультация и план лечения</h2>
+        <p data-i18n="cb_desc">Сомневаетесь, с чего начать? Запишитесь на первичный осмотр в OROM — врач проведёт диагностику, ответит на вопросы и заранее рассчитает точную стоимость.</p>
+      </div>
+      <button type="button" class="btn btn-white" id="bannerBookBtn" style="flex-shrink:0;" data-i18n="cb_btn">Записаться в WhatsApp</button>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="loc-card">
+      <div>
+        <h2 style="font-size:22px;font-weight:800;color:var(--navy);" data-i18n="loc_title">Контакты и адрес клиники</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:4px;" data-i18n="loc_sub">Район Исмоили Сомони, 2 минуты пешком от Детского парка</p>
+
+        <div class="loc-list">
+          <a class="loc-item" href="https://maps.google.com/?q=Шириншох+Шотемура+42+Душанбе" target="_blank">
+            <div class="loc-icon">📍</div>
+            <div>
+              <strong data-i18n="addr_full">ул. Шириншох Шотемура, 42 (1 этаж)</strong>
+              <span data-i18n="addr_hint">Открыть маршрут на карте →</span>
+            </div>
+          </a>
+          <a class="loc-item" href="tel:+992980330001">
+            <div class="loc-icon">📞</div>
+            <div>
+              <strong>+992 980 33 00 01</strong>
+              <span data-i18n="phone_sub">Запись по телефону, WhatsApp и Telegram</span>
+            </div>
+          </a>
+          <div class="loc-item">
+            <div class="loc-icon">🕒</div>
+            <div>
+              <strong data-i18n="hours_val">08:00 – 17:00</strong>
+              <span data-i18n="hours_sub">Приём по предварительной записи и острой боли</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chips">
+          <span class="chip" data-i18n="pay_card">💳 Оплата картой</span>
+          <span class="chip" data-i18n="pay_cash">💵 Наличный расчёт</span>
+          <span class="chip" data-i18n="pay_wallet">📱 Эл. кошелёк</span>
+          <span class="chip" data-i18n="langs_chip">🌐 RU · TJ · FA</span>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <h3 data-i18n="form_title">Быстрая запись на приём</h3>
+        <form id="inlineForm">
+          <div class="form-field">
+            <label data-i18n="f_who">Пациент</label>
+            <select id="inPatient">
+              <option value="Взрослый" data-i18n="opt_adult">Взрослый</option>
+              <option value="Ребёнок" data-i18n="opt_child">Ребёнок</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label data-i18n="f_srv">Интересующая услуга</label>
+            <select id="inService"></select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label data-i18n="f_name">Ваше имя</label>
+              <input type="text" id="inName" required placeholder="Фарход">
+            </div>
+            <div class="form-field">
+              <label data-i18n="f_time">Удобное время</label>
+              <select id="inTime">
+                <option value="Утро (08:00–12:00)" data-i18n="t_morn">Утро (08:00–12:00)</option>
+                <option value="День (12:00–17:00)" data-i18n="t_day">День (12:00–17:00)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal" style="width:100%;margin-top:6px;" data-i18n="f_submit">Записаться через WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" data-i18n="footer_text">© 2026 Стоматологическая клиника «OROM» • ул. Шотемура, 42, Душанбе</div>
+</footer>
+
+<div class="mobile-bar">
+  <button type="button" class="btn btn-teal" id="mobBookBtn" data-i18n="mob_book">📅 Записаться</button>
+  <a href="tel:+992980330001" class="btn btn-outline" data-i18n="mob_call">📞 Звонок</a>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-backdrop" id="bookModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 data-i18n="m_title">Запись в OROM Dental Clinic</h3>
+      <button type="button" class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <form id="modalForm">
+      <div class="modal-body">
+        <div class="form-field">
+          <label data-i18n="f_srv">Направление / врач</label>
+          <select id="mService"></select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label data-i18n="f_who">Пациент</label>
+            <select id="mPatient">
+              <option value="Взрослый" data-i18n="opt_adult">Взрослый</option>
+              <option value="Ребёнок" data-i18n="opt_child">Ребёнок</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label data-i18n="f_time">Удобное время</label>
+            <select id="mTime">
+              <option value="Утро (08:00–12:00)" data-i18n="t_morn">Утро (08:00–12:00)</option>
+              <option value="День (12:00–17:00)" data-i18n="t_day">День (12:00–17:00)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label data-i18n="f_name">Ваше имя</label>
+          <input type="text" id="mName" required placeholder="Ваше имя">
+        </div>
+        <div class="form-field">
+          <label data-i18n="f_note">Комментарий (необязательно)</label>
+          <textarea id="mNote" rows="2" placeholder="Что беспокоит или желаемая дата..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-teal" style="width:100%;" data-i18n="m_submit">Отправить заявку в WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const services = [
+    {
+      id: "consult", cat: "adult", emoji: "✨", badge_type: "tech",
+      badge_ru: "0 SM", badge_tj: "0 SM",
+      ru: "Бесплатная консультация", tj: "Машварати ройгон",
+      desc_ru: "Первичный осмотр врача, разбор ситуации и составление понятного плана лечения.",
+      desc_tj: "Муоинаи аввалияи духтур ва тартиб додани нақшаи дақиқи табобат."
+    },
+    {
+      id: "implant", cat: "adult", emoji: "🦷", badge_type: "",
+      badge_ru: "Взрослым", badge_tj: "Барои калонсолон",
+      ru: "Имплантация зубов", tj: "Имплантатсияи дандон",
+      desc_ru: "Надёжное восстановление утраченных зубов с 3D-планированием и гарантией.",
+      desc_tj: "Барқарорсозии боэътимоди дандонҳо бо нақшагирии дақиқи 3D."
+    },
+    {
+      id: "ortho_a", cat: "adult", emoji: "😁", badge_type: "",
+      badge_ru: "Ортодонт", badge_tj: "Ортодонт",
+      ru: "Взрослый ортодонт", tj: "Ортодонти калонсолон",
+      desc_ru: "Исправление прикуса и выравнивание зубов современными брекет-системами.",
+      desc_tj: "Рост кардани дандонҳо ва ислоҳи прикус бо брекетҳои муосир."
+    },
+    {
+      id: "ortoped", cat: "adult", emoji: "💎", badge_type: "",
+      badge_ru: "Ортопедия", badge_tj: "Ортопедия",
+      ru: "Стоматолог-ортопед", tj: "Стоматолог-ортопед",
+      desc_ru: "Коронки, виниры и эстетическое протезирование для естественной улыбки.",
+      desc_tj: "Тоҷҳо, винирҳо ва протезгузории зебо барои табассуми табиӣ."
+    },
+    {
+      id: "surgery_a", cat: "adult", emoji: "🩺", badge_type: "",
+      badge_ru: "Хирургия", badge_tj: "Ҷарроҳӣ",
+      ru: "Взрослый стоматолог-хирург", tj: "Стоматолог-ҷарроҳ",
+      desc_ru: "Атравматичное и безболезненное удаление зубов любой сложности, включая зубы мудрости.",
+      desc_tj: "Гирифтани бедарди дандонҳои мураккаб бо усули муосир."
+    },
+    {
+      id: "paro_gnat", cat: "adult", emoji: "🛡️", badge_type: "",
+      badge_ru: "Эксперты", badge_tj: "Мутахассисон",
+      ru: "Пародонтолог и гнатолог", tj: "Пародонтолог ва гнатолог",
+      desc_ru: "Лечение заболеваний дёсен и комплексная диагностика височно-нижнечелюстного сустава.",
+      desc_tj: "Табобати милки дандон ва ташхиси буғуми ҷоғ."
+    },
+    {
+      id: "kids_ther", cat: "kids", emoji: "🧸", badge_type: "kids",
+      badge_ru: "Детям", badge_tj: "Барои кӯдакон",
+      ru: "Детский стоматолог-терапевт", tj: "Духтури дандони кӯдакона",
+      desc_ru: "Дружелюбный приём и бережное лечение молочных и постоянных зубов без слёз.",
+      desc_tj: "Муносибати меҳрубонона ва табобати бедарди дандонҳои кӯдакон."
+    },
+    {
+      id: "kids_ortho", cat: "kids", emoji: "🌟", badge_type: "kids",
+      badge_ru: "Детям", badge_tj: "Барои кӯдакон",
+      ru: "Детский ортодонт и хирург", tj: "Ортодонт ва ҷарроҳи кӯдакона",
+      desc_ru: "Контроль правильного роста зубов, пластинки, брекеты и мягкая детская хирургия.",
+      desc_tj: "Назорати рушди дурусти дандонҳо, пластинкаҳо ва ҷарроҳии эҳтиёткорона."
+    },
+    {
+      id: "ct_laser", cat: "diag", emoji: "🔬", badge_type: "tech",
+      badge_ru: "3D / Лазер", badge_tj: "3D / Лазер",
+      ru: "КЛКТ (КТ зубов) и лазерная стоматология", tj: "КЛКТ (КТ-и дандон) ва стоматологияи лазерӣ",
+      desc_ru: "Высокоточная 3D-томография прямо в клинике и щадящие лазерные процедуры.",
+      desc_tj: "Томографияи дақиқи 3D дар клиника ва табобати мулоими лазерӣ."
+    }
+  ];
+
+  const dict = {
+    ru: {
+      brand_sub: "Dental Clinic",
+      badge_free: "✨ Бесплатная консультация",
+      badge_addr: "ул. Шотемура, 42",
+      hero_title: "Современная стоматология для всей семьи",
+      hero_desc: "Бережное лечение взрослых и детей без боли и страха: имплантация, ортодонтия, собственное 3D КЛКТ-оборудование, лазерная стоматология и опытная команда врачей в центре Душанбе.",
+      btn_book_free: "📅 Записаться на консультацию",
+      btn_services: "Все услуги клиники",
+      st_consult: "Первая консультация",
+      st_ct: "КТ зубов на месте",
+      st_hours: "Удобный приём",
+      w1_t: "Взрослым и детям", w1_d: "Отдельные детские терапевты, ортодонты и хирурги",
+      w2_t: "КЛКТ и лазер", w2_d: "Точная 3D-диагностика зубов и щадящее лазерное лечение",
+      w3_t: "Все специалисты", w3_d: "Имплантолог, ортопед, пародонтолог и гнатолог в одной клинике",
+      w4_t: "Комфортное общение", w4_d: "Приём на русском, таджикском и фарси",
+      srv_title: "Направления клиники OROM",
+      srv_sub: "Выберите нужное направление — запишем вас на бесплатный осмотр и план лечения",
+      tab_all: "Все услуги",
+      tab_adult: "Взрослым",
+      tab_kids: "Детская стоматология",
+      tab_diag: "КЛКТ и лазер",
+      srv_book_btn: "Записаться на приём →",
+      cb_title: "Бесплатная консультация и план лечения",
+      cb_desc: "Сомневаетесь, с чего начать? Запишитесь на первичный осмотр в OROM — врач проведёт диагностику, ответит на вопросы и заранее рассчитает точную стоимость.",
+      cb_btn: "Записаться в WhatsApp",
+      loc_title: "Контакты и адрес клиники",
+      loc_sub: "Район Исмоили Сомони, 2 минуты пешком от Детского парка",
+      addr_full: "ул. Шириншох Шотемура, 42 (1 этаж)",
+      addr_hint: "Открыть маршрут на карте →",
+      phone_sub: "Запись по телефону, WhatsApp и Telegram",
+      hours_val: "08:00 – 17:00",
+      hours_sub: "Приём по предварительной записи и острой боли",
+      pay_card: "💳 Оплата картой",
+      pay_cash: "💵 Наличный расчёт",
+      pay_wallet: "📱 Эл. кошелёк",
+      langs_chip: "🌐 RU · TJ · FA",
+      form_title: "Быстрая запись на приём",
+      f_who: "Пациент",
+      opt_adult: "Взрослый",
+      opt_child: "Ребёнок",
+      f_srv: "Интересующая услуга",
+      f_name: "Ваше имя",
+      f_time: "Удобное время",
+      t_morn: "Утро (08:00–12:00)",
+      t_day: "День (12:00–17:00)",
+      f_note: "Комментарий (необязательно)",
+      f_submit: "Записаться через WhatsApp",
+      footer_text: "© 2026 Стоматологическая клиника «OROM» • ул. Шотемура, 42, Душанбе",
+      mob_book: "📅 Записаться",
+      mob_call: "📞 Звонок",
+      m_title: "Запись в OROM Dental Clinic",
+      m_submit: "Отправить заявку в WhatsApp",
+      ph_name: "Ваше имя",
+      ph_note: "Что беспокоит или желаемая дата..."
+    },
+    tj: {
+      brand_sub: "Клиникаи дандонпизишкӣ",
+      badge_free: "✨ Машварати ройгон",
+      badge_addr: "кӯч. Шоҳтемур, 42",
+      hero_title: "Стоматологияи муосир барои тамоми оила",
+      hero_desc: "Табобати бедарду эҳтиёткорона барои калонсолон ва кӯдакон: имплантатсия, ортодонтия, ташхиси 3D КЛКТ, стоматологияи лазерӣ ва духтурони ботаҷриба дар маркази Душанбе.",
+      btn_book_free: "📅 Номнавис ба машварат",
+      btn_services: "Ҳамаи хизматрасониҳо",
+      st_consult: "Машварати аввал",
+      st_ct: "КТ-и дандон дар ҷояш",
+      st_hours: "Қабули қулай",
+      w1_t: "Калонсолон ва кӯдакон", w1_d: "Духтурони махсуси кӯдакона, ортодонтҳо ва ҷарроҳон",
+      w2_t: "КЛКТ ва лазер", w2_d: "Ташхиси дақиқи 3D ва табобати мулоими лазерӣ",
+      w3_t: "Ҳамаи мутахассисон", w3_d: "Имплантолог, ортопед, пародонтолог ва гнатолог дар як ҷо",
+      w4_t: "Муоширати бароҳат", w4_d: "Қабул бо забонҳои тоҷикӣ, русӣ ва форсӣ",
+      srv_title: "Самтҳои клиникаи OROM",
+      srv_sub: "Хизматрасонии лозимаро интихоб кунед — ба машварати ройгон номнавис мекунем",
+      tab_all: "Ҳамаи хизматҳо",
+      tab_adult: "Барои калонсолон",
+      tab_kids: "Стоматологияи кӯдакона",
+      tab_diag: "КЛКТ ва лазер",
+      srv_book_btn: "Номнавис шудан →",
+      cb_title: "Машварати ройгон ва нақшаи табобат",
+      cb_desc: "Намедонед аз чӣ оғоз кунед? Ба муоинаи аввалия дар OROM номнавис шавед — духтур ташхис гузаронида, нархи дақиқро пешакӣ мефаҳмонад.",
+      cb_btn: "Номнавис дар WhatsApp",
+      loc_title: "Тамос ва суроғаи клиника",
+      loc_sub: "Ноҳияи Исмоили Сомонӣ, 2 дақиқа пиёда аз Боғи кӯдакон",
+      addr_full: "кӯч. Шириншоҳ Шоҳтемур, 42 (ошёнаи 1)",
+      addr_hint: "Кушодани роҳ дар харита →",
+      phone_sub: "Номнавис тавассути телефон, WhatsApp ва Telegram",
+      hours_val: "08:00 – 17:00",
+      hours_sub: "Қабул бо номнависи пешакӣ ва дарди шадид",
+      pay_card: "💳 Пардохт бо корт",
+      pay_cash: "💵 Пардохти нақдӣ",
+      pay_wallet: "📱 Ҳамёни электронӣ",
+      langs_chip: "🌐 TJ · RU · FA",
+      form_title: "Номнависи зуд ба қабул",
+      f_who: "Бемор",
+      opt_adult: "Калонсол",
+      opt_child: "Кӯдак",
+      f_srv: "Хизматрасонии лозима",
+      f_name: "Номи шумо",
+      f_time: "Вақти қулай",
+      t_morn: "Субҳ (08:00–12:00)",
+      t_day: "Рӯз (12:00–17:00)",
+      f_note: "Шарҳ (ихтиёрӣ)",
+      f_submit: "Номнавис тавассути WhatsApp",
+      footer_text: "© 2026 Клиникаи стоматологии «OROM» • кӯч. Шоҳтемур, 42, Душанбе",
+      mob_book: "📅 Номнавис",
+      mob_call: "📞 Занг",
+      m_title: "Номнавис ба OROM Dental Clinic",
+      m_submit: "Фиристодани дархост ба WhatsApp",
+      ph_name: "Номи шумо",
+      ph_note: "Чӣ ташвиш медиҳад ё санаи дилхоҳ..."
+    }
+  };
+
+  let currentLang = "ru";
+  let activeCat = "all";
+
+  function populateSelects() {
+    const opts = services.map(function(s) {
+      return '<option value="' + s.id + '">' + s[currentLang] + '</option>';
+    }).join("");
+    const inSel = document.getElementById("inService");
+    const mSel = document.getElementById("mService");
+    const prevIn = inSel.value;
+    const prevM = mSel.value;
+    inSel.innerHTML = opts;
+    mSel.innerHTML = opts;
+    if (prevIn) inSel.value = prevIn;
+    if (prevM) mSel.value = prevM;
+  }
+
+  function renderServices() {
+    const grid = document.getElementById("srvGrid");
+    const list = activeCat === "all" ? services : services.filter(function(s) { return s.cat === activeCat; });
+    grid.innerHTML = list.map(function(s) {
+      const badgeText = currentLang === "ru" ? s.badge_ru : s.badge_tj;
+      const desc = currentLang === "ru" ? s.desc_ru : s.desc_tj;
+      return (
+        '<div class="srv-card">' +
+          '<div>' +
+            '<div class="srv-top">' +
+              '<div class="srv-emoji">' + s.emoji + '</div>' +
+              '<span class="srv-badge ' + s.badge_type + '">' + badgeText + '</span>' +
+            '</div>' +
+            '<h3 style="margin-top:12px;">' + s[currentLang] + '</h3>' +
+            '<p>' + desc + '</p>' +
+          '</div>' +
+          '<button type="button" class="srv-btn" data-book-srv="' + s.id + '">' + dict[currentLang].srv_book_btn + '</button>' +
+        '</div>'
+      );
+    }).join("");
+
+    grid.querySelectorAll("[data-book-srv]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        openBooking(btn.getAttribute("data-book-srv"));
+      });
+    });
+  }
+
+  function openBooking(srvId) {
+    if (srvId) {
+      document.getElementById("mService").value = srvId;
+      const srv = services.find(function(s) { return s.id === srvId; });
+      if (srv && srv.cat === "kids") {
+        document.getElementById("mPatient").selectedIndex = 1;
+      } else {
+        document.getElementById("mPatient").selectedIndex = 0;
+      }
+    }
+    document.getElementById("bookModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeBooking() {
+    document.getElementById("bookModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function sendWA(patient, srvId, time, name, note) {
+    const srv = services.find(function(s) { return s.id === srvId; });
+    const srvName = srv ? srv[currentLang] : srvId;
+    const lines = [
+      currentLang === "tj" ? "Салом! Мехоҳам ба клиникаи OROM номнавис шавам:" : "Салом! Хочу записаться на приём в OROM Dental Clinic:",
+      (currentLang === "tj" ? "Хизматрасонӣ: " : "Услуга: ") + srvName,
+      (currentLang === "tj" ? "Бемор: " : "Пациент: ") + patient,
+      (currentLang === "tj" ? "Вақти қулай: " : "Удобное время: ") + time,
+      (currentLang === "tj" ? "Ном: " : "Имя: ") + name
+    ];
+    if (note) lines.push((currentLang === "tj" ? "Шарҳ: " : "Комментарий: ") + note);
+    window.open("https://wa.me/992980330001?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "tj" ? "tg" : "ru";
+    document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+    document.getElementById("btn-tj").classList.toggle("active", lang === "tj");
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[lang][k]) el.textContent = dict[lang][k];
+    });
+    document.getElementById("inName").placeholder = dict[lang].ph_name;
+    document.getElementById("mName").placeholder = dict[lang].ph_name;
+    document.getElementById("mNote").placeholder = dict[lang].ph_note;
+    populateSelects();
+    renderServices();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeCat = btn.getAttribute("data-cat");
+      renderServices();
+    });
+  });
+
+  document.getElementById("btn-ru").addEventListener("click", function() { setLang("ru"); });
+  document.getElementById("btn-tj").addEventListener("click", function() { setLang("tj"); });
+
+  ["heroBookBtn", "bannerBookBtn", "mobBookBtn"].forEach(function(id) {
+    document.getElementById(id).addEventListener("click", function() { openBooking("consult"); });
+  });
+  document.getElementById("modalCloseBtn").addEventListener("click", closeBooking);
+  document.getElementById("bookModal").addEventListener("click", function(e) {
+    if (e.target === this) closeBooking();
+  });
+
+  document.getElementById("inlineForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    sendWA(
+      document.getElementById("inPatient").options[document.getElementById("inPatient").selectedIndex].text,
+      document.getElementById("inService").value,
+      document.getElementById("inTime").options[document.getElementById("inTime").selectedIndex].text,
+      document.getElementById("inName").value.trim(),
+      ""
+    );
+  });
+
+  document.getElementById("modalForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    sendWA(
+      document.getElementById("mPatient").options[document.getElementById("mPatient").selectedIndex].text,
+      document.getElementById("mService").value,
+      document.getElementById("mTime").options[document.getElementById("mTime").selectedIndex].text,
+      document.getElementById("mName").value.trim(),
+      document.getElementById("mNote").value.trim()
+    );
+  });
+
+  setLang("ru");
+</script>
+</body>
+</html>
