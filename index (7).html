@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadline Studio — Продающие сайты для бизнеса за 48 часов</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #121621;
+      --surface-2: #191f2e;
+      --border: #252d40;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      color: #06131a;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #051610;
+    }
+
+    /* Hero */
+    .hero { padding: 26px 0 22px; }
+    .hero-box {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.2), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 50%),
+                  var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(27px, 5.5vw, 46px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.6px;
+      max-width: 700px;
+      margin-bottom: 14px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #34d399, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-tg {
+      background: #229ed9;
+      color: #ffffff;
+    }
+    .btn-outline {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .metric strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .metric span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 24px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* Cases Grid */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .cases-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .case-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .case-niche {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--blue);
+      border: 1px solid var(--border);
+    }
+    .case-lang {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .case-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+    .case-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .case-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .case-link:active {
+      background: var(--accent);
+      color: #04150e;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .step-card p { font-size: 13px; color: var(--muted); }
+
+    /* Contact Card */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 760px) {
+      .contact-box { grid-template-columns: 1fr 1fr; }
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .c-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .c-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .c-link strong { display: block; font-size: 14px; }
+    .c-link span { font-size: 12px; color: var(--muted); }
+
+    .form-field { margin-bottom: 10px; }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(9, 11, 16, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 60;
+    }
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark">DS</div>
+      <div class="brand-text">
+        <strong>Deadline Studio</strong>
+        <span data-i18n="brand_sub">Web & Digital · SNG</span>
+      </div>
+    </a>
+
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+      <button type="button" class="lang-btn" id="btn-tj">TJ</button>
+      <button type="button" class="lang-btn" id="btn-en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-box">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span data-i18n="hero_pill">Свободен слот на запуск за 48 часов</span>
+      </div>
+      <h1 data-i18n="hero_h1">Создаём <em>продающие сайты</em> для бизнеса за 48 часов</h1>
+      <p data-i18n="hero_desc">Разрабатываем быстрые мобильные сайты, онлайн-меню с корзиной и страницы записи под 2ГИС и Instagram. Работаем по принципу «сначала живой прототип — потом оплата».</p>
+      <div class="hero-actions">
+        <a href="https://t.me/Dead_Line_SNG" target="_blank" class="btn btn-tg" data-i18n="btn_tg">✈️ Написать в Telegram</a>
+        <a href="https://wa.me/992904484033" target="_blank" class="btn btn-primary" data-i18n="btn_wa">💬 Написать в WhatsApp</a>
+        <a href="#cases" class="btn btn-outline" data-i18n="btn_cases">Смотреть демо</a>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <strong>48 ч</strong>
+        <span data-i18n="m_speed">От прототипа до домена</span>
+      </div>
+      <div class="metric">
+        <strong>RU · TJ · EN</strong>
+        <span data-i18n="m_lang">Мультиязычность</span>
+      </div>
+      <div class="metric">
+        <strong>100%</strong>
+        <span data-i18n="m_mob">Скорость на смартфонах</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="sec-head">
+      <h2 data-i18n="cases_title">Живые демо-проекты</h2>
+      <p data-i18n="cases_sub">Откройте любой проект прямо с телефона, чтобы оценить скорость, корзину и переключение языков</p>
+    </div>
+
+    <div class="cases-grid" id="casesGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 data-i18n="how_title">Как мы запускаем сайт за 48 часов</h2>
+      <p data-i18n="how_sub">Прозрачный процесс без долгой переписки и скрытых платежей</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h3 data-i18n="s1_t">Живой прототип</h3>
+        <p data-i18n="s1_d">Вы сразу видите структуру, дизайн и работу сайта с экрана своего телефона ещё до старта оплаты.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h3 data-i18n="s2_t">Наполнение и домен</h3>
+        <p data-i18n="s2_d">Добавляем Ваши реальные фото, точный прайс, подключаем официальный домен (.tj / .com) и HTTPS.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h3 data-i18n="s3_t">Заявки и поддержка</h3>
+        <p data-i18n="s3_d">Привязываем сайт к 2ГИС, Instagram и QR-кодам. Все заказы и записи приходят напрямую в Ваш WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <div>
+        <h2 style="font-size:22px;font-weight:800;" data-i18n="ct_title">Обсудить Ваш проект</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:6px;" data-i18n="ct_desc">Напишите название Вашего бизнеса — подготовим персональный прототип и точный расчёт запуска под ключ.</p>
+
+        <div class="contact-links">
+          <a class="c-link" href="https://t.me/Dead_Line_SNG" target="_blank">
+            <div class="c-icon">✈️</div>
+            <div>
+              <strong>@Dead_Line_SNG</strong>
+              <span data-i18n="c_tg">Telegram — быстрый ответ</span>
+            </div>
+          </a>
+          <a class="c-link" href="https://wa.me/992904484033" target="_blank">
+            <div class="c-icon">💬</div>
+            <div>
+              <strong>+992 904 48 40 33</strong>
+              <span data-i18n="c_wa">WhatsApp — обсудить проект</span>
+            </div>
+          </a>
+          <a class="c-link" href="tel:+992904484033">
+            <div class="c-icon">📞</div>
+            <div>
+              <strong>+992 904 48 40 33</strong>
+              <span data-i18n="c_call">Позвонить напрямую</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <form id="briefForm">
+        <div class="form-field">
+          <label data-i18n="f_biz">Название бизнеса и сфера</label>
+          <input type="text" id="bBiz" required placeholder="Например: клиника, кафе, магазин">
+        </div>
+        <div class="form-field">
+          <label data-i18n="f_name">Ваше имя</label>
+          <input type="text" id="bName" required placeholder="Ваше имя">
+        </div>
+        <div class="form-field">
+          <label data-i18n="f_task">Что нужно на сайте?</label>
+          <textarea id="bTask" rows="3" placeholder="Каталог, корзина в WhatsApp, бронь, языки RU/TJ/EN..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="f_btn">Получить прототип в WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" data-i18n="footer">© 2026 Deadline Studio • Душанбе & СНГ • Запуск сайтов за 48 часов</div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="https://t.me/Dead_Line_SNG" target="_blank" class="btn btn-tg">✈️ Telegram</a>
+  <a href="https://wa.me/992904484033" target="_blank" class="btn btn-primary">💬 WhatsApp</a>
+</div>
+
+<script>
+  const cases = [
+    {
+      url: "./orom/",
+      langs: "RU · TJ",
+      niche_ru: "Стоматология", niche_tj: "Стоматология", niche_en: "Dental Clinic",
+      title: "OROM Dental Clinic",
+      desc_ru: "Сайт семейной клиники с акцентом на бесплатную консультацию, 3D КЛКТ, фильтрацией услуг для взрослых/детей и мгновенной записью в WhatsApp.",
+      desc_tj: "Сомонаи клиникаи оилавӣ бо машварати ройгон, КЛКТ, бахши калонсолон/кӯдакон ва номнавис ба WhatsApp.",
+      desc_en: "Family dental clinic website featuring 3D CBCT, adult & pediatric filtering, and instant WhatsApp booking.",
+      tags_ru: ["Запись на приём", "Взрослым / Детям", "RU / TJ"],
+      tags_tj: ["Номнавис", "Калонсолон / Кӯдакон", "RU / TJ"],
+      tags_en: ["Instant Booking", "Adult & Kids", "RU / TJ"]
+    },
+    {
+      url: "./28monkeys/",
+      langs: "RU · EN · TJ",
+      niche_ru: "Гастробар", niche_tj: "Гастробар", niche_en: "Gastrobar",
+      title: "28 monkeys",
+      desc_ru: "Премиальный сайт гастробара на трёх языках с выбором зоны при брони (VIP, кабинки, основной зал, бар) и корзиной для доставки.",
+      desc_tj: "Сомонаи гастробар бо 3 забон, интихоби толор ҳангоми брон (VIP, кабина, бар) ва сабади фармоиш.",
+      desc_en: "Trilingual gastrobar website with zone-specific table booking (VIP, booths, bar) and WhatsApp cart checkout.",
+      tags_ru: ["3 языка", "Бронь VIP / зон", "QR-меню + корзина"],
+      tags_tj: ["3 забон", "Брони VIP", "QR-меню + сабад"],
+      tags_en: ["3 Languages", "VIP & Zone Booking", "QR Menu + Cart"]
+    },
+    {
+      url: "./caf/",
+      langs: "RU · TJ",
+      niche_ru: "Кафе", niche_tj: "Қаҳвахона", niche_en: "Cafe",
+      title: "Caf",
+      desc_ru: "Аппетитное онлайн-меню с фото, корзиной для доставки и самовывоза и формой брони столика за 15 секунд.",
+      desc_tj: "Менюи онлайн бо аксҳо, сабади фармоиш барои расонидан ва брони миз дар 15 сония.",
+      desc_en: "Visual cafe menu with cart ordering for delivery/pickup and a 15-second table booking flow.",
+      tags_ru: ["Корзина в WhatsApp", "Бронь столика", "QR-меню"],
+      tags_tj: ["Сабад ба WhatsApp", "Брони миз", "QR-меню"],
+      tags_en: ["WhatsApp Cart", "Table Booking", "QR Menu"]
+    },
+    {
+      url: "./dastras/",
+      langs: "RU · TJ",
+      niche_ru: "Ритейл · Сеть", niche_tj: "Шабакаи мағозаҳо", niche_en: "Retail Chain",
+      title: "Сеть супермаркетов «Дастрас»",
+      desc_ru: "Интерактивный каталог по отделам, корзина покупок в WhatsApp, живой поиск по 9+ филиалам Душанбе и форма для поставщиков.",
+      desc_tj: "Каталоги бахшҳо, сабади харид ба WhatsApp, ҷустуҷӯи филиалҳо ва шакл барои таъминкунандагон.",
+      desc_en: "Department catalog with WhatsApp shopping cart, live branch finder across Dushanbe, and B2B supplier intake.",
+      tags_ru: ["Поиск филиалов", "Каталог + корзина", "B2B-форма"],
+      tags_tj: ["Ҷустуҷӯи филиал", "Каталог + сабад", "Барои шарикон"],
+      tags_en: ["Branch Finder", "Catalog + Cart", "B2B Form"]
+    }
+  ];
+
+  const dict = {
+    ru: {
+      brand_sub: "Web & Digital · SNG",
+      hero_pill: "Свободен слот на запуск за 48 часов",
+      hero_h1: "Создаём <em>продающие сайты</em> для бизнеса за 48 часов",
+      hero_desc: "Разрабатываем быстрые мобильные сайты, онлайн-меню с корзиной и страницы записи под 2ГИС и Instagram. Работаем по принципу «сначала живой прототип — потом оплата».",
+      btn_tg: "✈️ Написать в Telegram",
+      btn_wa: "💬 Написать в WhatsApp",
+      btn_cases: "Смотреть демо",
+      m_speed: "От прототипа до домена",
+      m_lang: "Мультиязычность",
+      m_mob: "Скорость на смартфонах",
+      cases_title: "Живые демо-проекты",
+      cases_sub: "Откройте любой проект прямо с телефона, чтобы оценить скорость, корзину и переключение языков",
+      open_demo: "Открыть живое демо →",
+      how_title: "Как мы запускаем сайт за 48 часов",
+      how_sub: "Прозрачный процесс без долгой переписки и скрытых платежей",
+      s1_t: "Живой прототип", s1_d: "Вы сразу видите структуру, дизайн и работу сайта с экрана своего телефона ещё до старта оплаты.",
+      s2_t: "Наполнение и домен", s2_d: "Добавляем Ваши реальные фото, точный прайс, подключаем официальный домен (.tj / .com) и HTTPS.",
+      s3_t: "Заявки и поддержка", s3_d: "Привязываем сайт к 2ГИС, Instagram и QR-кодам. Все заказы и записи приходят напрямую в Ваш WhatsApp.",
+      ct_title: "Обсудить Ваш проект",
+      ct_desc: "Напишите название Вашего бизнеса — подготовим персональный прототип и точный расчёт запуска под ключ.",
+      c_tg: "Telegram — быстрый ответ",
+      c_wa: "WhatsApp — обсудить проект",
+      c_call: "Позвонить напрямую",
+      f_biz: "Название бизнеса и сфера",
+      f_name: "Ваше имя",
+      f_task: "Что нужно на сайте?",
+      f_btn: "Получить прототип в WhatsApp",
+      ph_biz: "Например: клиника, кафе, магазин",
+      ph_name: "Ваше имя",
+      ph_task: "Каталог, корзина в WhatsApp, бронь, языки RU/TJ/EN...",
+      footer: "© 2026 Deadline Studio • Душанбе & СНГ • Запуск сайтов за 48 часов"
+    },
+    tj: {
+      brand_sub: "Web & Digital · SNG",
+      hero_pill: "Ҷойи озод барои сохтани сомона дар 48 соат",
+      hero_h1: "Сохтани <em>сомонаҳои фурӯшанда</em> барои бизнес дар 48 соат",
+      hero_desc: "Сомонаҳои тез барои телефон, QR-меню бо сабад ва саҳифаҳои номнавис барои 2ГИС ва Instagram. Аввал прототипи тайёрро мебинед — баъд пардохт мекунед.",
+      btn_tg: "✈️ Навиштан дар Telegram",
+      btn_wa: "💬 Навиштан дар WhatsApp",
+      btn_cases: "Дидани намунаҳо",
+      m_speed: "Аз прототип то домен",
+      m_lang: "Чандзабона",
+      m_mob: "Суръат дар телефон",
+      cases_title: "Намунаҳои тайёр",
+      cases_sub: "Ҳар як лоиҳаро аз телефон кушода, суръат, сабад ва ивазкунии забонҳоро санҷед",
+      open_demo: "Кушодани намуна →",
+      how_title: "Чӣ тавр сомонаро дар 48 соат омода мекунем",
+      how_sub: "Раванди шаффоф ва зуд бидуни харҷи иловагӣ",
+      s1_t: "Прототипи зинда", s1_d: "Шумо пеш аз пардохт дизайн ва кори сомонаро мустақиман дар телефони худ мебинед.",
+      s2_t: "Аксҳо ва домен", s2_d: "Аксҳои воқеӣ, нархнома ва домени расмии Шуморо (.tj / .com) бо HTTPS пайваст мекунем.",
+      s3_t: "Фармоиш ва дастгирӣ", s3_d: "Сомонаро ба 2ГИС, Instagram ва QR-код мепайвандем. Ҳамаи дархостҳо ба WhatsApp-и Шумо меоянд.",
+      ct_title: "Муҳокимаи лоиҳаи Шумо",
+      ct_desc: "Номи бизнеси худро нависед — прототипи шахсӣ ва ҳисоби дақиқро омода мекунем.",
+      c_tg: "Telegram — ҷавоби зуд",
+      c_wa: "WhatsApp — муҳокимаи лоиҳа",
+      c_call: "Занги мустақим",
+      f_biz: "Ном ва самти бизнес",
+      f_name: "Номи шумо",
+      f_task: "Дар сомона чӣ лозим аст?",
+      f_btn: "Гирифтани прототип дар WhatsApp",
+      ph_biz: "Масалан: клиника, кафе, мағоза",
+      ph_name: "Номи шумо",
+      ph_task: "Каталог, сабад ба WhatsApp, брон, забонҳои TJ/RU/EN...",
+      footer: "© 2026 Deadline Studio • Душанбе & ИДМ • Сохтани сомона дар 48 соат"
+    },
+    en: {
+      brand_sub: "Web & Digital · SNG",
+      hero_pill: "Available slot for 48-hour launch",
+      hero_h1: "We build <em>high-converting websites</em> in 48 hours",
+      hero_desc: "Fast mobile-first websites, QR menus with WhatsApp carts, and instant booking pages for 2GIS & Instagram ads. See your live prototype first — pay only when you love it.",
+      btn_tg: "✈️ Message on Telegram",
+      btn_wa: "💬 Message on WhatsApp",
+      btn_cases: "View Live Demos",
+      m_speed: "Prototype to live domain",
+      m_lang: "Multi-language ready",
+      m_mob: "Mobile-first speed",
+      cases_title: "Live Demo Showcase",
+      cases_sub: "Open any project on your phone to test speed, WhatsApp cart checkout, and instant language switching",
+      open_demo: "Open Live Demo →",
+      how_title: "How we launch in 48 hours",
+      how_sub: "Simple, transparent process with zero fluff",
+      s1_t: "Live Prototype First", s1_d: "Preview the actual layout, design, and interactive flow on your phone before paying.",
+      s2_t: "Real Content & Domain", s2_d: "We add your real photos, exact pricing, and connect your official domain (.tj / .com) with HTTPS.",
+      s3_t: "Direct WhatsApp Leads", s3_d: "Link to 2GIS, Instagram, and QR stands so every order and booking goes straight to your WhatsApp.",
+      ct_title: "Start Your Project",
+      ct_desc: "Send us your business name — we'll craft a tailored live demo and turnkey quote.",
+      c_tg: "Telegram — fast response",
+      c_wa: "WhatsApp — chat now",
+      c_call: "Call directly",
+      f_biz: "Business name & niche",
+      f_name: "Your name",
+      f_task: "What do you need?",
+      f_btn: "Request Prototype on WhatsApp",
+      ph_biz: "e.g. Dental clinic, cafe, retail store",
+      ph_name: "Your name",
+      ph_task: "Catalog, WhatsApp cart, booking, RU/TJ/EN...",
+      footer: "© 2026 Deadline Studio • Dushanbe & CIS • 48-Hour Web Launches"
+    }
+  };
+
+  let currentLang = "ru";
+
+  function renderCases() {
+    const grid = document.getElementById("casesGrid");
+    grid.innerHTML = cases.map(function(c) {
+      const tags = c["tags_" + currentLang].map(function(t) {
+        return '<span class="case-tag">' + t + '</span>';
+      }).join("");
+      return (
+        '<div class="case-card">' +
+          '<div>' +
+            '<div class="case-top">' +
+              '<span class="case-niche">' + c["niche_" + currentLang] + '</span>' +
+              '<span class="case-lang">' + c.langs + '</span>' +
+            '</div>' +
+            '<h3>' + c.title + '</h3>' +
+            '<p>' + c["desc_" + currentLang] + '</p>' +
+            '<div class="case-tags">' + tags + '</div>' +
+          '</div>' +
+          '<a class="case-link" href="' + c.url + '">' + dict[currentLang].open_demo + '</a>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "tj" ? "tg" : lang;
+    ["ru", "tj", "en"].forEach(function(l) {
+      document.getElementById("btn-" + l).classList.toggle("active", l === lang);
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[lang][k]) {
+        if (k === "hero_h1") el.innerHTML = dict[lang][k];
+        else el.textContent = dict[lang][k];
+      }
+    });
+    document.getElementById("bBiz").placeholder = dict[lang].ph_biz;
+    document.getElementById("bName").placeholder = dict[lang].ph_name;
+    document.getElementById("bTask").placeholder = dict[lang].ph_task;
+    renderCases();
+  }
+
+  document.getElementById("btn-ru").addEventListener("click", function() { setLang("ru"); });
+  document.getElementById("btn-tj").addEventListener("click", function() { setLang("tj"); });
+  document.getElementById("btn-en").addEventListener("click", function() { setLang("en"); });
+
+  document.getElementById("briefForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const biz = document.getElementById("bBiz").value.trim();
+    const name = document.getElementById("bName").value.trim();
+    const task = document.getElementById("bTask").value.trim();
+    const text = "Салом! Заявка с сайта Deadline Studio:\nБизнес: " + biz + "\nИмя: " + name + (task ? "\nЗадача: " + task : "");
+    window.open("https://wa.me/992904484033?text=" + encodeURIComponent(text), "_blank");
+  });
+
+  setLang("ru");
+</script>
+</body>
+</html>
