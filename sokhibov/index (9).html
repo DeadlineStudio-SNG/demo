@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Sokhibov (Анварджон Сохибов) — Стоматолог в Душанбе | Терапия, Ортопедия, Ортодонтия</title>
+  <style>
+    :root {
+      --bg: #0b111c;
+      --surface: #121b2c;
+      --surface-2: #19253b;
+      --border: #263654;
+      --blue: #2563eb;
+      --blue-light: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --white: #ffffff;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #16a34a;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 28, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    /* Hero */
+    .hero { padding: 20px 0 18px; }
+    .hero-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.28), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.16), transparent 50%),
+                  var(--surface);
+      padding: 28px 20px 24px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .pill-blue {
+      background: var(--blue-soft);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5.5vw, 42px);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 10px;
+      max-width: 650px;
+      letter-spacing: -0.4px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--blue-light);
+    }
+    .hero p {
+      font-size: 15px;
+      color: #cbd5e1;
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* Quick stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--blue-light);
+      font-weight: 900;
+    }
+    .stat-box span { font-size: 11px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 24px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 22px; font-weight: 900; letter-spacing: -0.3px; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* Directions Grid */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .dir-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .dir-card:hover {
+      border-color: var(--blue-light);
+      transform: translateY(-2px);
+    }
+    .dir-img-wrap {
+      width: 100%;
+      height: 165px;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .dir-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dir-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 17, 28, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .dir-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+    .dir-body h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .dir-body p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .dir-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dir-list li {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dir-list li::before {
+      content: "✓";
+      color: var(--blue-light);
+      font-weight: 900;
+    }
+    .dir-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dir-btn:active { background: var(--blue); color: #fff; }
+
+    /* Approach / Advantages */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .adv-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .adv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .adv-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue-light);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .adv-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 5px; }
+    .adv-card p { font-size: 13px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .faq-q span.plus {
+      color: var(--blue-light);
+      font-size: 20px;
+      font-weight: 700;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-q span.plus { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact & Booking */
+    .contact-grid {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 760px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .c-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .c-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .c-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      color: var(--blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .c-item strong { display: block; font-size: 14px; }
+    .c-item span { font-size: 12px; color: var(--muted); }
+
+    .form-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .form-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 12px; }
+    .form-field { margin-bottom: 10px; }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 490px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 18px; font-weight: 800; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; }
+    .modal-footer { padding: 12px 18px 18px; border-top: 1px solid var(--border); }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 17, 28, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 10px;
+      z-index: 60;
+    }
+    @media (min-width: 768px) {
+      .mobile-bar { display: none; }
+      body { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4C4.8 4 3.5 5.8 3.5 8.2c0 2.7 1.1 5.6 2 8.2.5 1.4 1.2 3.1 2.2 3.1 1 0 1.4-1.7 1.9-3.2.4-1.2.9-2.3 2.4-2.3s2 1.1 2.4 2.3c.5 1.5.9 3.2 1.9 3.2 1 0 1.7-1.7 2.2-3.1.9-2.6 2-5.5 2-8.2C20.5 5.8 19.2 4 17 4c-1.8 0-3.1.9-5 .9S8.8 4 7 4z"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>dr_sokhibov</strong>
+        <span data-i18n="brand_sub">Врач-стоматолог · Душанбе</span>
+      </div>
+    </a>
+
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+      <button type="button" class="lang-btn" id="btn-tj">TJ</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-card">
+      <img class="hero-bg" src="https://images.pexels.com/photos/4269265/pexels-photo-4269265.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Стоматолог Душанбе">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="pill pill-blue" data-i18n="b_opt">🔬 Высокоточное лечение с оптикой</span>
+          <span class="pill">📍 <span data-i18n="b_addr">ул. Маяковского, 72/1</span></span>
+        </div>
+        <h1 data-i18n="hero_h1">Доктор <em>Анварджон Сохибов</em> — современная стоматология</h1>
+        <p data-i18n="hero_desc">Терапия, ортопедия и ортодонтия с использованием увеличительной оптики, коффердама и фотопротокола «До и После». Индивидуальный подбор плана лечения и бережный подход к каждому пациенту.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroBookBtn" data-i18n="btn_book">📅 Записаться на консультацию</button>
+          <a href="#directions" class="btn btn-outline" data-i18n="btn_dir">Направления приёма</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <strong>3 в 1</strong>
+        <span data-i18n="st1">Терапия · Ортопедия · Ортодонтия</span>
+      </div>
+      <div class="stat-box">
+        <strong>Оптика</strong>
+        <span data-i18n="st2">Точность под увеличением</span>
+      </div>
+      <div class="stat-box">
+        <strong>До / После</strong>
+        <span data-i18n="st3">Открытые результаты</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="directions">
+    <div class="sec-head">
+      <h2 data-i18n="dir_title">Основные направления работы</h2>
+      <p data-i18n="dir_sub">Выберите нужное направление — подберём удобное время и подробно разберём Ваш случай</p>
+    </div>
+
+    <div class="dir-grid" id="dirGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 data-i18n="adv_title">Современный подход в каждой детали</h2>
+      <p data-i18n="adv_sub">Почему пациенты доверяют свою улыбку доктору Сохибову</p>
+    </div>
+
+    <div class="adv-grid">
+      <div class="adv-card">
+        <span class="adv-num">01 · ОПТИКА</span>
+        <h3 data-i18n="a1_t">Высокоточная стоматология</h3>
+        <p data-i18n="a1_d">Работа в стоматологических бинокулярах позволяет видеть микротрещины и скрытый кариес, сохраняя максимум здоровых тканей зуба.</p>
+      </div>
+      <div class="adv-card">
+        <span class="adv-num">02 · ПРОТОКОЛ</span>
+        <h3 data-i18n="a2_t">Изоляция и фото «До и После»</h3>
+        <p data-i18n="a2_d">Применение коффердама гарантирует стерильность и долговечность реставраций, а фотопротокол наглядно показывает результат работы.</p>
+      </div>
+      <div class="adv-card">
+        <span class="adv-num">03 · ПЛАН</span>
+        <h3 data-i18n="a3_t">Понятный и честный план</h3>
+        <p data-i18n="a3_d">На консультации объясняем каждый этап простым языком, называем сроки и согласовываем удобный график визитов заранее.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <h2 data-i18n="faq_title">Частые вопросы пациентов</h2>
+      <p data-i18n="faq_sub">Короткие ответы доктора на самые популярные вопросы перед приёмом</p>
+    </div>
+
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <section id="contacts">
+    <div class="contact-grid">
+      <div>
+        <h2 style="font-size:22px;font-weight:900;" data-i18n="ct_title">Запись и контакты</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:5px;" data-i18n="ct_desc">Напишите напрямую в WhatsApp — подберём самое удобное для Вас время консультации и ответим на все вопросы.</p>
+
+        <div class="c-list">
+          <a class="c-item" href="https://maps.google.com/?q=Маяковского+72/1+Душанбе" target="_blank">
+            <div class="c-icon">📍</div>
+            <div>
+              <strong data-i18n="addr_full">Душанбе, ул. Маяковского, 72/1</strong>
+              <span data-i18n="addr_hint">Открыть маршрут на карте →</span>
+            </div>
+          </a>
+          <a class="c-item" href="tel:+992403699999">
+            <div class="c-icon">📞</div>
+            <div>
+              <strong>+992 403 69 99 99</strong>
+              <span data-i18n="phone_sub">Звонок или запись через WhatsApp</span>
+            </div>
+          </a>
+          <a class="c-item" href="https://instagram.com/dr_sokhibov" target="_blank">
+            <div class="c-icon">📸</div>
+            <div>
+              <strong>@dr_sokhibov</strong>
+              <span data-i18n="ig_sub">Кейсы «До и После» и полезные видео</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <h3 data-i18n="form_title">Записаться на консультацию</h3>
+        <form id="inlineForm">
+          <div class="form-field">
+            <label data-i18n="f_dir">Направление</label>
+            <select id="inDir"></select>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label data-i18n="f_name">Ваше имя</label>
+              <input type="text" id="inName" required placeholder="Рустам">
+            </div>
+            <div class="form-field">
+              <label data-i18n="f_time">Удобное время</label>
+              <select id="inTime">
+                <option value="Первая половина дня" data-i18n="t_morn">Первая половина дня</option>
+                <option value="Вторая половина дня" data-i18n="t_day">Вторая половина дня</option>
+                <option value="Ближайшее свободное окно" data-i18n="t_soon">Ближайшее свободное</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label data-i18n="f_note">Что беспокоит (необязательно)</label>
+            <input type="text" id="inNote" placeholder="Например: консультация по брекетам / реставрация">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="f_btn">Записаться в WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" data-i18n="footer">© 2026 Dr. Anvarjon Sokhibov (@dr_sokhibov) • Душанбе, ул. Маяковского, 72/1</div>
+</footer>
+
+<div class="mobile-bar">
+  <button type="button" class="btn btn-primary" id="mobBookBtn" data-i18n="mob_book">📅 Записаться</button>
+  <a href="tel:+992403699999" class="btn btn-outline" data-i18n="mob_call">📞 Звонок</a>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-backdrop" id="bookModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 data-i18n="m_title">Запись к доктору Сохибову</h3>
+      <button type="button" class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <form id="modalForm">
+      <div class="modal-body">
+        <div class="form-field">
+          <label data-i18n="f_dir">Направление</label>
+          <select id="mDir"></select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label data-i18n="f_name">Ваше имя</label>
+            <input type="text" id="mName" required placeholder="Ваше имя">
+          </div>
+          <div class="form-field">
+            <label data-i18n="f_time">Удобное время</label>
+            <select id="mTime">
+              <option value="Первая половина дня" data-i18n="t_morn">Первая половина дня</option>
+              <option value="Вторая половина дня" data-i18n="t_day">Вторая половина дня</option>
+              <option value="Ближайшее свободное окно" data-i18n="t_soon">Ближайшее свободное</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label data-i18n="f_note">Комментарий (необязательно)</label>
+          <textarea id="mNote" rows="2" placeholder="Опишите вопрос или желаемый день..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-green" style="width:100%;" data-i18n="m_btn">Отправить заявку в WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const directions = [
+    {
+      id: "therapy",
+      img: "https://images.pexels.com/photos/5355698/pexels-photo-5355698.jpeg?auto=compress&cs=tinysrgb&w=600",
+      tag_ru: "Под увеличением", tag_tj: "Бо дақиқии баланд",
+      ru: "Терапия и реставрация", tj: "Терапия ва барқарорсозӣ",
+      desc_ru: "Лечение кариеса и художественная реставрация зубов с сохранением естественной анатомии.",
+      desc_tj: "Табобати кариес ва барқарорсозии зебои дандон бо нигоҳ доштани шакли табиӣ.",
+      list_ru: ["Лечение кариеса с коффердамом", "Эстетическая реставрация зубов", "Работа в бинокулярах без боли"],
+      list_tj: ["Табобати кариес бо коффердам", "Барқарорсозии эстетикии дандон", "Табобати бедард бо оптика"]
+    },
+    {
+      id: "orthopedics",
+      img: "https://images.pexels.com/photos/7298633/pexels-photo-7298633.jpeg?auto=compress&cs=tinysrgb&w=600",
+      tag_ru: "Эстетика улыбки", tag_tj: "Зебоии табассум",
+      ru: "Ортопедия", tj: "Ортопедия",
+      desc_ru: "Надёжное восстановление разрушенных зубов и создание естественной, гармоничной улыбки.",
+      desc_tj: "Барқарорсозии боэътимоди дандонҳо ва эҷоди табассуми табиӣ ва зебо.",
+      list_ru: ["Керамические коронки и накладки", "Эстетические виниры", "Точный расчёт прикуса"],
+      list_tj: ["Тоҷҳои керамикӣ ва сирконий", "Винирҳои эстетикӣ", "Ҳисоби дақиқи прикус"]
+    },
+    {
+      id: "orthodontics",
+      img: "https://images.pexels.com/photos/6528907/pexels-photo-6528907.jpeg?auto=compress&cs=tinysrgb&w=600",
+      tag_ru: "Брекеты", tag_tj: "Брекетҳо",
+      ru: "Ортодонтия", tj: "Ортодонтия",
+      desc_ru: "Правильное выравнивание зубов и комплексное исправление прикуса с долгосрочным результатом.",
+      desc_tj: "Рост кардани дандонҳо ва ислоҳи дурусти прикус бо натиҷаи устувор.",
+      list_ru: ["Современные брекет-системы", "Грамотная работа с обеими челюстями", "Контроль на каждом этапе"],
+      list_tj: ["Системаҳои муосири брекет", "Ислоҳи комплексии ҳарду ҷоғ", "Назорати доимӣ дар ҳар марҳила"]
+    }
+  ];
+
+  const faqs = [
+    {
+      q_ru: "Почему нельзя ставить брекеты только на одну челюсть?",
+      a_ru: "Зубы верхней и нижней челюсти работают как единый механизм. Если выровнять только один ряд, нарушается смыкание (прикус), появляется перегрузка сустава и стираемость эмали. На консультации мы разбираем именно Ваш случай и подбираем безопасный план.",
+      q_tj: "Чаро брекетро танҳо ба як ҷоғ гузоштан тавсия намешавад?",
+      a_tj: "Дандонҳои ҷоғи боло ва поён ҳамчун як системаи ягона кор мекунанд. Агар танҳо як қатор рост карда шавад, басташавии дандонҳо вайрон мешавад. Дар машварат ҳолати Шуморо дақиқ таҳлил мекунем."
+    },
+    {
+      q_ru: "Зачем стоматологу бинокуляры (оптика) и коффердам?",
+      a_ru: "Увеличение позволяет увидеть то, что незаметно невооружённым глазом, и убрать только поражённые ткани. Коффердам полностью изолирует зуб от влаги — благодаря этому пломбы и реставрации служат годами.",
+      q_tj: "Чаро бинокуляр (оптика) ва коффердам муҳим аст?",
+      a_tj: "Калонкунӣ имкон медиҳад, ки дандон бо дақиқии баланд табобат шавад. Коффердам дандонро аз намӣ муҳофизат мекунад ва пломба солҳои дароз устувор мемонад."
+    },
+    {
+      q_ru: "Как проходит первая консультация?",
+      a_ru: "Проводим подробный осмотр, обсуждаем Ваши пожелания, показываем проблемные зоны и составляем пошаговый план лечения с понятными сроками и стоимостью.",
+      q_tj: "Машварати аввал чӣ гуна мегузарад?",
+      a_tj: "Муоинаи пурра гузаронида мешавад, саволҳои Шуморо баррасӣ мекунем ва нақшаи дақиқи табобатро бо муҳлат ва нарх тартиб медиҳем."
+    }
+  ];
+
+  const dict = {
+    ru: {
+      brand_sub: "Врач-стоматолог · Душанбе",
+      b_opt: "🔬 Высокоточное лечение с оптикой",
+      b_addr: "ул. Маяковского, 72/1",
+      hero_h1: "Доктор <em>Анварджон Сохибов</em> — современная стоматология",
+      hero_desc: "Терапия, ортопедия и ортодонтия с использованием увеличительной оптики, коффердама и фотопротокола «До и После». Индивидуальный подбор плана лечения и бережный подход к каждому пациенту.",
+      btn_book: "📅 Записаться на консультацию",
+      btn_dir: "Направления приёма",
+      st1: "Терапия · Ортопедия · Ортодонтия",
+      st2: "Точность под увеличением",
+      st3: "Открытые результаты",
+      dir_title: "Основные направления работы",
+      dir_sub: "Выберите нужное направление — подберём удобное время и подробно разберём Ваш случай",
+      dir_btn: "Записаться на консультацию →",
+      adv_title: "Современный подход в каждой детали",
+      adv_sub: "Почему пациенты доверяют свою улыбку доктору Сохибову",
+      a1_t: "Высокоточная стоматология", a1_d: "Работа в стоматологических бинокулярах позволяет видеть микротрещины и скрытый кариес, сохраняя максимум здоровых тканей зуба.",
+      a2_t: "Изоляция и фото «До и После»", a2_d: "Применение коффердама гарантирует стерильность и долговечность реставраций, а фотопротокол наглядно показывает результат работы.",
+      a3_t: "Понятный и честный план", a3_d: "На консультации объясняем каждый этап простым языком, называем сроки и согласовываем удобный график визитов заранее.",
+      faq_title: "Частые вопросы пациентов",
+      faq_sub: "Короткие ответы доктора на самые популярные вопросы перед приёмом",
+      ct_title: "Запись и контакты",
+      ct_desc: "Напишите напрямую в WhatsApp — подберём самое удобное для Вас время консультации и ответим на все вопросы.",
+      addr_full: "Душанбе, ул. Маяковского, 72/1",
+      addr_hint: "Открыть маршрут на карте →",
+      phone_sub: "Звонок или запись через WhatsApp",
+      ig_sub: "Кейсы «До и После» и полезные видео",
+      form_title: "Записаться на консультацию",
+      f_dir: "Направление",
+      opt_consult: "Общая консультация и осмотр",
+      f_name: "Ваше имя",
+      f_time: "Удобное время",
+      t_morn: "Первая половина дня",
+      t_day: "Вторая половина дня",
+      t_soon: "Ближайшее свободное",
+      f_note: "Что беспокоит (необязательно)",
+      f_btn: "Записаться в WhatsApp",
+      footer: "© 2026 Dr. Anvarjon Sokhibov (@dr_sokhibov) • Душанбе, ул. Маяковского, 72/1",
+      mob_book: "📅 Записаться",
+      mob_call: "📞 Звонок",
+      m_title: "Запись к доктору Сохибову",
+      m_btn: "Отправить заявку в WhatsApp",
+      ph_name: "Ваше имя",
+      ph_note: "Например: консультация по брекетам / реставрация"
+    },
+    tj: {
+      brand_sub: "Духтури дандонпизишк · Душанбе",
+      b_opt: "🔬 Табобати дақиқ бо оптика",
+      b_addr: "кӯч. Маяковский, 72/1",
+      hero_h1: "Доктор <em>Анварҷон Соҳибов</em> — стоматологияи муосир",
+      hero_desc: "Терапия, ортопедия ва ортодонтия бо истифодаи оптикаи калонкунанда, коффердам ва аксҳои «Пеш ва Баъд». Нақшаи инфиродии табобат ва муносибати эҳтиёткорона ба ҳар бемор.",
+      btn_book: "📅 Номнавис ба машварат",
+      btn_dir: "Самтҳои қабул",
+      st1: "Терапия · Ортопедия · Ортодонтия",
+      st2: "Дақиқӣ бо оптика",
+      st3: "Натиҷаҳои воқеӣ",
+      dir_title: "Самтҳои асосии фаъолият",
+      dir_sub: "Самти лозимаро интихоб кунед — вақти барои Шумо қулайро муайян мекунем",
+      dir_btn: "Номнавис ба машварат →",
+      adv_title: "Муносибати муосир дар ҳар ҷузъиёт",
+      adv_sub: "Чаро беморон табассуми худро ба доктор Соҳибов бовар мекунанд",
+      a1_t: "Стоматологияи дақиқи баланд", a1_d: "Кор бо бинокуляр имкон медиҳад, ки нуқсонҳои хурдтаринро дида, бофтаҳои солими дандонро ҳифз кунем.",
+      a2_t: "Коффердам ва «Пеш ва Баъд»", a2_d: "Истифодаи коффердам устувории пломбаро кафолат медиҳад ва аксҳо натиҷаи кори анҷомшударо нишон медиҳанд.",
+      a3_t: "Нақшаи шаффофи табобат", a3_d: "Дар машварат ҳар марҳиларо содда мефаҳмонем ва вақту нархро пешакӣ мувофиқа мекунем.",
+      faq_title: "Саволҳои маъмули беморон",
+      faq_sub: "Ҷавобҳои кӯтоҳи духтур ба саволҳои асосӣ пеш аз қабул",
+      ct_title: "Номнавис ва тамос",
+      ct_desc: "Мустақиман ба WhatsApp нависед — вақти барои Шумо қулайро интихоб карда, ба ҳама саволҳо ҷавоб медиҳем.",
+      addr_full: "Душанбе, кӯч. Маяковский, 72/1",
+      addr_hint: "Кушодани роҳ дар харита →",
+      phone_sub: "Занг ё номнавис тавассути WhatsApp",
+      ig_sub: "Натиҷаҳои «Пеш ва Баъд» ва видеоҳои муфид",
+      form_title: "Номнавис ба машварат",
+      f_dir: "Самти қабул",
+      opt_consult: "Машварати умумӣ ва муоина",
+      f_name: "Номи шумо",
+      f_time: "Вақти қулай",
+      t_morn: "Нимаи аввали рӯз",
+      t_day: "Нимаи дуюми рӯз",
+      t_soon: "Вақти наздиктарини озод",
+      f_note: "Чӣ ташвиш медиҳад (ихтиёрӣ)",
+      f_btn: "Номнавис дар WhatsApp",
+      footer: "© 2026 Dr. Anvarjon Sokhibov (@dr_sokhibov) • Душанбе, кӯч. Маяковский, 72/1",
+      mob_book: "📅 Номнавис",
+      mob_call: "📞 Занг",
+      m_title: "Номнавис ба доктор Соҳибов",
+      m_btn: "Фиристодани дархост ба WhatsApp",
+      ph_name: "Номи шумо",
+      ph_note: "Масалан: машварат оид ба брекет / барқарорсозӣ"
+    }
+  };
+
+  let currentLang = "ru";
+
+  function populateSelects() {
+    const opts = '<option value="consult">' + dict[currentLang].opt_consult + '</option>' +
+      directions.map(function(d) {
+        return '<option value="' + d.id + '">' + d[currentLang] + '</option>';
+      }).join("");
+    ["inDir", "mDir"].forEach(function(id) {
+      const sel = document.getElementById(id);
+      const prev = sel.value;
+      sel.innerHTML = opts;
+      if (prev) sel.value = prev;
+    });
+  }
+
+  function renderDirections() {
+    const grid = document.getElementById("dirGrid");
+    grid.innerHTML = directions.map(function(d) {
+      const tag = currentLang === "ru" ? d.tag_ru : d.tag_tj;
+      const desc = currentLang === "ru" ? d.desc_ru : d.desc_tj;
+      const items = (currentLang === "ru" ? d.list_ru : d.list_tj).map(function(i) {
+        return '<li>' + i + '</li>';
+      }).join("");
+      return (
+        '<div class="dir-card">' +
+          '<div class="dir-img-wrap">' +
+            '<img src="' + d.img + '" alt="' + d[currentLang] + '" loading="lazy">' +
+            '<span class="dir-tag">' + tag + '</span>' +
+          '</div>' +
+          '<div class="dir-body">' +
+            '<div>' +
+              '<h3>' + d[currentLang] + '</h3>' +
+              '<p>' + desc + '</p>' +
+              '<ul class="dir-list">' + items + '</ul>' +
+            '</div>' +
+            '<button type="button" class="dir-btn" data-dir="' + d.id + '">' + dict[currentLang].dir_btn + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    grid.querySelectorAll("[data-dir]").forEach(function(btn) {
+      btn.addEventListener("click", function() { openModal(btn.getAttribute("data-dir")); });
+    });
+  }
+
+  function renderFaq() {
+    const list = document.getElementById("faqList");
+    list.innerHTML = faqs.map(function(f, idx) {
+      const q = currentLang === "ru" ? f.q_ru : f.q_tj;
+      const a = currentLang === "ru" ? f.a_ru : f.a_tj;
+      return (
+        '<div class="faq-item' + (idx === 0 ? ' open' : '') + '">' +
+          '<button type="button" class="faq-q"><span>' + q + '</span><span class="plus">+</span></button>' +
+          '<div class="faq-a">' + a + '</div>' +
+        '</div>'
+      );
+    }).join("");
+
+    list.querySelectorAll(".faq-q").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  }
+
+  function openModal(dirId) {
+    if (dirId) document.getElementById("mDir").value = dirId;
+    document.getElementById("bookModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    document.getElementById("bookModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function sendWA(dirSelId, timeSelId, nameId, noteId) {
+    const dirSel = document.getElementById(dirSelId);
+    const timeSel = document.getElementById(timeSelId);
+    const dirText = dirSel.options[dirSel.selectedIndex].text;
+    const timeText = timeSel.options[timeSel.selectedIndex].text;
+    const name = document.getElementById(nameId).value.trim();
+    const note = document.getElementById(noteId).value.trim();
+    const lines = [
+      currentLang === "tj" ? "Салом, доктор Анварҷон! Мехоҳам ба машварат номнавис шавам:" : "Салом, доктор Анварджон! Хочу записаться на консультацию:",
+      (currentLang === "tj" ? "Самт: " : "Направление: ") + dirText,
+      (currentLang === "tj" ? "Вақти қулай: " : "Удобное время: ") + timeText,
+      (currentLang === "tj" ? "Ном: " : "Имя: ") + name
+    ];
+    if (note) lines.push((currentLang === "tj" ? "Шарҳ: " : "Комментарий: ") + note);
+    window.open("https://wa.me/992403699999?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "tj" ? "tg" : "ru";
+    document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+    document.getElementById("btn-tj").classList.toggle("active", lang === "tj");
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[lang][k]) {
+        if (k === "hero_h1") el.innerHTML = dict[lang][k];
+        else el.textContent = dict[lang][k];
+      }
+    });
+    document.getElementById("inName").placeholder = dict[lang].ph_name;
+    document.getElementById("mName").placeholder = dict[lang].ph_name;
+    document.getElementById("inNote").placeholder = dict[lang].ph_note;
+    document.getElementById("mNote").placeholder = dict[lang].ph_note;
+    populateSelects();
+    renderDirections();
+    renderFaq();
+  }
+
+  document.getElementById("btn-ru").addEventListener("click", function() { setLang("ru"); });
+  document.getElementById("btn-tj").addEventListener("click", function() { setLang("tj"); });
+  document.getElementById("heroBookBtn").addEventListener("click", function() { openModal("consult"); });
+  document.getElementById("mobBookBtn").addEventListener("click", function() { openModal("consult"); });
+  document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+  document.getElementById("bookModal").addEventListener("click", function(e) { if (e.target === this) closeModal(); });
+
+  document.getElementById("inlineForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    sendWA("inDir", "inTime", "inName", "inNote");
+  });
+  document.getElementById("modalForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    sendWA("mDir", "mTime", "mName", "mNote");
+  });
+
+  setLang("ru");
+</script>
+</body>
+</html>
