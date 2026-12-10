@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUKA Tajikistan — Официальный магазин спорттоваров и экипировки в Душанбе</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #141418;
+      --surface-2: #1d1d23;
+      --border: #2a2a33;
+      --red: #e11d2e;
+      --red-dark: #be1222;
+      --red-soft: rgba(225, 29, 46, 0.16);
+      --green: #16a34a;
+      --alif: #10b981;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(225, 29, 46, 0.35);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1.05;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cart-header-btn.has-items {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(225, 29, 46, 0.35);
+    }
+    .cart-badge {
+      background: var(--red);
+      color: #fff;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-header-btn.has-items .cart-badge {
+      background: #fff;
+      color: var(--red);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero { padding: 18px 0 18px; }
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 365px;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid var(--border);
+      background: #141418;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 28px 20px 24px;
+      background: linear-gradient(to top, rgba(11, 11, 13, 0.98) 18%, rgba(28, 10, 14, 0.62) 65%, rgba(11, 11, 13, 0.25) 100%);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+    }
+    .pill-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .pill-alif {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5.5vw, 44px);
+      font-weight: 900;
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+      max-width: 680px;
+    }
+    .hero h1 span { color: var(--red); }
+    .hero p {
+      font-size: 15px;
+      color: #d1d5db;
+      max-width: 560px;
+      margin-bottom: 20px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(225, 29, 46, 0.35);
+    }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+    }
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* Info Strip */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 8px;
+      text-align: center;
+    }
+    .info-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--red);
+      font-weight: 900;
+    }
+    .info-box span { font-size: 11px; color: var(--muted); }
+
+    /* Alif Banner */
+    .alif-strip {
+      margin-top: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(20, 20, 24, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 18px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .alif-strip strong { display: block; font-size: 15px; color: #6ee7b7; font-weight: 800; }
+    .alif-strip span { font-size: 13px; color: #d1d5db; }
+
+    /* Sections */
+    section { padding: 24px 0; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 23px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2px; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Product Grid */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 740px) {
+      .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-img-wrap {
+      width: 100%;
+      height: 150px;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prod-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .prod-tag.dark {
+      background: rgba(11, 11, 13, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .prod-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 10px;
+    }
+    .prod-body h3 { font-size: 14px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+    .prod-body p { font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .alif-mini {
+      font-size: 11px;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .prod-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .price-block strong { font-size: 15px; font-weight: 900; color: #fff; display: block; line-height: 1.1; }
+    .price-block s { font-size: 11px; color: var(--muted); }
+    .add-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .add-btn:active { transform: scale(0.96); }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--red);
+      border-radius: 10px;
+      height: 32px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .qty-val { min-width: 22px; text-align: center; color: #fff; font-size: 13px; font-weight: 900; }
+
+    /* Branches & Extra */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .branches-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .branch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .branch-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .branch-card p { font-size: 13px; color: var(--muted); }
+    .branch-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    .service-banner {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .service-banner strong { display: block; font-size: 16px; font-weight: 800; }
+    .service-banner span { font-size: 13px; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    /* Cart Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 720px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 19px; font-weight: 800; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .modal-footer {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .cart-row strong { display: block; font-size: 14px; }
+    .cart-row span { font-size: 12px; color: var(--muted); }
+
+    .pay-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pay-opt {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+    .pay-opt.active {
+      border-color: var(--alif);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .modal-footer input, .modal-footer select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      margin-bottom: 8px;
+    }
+    .form-row-2 input { margin-bottom: 0; }
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: var(--red-soft);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .total-box strong { font-size: 19px; color: #fff; }
+    .total-sub { font-size: 11px; color: #6ee7b7; font-weight: 700; display: block; text-align: right; }
+
+    /* Bottom Floating Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 11, 13, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 60;
+    }
+    .bottom-default {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bottom-cart {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: none;
+    }
+    .bottom-bar.cart-mode .bottom-default { display: none; }
+    .bottom-bar.cart-mode .bottom-cart { display: block; }
+    .floating-cart-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 20px rgba(225, 29, 46, 0.35);
+    }
+    @media (min-width: 768px) {
+      .bottom-bar:not(.cart-mode) { display: none; }
+      body { padding-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M4 5c1.5 2.8 4.2 4.3 8 4.3S18.5 7.8 20 5c.6 3.7-.7 6.7-3.4 8.2L15 19l-3 2-3-2-1.6-5.8C4.7 11.7 3.4 8.7 4 5z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>BUKA</strong>
+        <span data-i18n="brand_sub">Official Store · TJ</span>
+      </div>
+    </a>
+
+    <div class="header-right">
+      <button type="button" class="cart-header-btn" id="headerCartBtn" aria-label="Корзина">
+        <span>🛒</span>
+        <span class="cart-badge" id="headerCartCount">0</span>
+      </button>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="btn-ru">RU</button>
+        <button type="button" class="lang-btn" id="btn-tj">TJ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-card">
+      <img class="hero-bg" src="https://images.pexels.com/photos/6296036/pexels-photo-6296036.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="BUKA Tajikistan">
+      <div class="hero-overlay">
+        <div class="hero-badges">
+          <span class="pill pill-red" data-i18n="badge_sale">🔥 Скидки до -50% на куртки</span>
+          <span class="pill pill-alif" data-i18n="badge_alif">💳 Рассрочка Алиф-Салом</span>
+          <span class="pill">🕒 09:00–01:00</span>
+        </div>
+        <h1 data-i18n="hero_title">Официальный магазин <span>BUKA</span> в Таджикистане</h1>
+        <p data-i18n="hero_desc">Экипировка для бокса, MMA и борьбы, спортивная одежда, обувь, рюкзаки и спортивное питание. Два магазина в Душанбе и быстрая доставка до 01:00 ночи.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-red" data-i18n="btn_catalog">Открыть каталог</a>
+          <a href="#branches" class="btn btn-dark" data-i18n="btn_branches">Наши магазины</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-box">
+        <strong>09:00–01:00</strong>
+        <span data-i18n="st_hours">Без выходных</span>
+      </div>
+      <div class="info-box">
+        <strong>2 точки</strong>
+        <span data-i18n="st_shops">Магазины в Душанбе</span>
+      </div>
+      <div class="info-box">
+        <strong>0% / Алиф</strong>
+        <span data-i18n="st_alif">Рассрочка Салом</span>
+      </div>
+    </div>
+
+    <div class="alif-strip">
+      <div>
+        <strong data-i18n="alif_title">💳 Покупайте экипировку и одежду в рассрочку с Алиф-Салом</strong>
+        <span data-i18n="alif_desc">Выберите опцию «Алиф-Салом» прямо в корзине — менеджер оформит рассрочку за 5 минут в WhatsApp.</span>
+      </div>
+      <a href="#catalog" class="btn btn-red" style="padding:10px 16px;font-size:13px;" data-i18n="alif_btn">Выбрать товары →</a>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="sec-head">
+      <h2 data-i18n="cat_title">Каталог BUKA</h2>
+      <p data-i18n="cat_sub">Добавляйте экипировку и одежду в корзину — заказ с размером и способом оплаты уходит в WhatsApp</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-cat="all" data-i18n="t_all">Всё в наличии</button>
+      <button type="button" class="tab-btn" data-cat="fight" data-i18n="t_fight">Бокс и MMA</button>
+      <button type="button" class="tab-btn" data-cat="wear" data-i18n="t_wear">Одежда и куртки</button>
+      <button type="button" class="tab-btn" data-cat="shoes" data-i18n="t_shoes">Обувь и сумки</button>
+      <button type="button" class="tab-btn" data-cat="nutri" data-i18n="t_nutri">Спортпит</button>
+    </div>
+
+    <div class="prod-grid" id="prodGrid"></div>
+  </section>
+
+  <section id="branches">
+    <div class="sec-head">
+      <h2 data-i18n="br_title">Магазины BUKA в Душанбе</h2>
+      <p data-i18n="br_sub">Работаем ежедневно с 09:00 до 01:00 • Наличные, перевод с карты, эл. кошелёк и Алиф-Салом</p>
+    </div>
+
+    <div class="branches-grid">
+      <div class="branch-card">
+        <div>
+          <span class="pill pill-red" style="margin-bottom:10px;" data-i18n="br1_tag">Филиал №1 • Центр</span>
+          <h3 data-i18n="br1_addr">ул. Пулоди, 4 (ОВИР-Ёвар)</h3>
+          <p data-i18n="br1_desc">Район Шохмансур, 1 этаж • 2 минуты пешком от парка им. Алишера Навои</p>
+        </div>
+        <div class="branch-meta">
+          <span>🕒 09:00–01:00</span>
+          <span>📞 +992 918 71 40 30</span>
+        </div>
+        <a href="https://maps.google.com/?q=улица+Пулоди+4+Душанбе" target="_blank" class="btn btn-dark" style="width:100%;" data-i18n="map_btn">📍 Построить маршрут</a>
+      </div>
+
+      <div class="branch-card">
+        <div>
+          <span class="pill pill-red" style="margin-bottom:10px;" data-i18n="br2_tag">Филиал №2 • 92 мкр.</span>
+          <h3 data-i18n="br2_addr">92 мкр., ТЦ «Гулдаста», 1 этаж</h3>
+          <p data-i18n="br2_desc">Полный ассортимент экипировки BUKA, спортивной одежды, обуви и питания</p>
+        </div>
+        <div class="branch-meta">
+          <span>🕒 09:00–01:00</span>
+          <span>📞 +992 918 71 40 30</span>
+        </div>
+        <a href="https://maps.google.com/?q=ТЦ+Гулдаста+92+мкр+Душанбе" target="_blank" class="btn btn-dark" style="width:100%;" data-i18n="map_btn">📍 Построить маршрут</a>
+      </div>
+    </div>
+
+    <div class="service-banner">
+      <div>
+        <strong data-i18n="srv_title">🔧 Ремонт спортивного оборудования и экипировки</strong>
+        <span data-i18n="srv_desc">Консультация и приём заявок по ремонту инвентаря через WhatsApp или Telegram</span>
+      </div>
+      <a href="https://wa.me/992918714030?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F" target="_blank" class="btn btn-dark" data-i18n="srv_btn">Написать мастеру</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" data-i18n="footer_text">© 2026 BUKA Tajikistan • Официальный магазин спорттоваров в Душанбе</div>
+</footer>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-default">
+    <a href="tel:+992918714030" class="btn btn-dark" data-i18n="mob_call">📞 Позвонить</a>
+    <a href="https://wa.me/992918714030" target="_blank" class="btn btn-red">💬 WhatsApp</a>
+  </div>
+  <div class="bottom-cart">
+    <button type="button" class="floating-cart-btn" id="floatingCartBtn">
+      <span id="floatingCartLabel">🛒 Корзина (0)</span>
+      <span id="floatingCartTotal">0 SM →</span>
+    </button>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 data-i18n="cart_title">Ваш заказ в BUKA</h3>
+      <button type="button" class="modal-close" id="cartCloseBtn">✕</button>
+    </div>
+    <div class="modal-body" id="cartList"></div>
+    <div class="modal-footer" id="cartFooter" style="display:none;">
+      <div class="pay-toggle">
+        <button type="button" class="pay-opt active" id="payFullBtn" data-i18n="pay_full">💵 Полная оплата</button>
+        <button type="button" class="pay-opt" id="payAlifBtn" data-i18n="pay_alif">💳 Рассрочка Алиф-Салом</button>
+      </div>
+      <select id="orderDelivery">
+        <option value="Доставка по Душанбе" data-i18n="opt_del">Доставка по Душанбе</option>
+        <option value="Самовывоз: ул. Пулоди, 4 (ОВИР-Ёвар)" data-i18n="opt_p1">Самовывоз: ул. Пулоди, 4</option>
+        <option value="Самовывоз: 92 мкр., ТЦ Гулдаста" data-i18n="opt_p2">Самовывоз: 92 мкр., ТЦ Гулдаста</option>
+      </select>
+      <div class="form-row-2">
+        <input type="text" id="orderSize" placeholder="Размер (напр. L / 42)">
+        <input type="text" id="orderName" placeholder="Ваше имя">
+      </div>
+      <input type="text" id="orderAddr" placeholder="Адрес доставки (если нужна доставка)">
+      <div class="total-box">
+        <span data-i18n="cart_total">Итого:</span>
+        <div>
+          <strong id="cartTotalText">0 SM</strong>
+          <span class="total-sub" id="alifMonthlyHint" style="display:none;"></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-green" id="sendOrderBtn" style="width:100%;" data-i18n="btn_order_wa">Оформить заказ в WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const products = [
+    {
+      id: "w1", cat: "wear", tag_type: "",
+      tag_ru: "Скидка -50%", tag_tj: "Тахфиф -50%",
+      img: "https://images.pexels.com/photos/15902988/pexels-photo-15902988.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Зимняя куртка BUKA", tj: "Курткаи зимистонаи BUKA",
+      desc_ru: "Тёплая ветрозащитная куртка для тренировок и города. Размеры S–XXL",
+      desc_tj: "Курткаи гарм барои машқ ва шаҳр. Андозаҳо S–XXL",
+      price: 490, old: 980
+    },
+    {
+      id: "f1", cat: "fight", tag_type: "dark",
+      tag_ru: "Хит продаж", tag_tj: "Хит",
+      img: "https://images.pexels.com/photos/4790425/pexels-photo-4790425.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Боксёрские перчатки BUKA Pro", tj: "Дастпӯшакҳои бокси BUKA Pro",
+      desc_ru: "Надёжная фиксация запястья, плотная набивка, 10–16 oz",
+      desc_tj: "Нигоҳдории боэътимоди даст, сифати аъло, 10–16 oz",
+      price: 420, old: 0
+    },
+    {
+      id: "f2", cat: "fight", tag_type: "dark",
+      tag_ru: "MMA / Борьба", tag_tj: "MMA / Гӯштин",
+      img: "https://images.pexels.com/photos/6295969/pexels-photo-6295969.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Комплект рашгард + шорты BUKA", tj: "Маҷмӯи рашгард + шорти BUKA",
+      desc_ru: "Дышащая компрессионная ткань для грэпплинга, MMA и зала",
+      desc_tj: "Матои нафаскаши компрессионӣ барои MMA, грэпплинг ва толор",
+      price: 360, old: 0
+    },
+    {
+      id: "w2", cat: "wear", tag_type: "dark",
+      tag_ru: "Сезон", tag_tj: "Мавсимӣ",
+      img: "https://images.pexels.com/photos/29015505/pexels-photo-29015505.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Спортивное термобельё BUKA", tj: "Либоси гарми варзишӣ (термо)",
+      desc_ru: "Сохраняет тепло и отводит влагу на уличных тренировках",
+      desc_tj: "Гармиро нигоҳ медорад ва барои машқ дар ҳавои сард қулай аст",
+      price: 240, old: 0
+    },
+    {
+      id: "s1", cat: "shoes", tag_type: "",
+      tag_ru: "В наличии", tag_tj: "Дар фурӯш",
+      img: "https://images.pexels.com/photos/17931134/pexels-photo-17931134.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Кроссовки и борцовки для зала", tj: "Кроссовка ва борсовкаҳо",
+      desc_ru: "Лёгкая спортивная обувь с цепкой подошвой. Размеры 39–45",
+      desc_tj: "Пойафзоли сабуки варзишӣ барои толор ва давидан. Андоза 39–45",
+      price: 540, old: 0
+    },
+    {
+      id: "s2", cat: "shoes", tag_type: "dark",
+      tag_ru: "BUKA Gear", tag_tj: "BUKA Gear",
+      img: "https://images.pexels.com/photos/9321607/pexels-photo-9321607.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Спортивный рюкзак-сумка BUKA", tj: "Рюкзак ва сумкаи варзишии BUKA",
+      desc_ru: "Вместительное отделение под экипировку, обувь и шейкер",
+      desc_tj: "Ҷойи васеъ барои либоси варзишӣ, пойафзол ва экипировка",
+      price: 380, old: 0
+    },
+    {
+      id: "n1", cat: "nutri", tag_type: "dark",
+      tag_ru: "Спортпит", tag_tj: "Ғизои варзишӣ",
+      img: "https://images.pexels.com/photos/6551143/pexels-photo-6551143.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Сывороточный протеин и креатин", tj: "Протеин ва креатин (оригинал)",
+      desc_ru: "Оригинальное спортивное питание для восстановления и набора формы",
+      desc_tj: "Ғизои аслии варзишӣ барои барқароршавӣ ва қувват",
+      price: 460, old: 0
+    },
+    {
+      id: "s3", cat: "shoes", tag_type: "dark",
+      tag_ru: "Бег / Зал", tag_tj: "Давидан / Толор",
+      img: "https://images.pexels.com/photos/18066206/pexels-photo-18066206.jpeg?auto=compress&cs=tinysrgb&w=600",
+      ru: "Беговые кроссовки Pro Run", tj: "Кроссовка барои давидан Pro Run",
+      desc_ru: "Амортизирующая подошва и дышащий верх для интенсивных нагрузок",
+      desc_tj: "Таги мулоим ва сабук барои давидан ва тамрини ҳаррӯза",
+      price: 590, old: 0
+    }
+  ];
+
+  const prodMap = {};
+  products.forEach(function(p) { prodMap[p.id] = p; });
+
+  const dict = {
+    ru: {
+      brand_sub: "Official Store · TJ",
+      badge_sale: "🔥 Скидки до -50% на куртки",
+      badge_alif: "💳 Рассрочка Алиф-Салом",
+      hero_title: "Официальный магазин <span>BUKA</span> в Таджикистане",
+      hero_desc: "Экипировка для бокса, MMA и борьбы, спортивная одежда, обувь, рюкзаки и спортивное питание. Два магазина в Душанбе и быстрая доставка до 01:00 ночи.",
+      btn_catalog: "Открыть каталог",
+      btn_branches: "Наши магазины",
+      st_hours: "Без выходных",
+      st_shops: "Магазины в Душанбе",
+      st_alif: "Рассрочка Салом",
+      alif_title: "💳 Покупайте экипировку и одежду в рассрочку с Алиф-Салом",
+      alif_desc: "Выберите опцию «Алиф-Салом» прямо в корзине — менеджер оформит рассрочку за 5 минут в WhatsApp.",
+      alif_btn: "Выбрать товары →",
+      cat_title: "Каталог BUKA",
+      cat_sub: "Добавляйте экипировку и одежду в корзину — заказ с размером и способом оплаты уходит в WhatsApp",
+      t_all: "Всё в наличии",
+      t_fight: "Бокс и MMA",
+      t_wear: "Одежда и куртки",
+      t_shoes: "Обувь и сумки",
+      t_nutri: "Спортпит",
+      add_btn: "+ В корзину",
+      alif_per_m: "Алиф-Салом: ~",
+      per_month_suffix: " SM/мес",
+      br_title: "Магазины BUKA в Душанбе",
+      br_sub: "Работаем ежедневно с 09:00 до 01:00 • Наличные, перевод с карты, эл. кошелёк и Алиф-Салом",
+      br1_tag: "Филиал №1 • Центр",
+      br1_addr: "ул. Пулоди, 4 (ОВИР-Ёвар)",
+      br1_desc: "Район Шохмансур, 1 этаж • 2 минуты пешком от парка им. Алишера Навои",
+      br2_tag: "Филиал №2 • 92 мкр.",
+      br2_addr: "92 мкр., ТЦ «Гулдаста», 1 этаж",
+      br2_desc: "Полный ассортимент экипировки BUKA, спортивной одежды, обуви и питания",
+      map_btn: "📍 Построить маршрут",
+      srv_title: "🔧 Ремонт спортивного оборудования и экипировки",
+      srv_desc: "Консультация и приём заявок по ремонту инвентаря через WhatsApp или Telegram",
+      srv_btn: "Написать мастеру",
+      footer_text: "© 2026 BUKA Tajikistan • Официальный магазин спорттоваров в Душанбе",
+      mob_call: "📞 Позвонить",
+      cart_title: "Ваш заказ в BUKA",
+      cart_empty: "Корзина пуста. Добавьте нужные товары из каталога!",
+      pay_full: "💵 Полная оплата",
+      pay_alif: "💳 Рассрочка Алиф-Салом",
+      opt_del: "Доставка по Душанбе",
+      opt_p1: "Самовывоз: ул. Пулоди, 4",
+      opt_p2: "Самовывоз: 92 мкр., ТЦ Гулдаста",
+      cart_total: "Итого:",
+      cart_word: "Корзина",
+      btn_order_wa: "Оформить заказ в WhatsApp",
+      ph_size: "Размер (напр. L / 42 / 12 oz)",
+      ph_name: "Ваше имя",
+      ph_addr: "Адрес доставки (если нужна доставка)",
+      alif_hint_prefix: "Алиф-Салом (6 мес): ~"
+    },
+    tj: {
+      brand_sub: "Мағозаи расмӣ · TJ",
+      badge_sale: "🔥 Тахфиф то -50% ба курткаҳо",
+      badge_alif: "💳 Насия бо Алиф-Салом",
+      hero_title: "Мағозаи расмии <span>BUKA</span> дар Тоҷикистон",
+      hero_desc: "Экипировка барои бокс, MMA ва гӯштин, либоси варзишӣ, пойафзол, рюкзакҳо ва ғизои варзишӣ. Ду мағоза дар Душанбе ва расонидани зуд то соати 01:00.",
+      btn_catalog: "Дидани каталог",
+      btn_branches: "Мағозаҳои мо",
+      st_hours: "Бе истироҳат",
+      st_shops: "Мағоза дар Душанбе",
+      st_alif: "Насияи Салом",
+      alif_title: "💳 Либос ва экипировкаро бо насияи Алиф-Салом харед",
+      alif_desc: "Дар сабад «Алиф-Салом»-ро интихоб кунед — менеҷер дар 5 дақиқа дар WhatsApp расмият мегузаронад.",
+      alif_btn: "Интихоби молҳо →",
+      cat_title: "Каталоги BUKA",
+      cat_sub: "Молҳоро ба сабад илова кунед — фармоиш бо андоза ва намуди пардохт ба WhatsApp меравад",
+      t_all: "Ҳамаи молҳо",
+      t_fight: "Бокс ва MMA",
+      t_wear: "Либос ва куртка",
+      t_shoes: "Пойафзол ва сумка",
+      t_nutri: "Ғизои варзишӣ",
+      add_btn: "+ Ба сабад",
+      alif_per_m: "Алиф-Салом: ~",
+      per_month_suffix: " SM/моҳ",
+      br_title: "Мағозаҳои BUKA дар Душанбе",
+      br_sub: "Ҳар рӯз аз 09:00 то 01:00 • Нақдӣ, интиқол аз корт, ҳамёни электронӣ ва Алиф-Салом",
+      br1_tag: "Филиали №1 • Марказ",
+      br1_addr: "кӯч. Пӯлодӣ, 4 (ОВИР-Ёвар)",
+      br1_desc: "Ноҳияи Шоҳмансур, ошёнаи 1 • 2 дақиқа аз боғи Алишер Навоӣ",
+      br2_tag: "Филиали №2 • мкр. 92",
+      br2_addr: "мкр. 92, МС «Гулдаста», ошёнаи 1",
+      br2_desc: "Тамоми намуди экипировкаи BUKA, либос, пойафзол ва ғизои варзишӣ",
+      map_btn: "📍 Дидан дар харита",
+      srv_title: "🔧 Таъмири таҷҳизот ва лавозимоти варзишӣ",
+      srv_desc: "Машварат ва қабули дархост барои таъмир тавассути WhatsApp ё Telegram",
+      srv_btn: "Навиштан ба усто",
+      footer_text: "© 2026 BUKA Tajikistan • Мағозаи расмии молҳои варзишӣ дар Душанбе",
+      mob_call: "📞 Занг задан",
+      cart_title: "Фармоиши шумо дар BUKA",
+      cart_empty: "Сабад холист. Молҳои лозимаро аз каталог илова кунед!",
+      pay_full: "💵 Пардохти пурра",
+      pay_alif: "💳 Насияи Алиф-Салом",
+      opt_del: "Расонидан дар Душанбе",
+      opt_p1: "Гирифтан: кӯч. Пӯлодӣ, 4",
+      opt_p2: "Гирифтан: мкр. 92, МС Гулдаста",
+      cart_total: "Ҳамагӣ:",
+      cart_word: "Сабад",
+      btn_order_wa: "Фиристодани фармоиш ба WhatsApp",
+      ph_size: "Андоза (мас. L / 42 / 12 oz)",
+      ph_name: "Номи шумо",
+      ph_addr: "Суроғаи расонидан",
+      alif_hint_prefix: "Алиф-Салом (6 моҳ): ~"
+    }
+  };
+
+  let currentLang = "ru";
+  let activeCat = "all";
+  let payMode = "full";
+  let cart = {};
+
+  function getStats() {
+    let count = 0, total = 0;
+    Object.keys(cart).forEach(function(id) {
+      if (cart[id] > 0 && prodMap[id]) {
+        count += cart[id];
+        total += cart[id] * prodMap[id].price;
+      }
+    });
+    return { count: count, total: total };
+  }
+
+  function changeQty(id, delta) {
+    const next = (cart[id] || 0) + delta;
+    if (next <= 0) delete cart[id];
+    else cart[id] = next;
+    renderProducts();
+    updateBars();
+    if (document.getElementById("cartModal").classList.contains("open")) renderCart();
+  }
+
+  function qtyHTML(id) {
+    const q = cart[id] || 0;
+    if (q === 0) return '<button type="button" class="add-btn" data-add="' + id + '">' + dict[currentLang].add_btn + '</button>';
+    return (
+      '<div class="qty-control">' +
+        '<button type="button" class="qty-btn" data-dec="' + id + '">−</button>' +
+        '<span class="qty-val">' + q + '</span>' +
+        '<button type="button" class="qty-btn" data-inc="' + id + '">+</button>' +
+      '</div>'
+    );
+  }
+
+  function bindQty(el) {
+    el.querySelectorAll("[data-add]").forEach(function(b) {
+      b.addEventListener("click", function() { changeQty(b.getAttribute("data-add"), 1); });
+    });
+    el.querySelectorAll("[data-inc]").forEach(function(b) {
+      b.addEventListener("click", function() { changeQty(b.getAttribute("data-inc"), 1); });
+    });
+    el.querySelectorAll("[data-dec]").forEach(function(b) {
+      b.addEventListener("click", function() { changeQty(b.getAttribute("data-dec"), -1); });
+    });
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("prodGrid");
+    const list = activeCat === "all" ? products : products.filter(function(p) { return p.cat === activeCat; });
+    grid.innerHTML = list.map(function(p) {
+      const tag = currentLang === "ru" ? p.tag_ru : p.tag_tj;
+      const desc = currentLang === "ru" ? p.desc_ru : p.desc_tj;
+      const monthly = Math.ceil(p.price / 6);
+      return (
+        '<div class="prod-card">' +
+          '<div class="prod-img-wrap">' +
+            '<img src="' + p.img + '" alt="' + p[currentLang] + '" loading="lazy">' +
+            '<span class="prod-tag ' + p.tag_type + '">' + tag + '</span>' +
+          '</div>' +
+          '<div class="prod-body">' +
+            '<div>' +
+              '<h3>' + p[currentLang] + '</h3>' +
+              '<p>' + desc + '</p>' +
+              '<div class="alif-mini">' + dict[currentLang].alif_per_m + monthly + dict[currentLang].per_month_suffix + '</div>' +
+            '</div>' +
+            '<div class="prod-footer">' +
+              '<div class="price-block">' +
+                '<strong>' + p.price + ' SM</strong>' +
+                (p.old ? '<s>' + p.old + ' SM</s>' : '') +
+              '</div>' +
+              qtyHTML(p.id) +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+    bindQty(grid);
+  }
+
+  function updateBars() {
+    const s = getStats();
+    document.getElementById("headerCartCount").textContent = s.count;
+    document.getElementById("headerCartBtn").classList.toggle("has-items", s.count > 0);
+    document.getElementById("bottomBar").classList.toggle("cart-mode", s.count > 0);
+    document.getElementById("floatingCartLabel").textContent = "🛒 " + dict[currentLang].cart_word + " (" + s.count + ")";
+    document.getElementById("floatingCartTotal").textContent = s.total + " SM →";
+  }
+
+  function renderCart() {
+    const list = document.getElementById("cartList");
+    const footer = document.getElementById("cartFooter");
+    const ids = Object.keys(cart).filter(function(id) { return cart[id] > 0 && prodMap[id]; });
+
+    if (!ids.length) {
+      list.innerHTML = '<div style="text-align:center;padding:34px 12px;color:var(--muted);">' + dict[currentLang].cart_empty + '</div>';
+      footer.style.display = "none";
+      return;
+    }
+
+    list.innerHTML = ids.map(function(id) {
+      const p = prodMap[id];
+      const q = cart[id];
+      return (
+        '<div class="cart-row">' +
+          '<div><strong>' + p[currentLang] + '</strong><span>' + p.price + ' × ' + q + ' = ' + (p.price * q) + ' SM</span></div>' +
+          qtyHTML(id) +
+        '</div>'
+      );
+    }).join("");
+    bindQty(list);
+
+    const s = getStats();
+    document.getElementById("cartTotalText").textContent = s.total + " SM";
+    const hint = document.getElementById("alifMonthlyHint");
+    if (payMode === "alif") {
+      hint.style.display = "block";
+      hint.textContent = dict[currentLang].alif_hint_prefix + Math.ceil(s.total / 6) + dict[currentLang].per_month_suffix;
+    } else {
+      hint.style.display = "none";
+    }
+    footer.style.display = "block";
+  }
+
+  function setPayMode(mode) {
+    payMode = mode;
+    document.getElementById("payFullBtn").classList.toggle("active", mode === "full");
+    document.getElementById("payAlifBtn").classList.toggle("active", mode === "alif");
+    renderCart();
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "tj" ? "tg" : "ru";
+    document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+    document.getElementById("btn-tj").classList.toggle("active", lang === "tj");
+    document.querySelectorAll("[data-i18n]").forEach(function(el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[lang][k]) {
+        if (k === "hero_title") el.innerHTML = dict[lang][k];
+        else el.textContent = dict[lang][k];
+      }
+    });
+    document.getElementById("orderSize").placeholder = dict[lang].ph_size;
+    document.getElementById("orderName").placeholder = dict[lang].ph_name;
+    document.getElementById("orderAddr").placeholder = dict[lang].ph_addr;
+    renderProducts();
+    updateBars();
+    if (document.getElementById("cartModal").classList.contains("open")) renderCart();
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeCat = btn.getAttribute("data-cat");
+      renderProducts();
+    });
+  });
+
+  document.getElementById("btn-ru").addEventListener("click", function() { setLang("ru"); });
+  document.getElementById("btn-tj").addEventListener("click", function() { setLang("tj"); });
+  document.getElementById("payFullBtn").addEventListener("click", function() { setPayMode("full"); });
+  document.getElementById("payAlifBtn").addEventListener("click", function() { setPayMode("alif"); });
+
+  function openCart() {
+    renderCart();
+    document.getElementById("cartModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeCart() {
+    document.getElementById("cartModal").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("headerCartBtn").addEventListener("click", openCart);
+  document.getElementById("floatingCartBtn").addEventListener("click", openCart);
+  document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+  document.getElementById("cartModal").addEventListener("click", function(e) { if (e.target === this) closeCart(); });
+
+  document.getElementById("sendOrderBtn").addEventListener("click", function() {
+    const ids = Object.keys(cart).filter(function(id) { return cart[id] > 0 && prodMap[id]; });
+    if (!ids.length) return;
+    const s = getStats();
+    const del = document.getElementById("orderDelivery").value;
+    const size = document.getElementById("orderSize").value.trim();
+    const name = document.getElementById("orderName").value.trim();
+    const addr = document.getElementById("orderAddr").value.trim();
+    const payLabel = payMode === "alif"
+      ? (currentLang === "tj" ? "Насияи Алиф-Салом" : "Рассрочка Алиф-Салом")
+      : (currentLang === "tj" ? "Пардохти пурра" : "Полная оплата");
+
+    const lines = [currentLang === "tj" ? "Салом! Фармоиши нав аз сомонаи BUKA:" : "Салом! Новый заказ с сайта BUKA:", ""];
+    ids.forEach(function(id, i) {
+      const p = prodMap[id];
+      lines.push((i + 1) + ". " + p[currentLang] + " × " + cart[id] + " = " + (p.price * cart[id]) + " SM");
+    });
+    lines.push("", (currentLang === "tj" ? "Ҳамагӣ: " : "Итого: ") + s.total + " SM");
+    lines.push((currentLang === "tj" ? "Пардохт: " : "Оплата: ") + payLabel);
+    lines.push((currentLang === "tj" ? "Гирифтан: " : "Получение: ") + del);
+    if (size) lines.push((currentLang === "tj" ? "Андоза: " : "Размер: ") + size);
+    if (name) lines.push((currentLang === "tj" ? "Ном: " : "Имя: ") + name);
+    if (addr) lines.push((currentLang === "tj" ? "Суроға: " : "Адрес: ") + addr);
+
+    window.open("https://wa.me/992918714030?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+
+  setLang("ru");
+</script>
+</body>
+</html>
