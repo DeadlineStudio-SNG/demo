@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lu Musya — Женский бутик эстетичных аксессуаров | Душанбе</title>
+  <meta name="description" content="Lu Musya (@lumusya) — женский интернет-магазин эстетичных аксессуаров в Душанбе: шкатулки, косметички, мраморные органайзеры и трендовые зонты с доставкой по Таджикистану." />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial luxury serif) + Manrope (clean Cyrillic UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            cream: '#F3ECE3',
+            blush: '#EFE0DA',
+            espresso: '#2B211B',
+            taupe: '#7B6B62',
+            gold: '#C49A5B',
+            'gold-deep': '#A37A3E',
+            'gold-soft': '#E5CFA8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 14px 36px -12px rgba(43, 33, 27, 0.09)',
+            'gold-glow': '0 12px 28px -8px rgba(196, 154, 91, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Warm Marble & Champagne Shimmer */
+    .marble-hero {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(ellipse at 12% 18%, rgba(239, 224, 218, 0.7) 0%, transparent 55%),
+        radial-gradient(ellipse at 88% 12%, rgba(196, 154, 91, 0.16) 0%, transparent 48%),
+        radial-gradient(ellipse at 72% 88%, rgba(243, 236, 227, 0.95) 0%, transparent 55%);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #D3AD71 0%, #C49A5B 52%, #A37A3E 100%);
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #DCBA82 0%, #B88D4E 52%, #8F6831 100%);
+    }
+    .gold-border {
+      border-color: rgba(196, 154, 91, 0.28);
+    }
+    .glass-nav {
+      background: rgba(250, 247, 242, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F3ECE3; }
+    ::-webkit-scrollbar-thumb { background: rgba(196, 154, 91, 0.45); border-radius: 9999px; }
+
+    /* Smooth drawer & modal animations */
+    .drawer-panel {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-pop {
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+
+<body class="bg-ivory text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
+
+  <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <!-- Brand Crest & Title -->
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div id="header-crest" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105"></div>
+          <div class="leading-tight">
+            <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-wide text-espresso">Lu Musya</span>
+            <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-gold-deep font-semibold">Душанбе • Boutique</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-taupe">
+          <a href="#catalog" class="hover:text-espresso transition-colors">Каталог</a>
+          <a href="#brand" class="hover:text-espresso transition-colors">О бренде</a>
+          <a href="#delivery" class="hover:text-espresso transition-colors">Доставка</a>
+          <a href="#reviews" class="hover:text-espresso transition-colors">Отзывы</a>
+          <a href="#contacts" class="hover:text-espresso transition-colors">Контакты</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <!-- Phone Link (Desktop/Tablet) -->
+          <a
+            href="tel:+992904484033"
+            class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border gold-border text-xs font-semibold text-espresso hover:border-gold hover:text-gold-deep transition-all"
+          >
+            <svg class="w-3.5 h-3.5 text-gold-deep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+            </svg>
+            <span class="js-phone-display">+992 90 448 40 33</span>
+          </a>
+
+          <!-- Search Focus Button -->
+          <button
+            id="header-search-btn"
+            type="button"
+            aria-label="Поиск по каталогу"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border gold-border flex items-center justify-center text-espresso hover:border-gold hover:text-gold-deep transition-all"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button
+            id="open-wishlist-btn"
+            type="button"
+            aria-label="Избранное"
+            class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border gold-border flex items-center justify-center text-espresso hover:border-gold hover:text-gold-deep transition-all"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+            </svg>
+            <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-gold text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Корзина"
+            class="relative flex items-center gap-2 h-10 sm:h-11 px-3 sm:px-4 rounded-full bg-espresso text-ivory hover:bg-espresso/90 transition-all shadow-luxury"
+          >
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-soft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+            </svg>
+            <span id="header-cart-sum" class="hidden sm:inline text-xs font-semibold">0 сом</span>
+            <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative marble-hero overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-20 border-b gold-border">
+    <!-- Subtle decorative marble gold veins -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-40" viewBox="0 0 1200 620" fill="none" preserveAspectRatio="none">
+      <path d="M-40 500 C 240 420, 420 260, 720 320 C 960 365, 1100 180, 1260 110" stroke="#C49A5B" stroke-width="0.9" stroke-opacity="0.35"/>
+      <path d="M-20 140 C 280 210, 480 80, 810 155 C 1010 200, 1130 95, 1250 45" stroke="#C49A5B" stroke-width="0.6" stroke-opacity="0.25"/>
+    </svg>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border gold-border text-xs font-semibold text-gold-deep shadow-sm mb-5">
+            <span>✨ Душанбе • Личный бренд @lumusya</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-espresso leading-[1.06] tracking-tight">
+            Эстетика в каждой детали <span class="italic text-gold-deep font-normal">твоего дня</span>
+          </h1>
+
+          <p class="mt-4 sm:mt-5 text-sm sm:text-base text-taupe leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Женский бутик аксессуаров и уютного порядка в Душанбе, собранный с любовью <strong class="text-espresso font-semibold">Lu Musya</strong>. Шкатулки, косметички, мраморные органайзеры и трендовые зонты — в наличии и с подарочной упаковкой.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+            <a
+              href="#catalog"
+              class="gold-btn text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-gold-glow text-center transition-all active:scale-[0.98]"
+            >
+              Смотреть каталог
+            </a>
+            <a
+              href="tel:+992904484033"
+              class="inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-white text-espresso border gold-border font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-sm"
+            >
+              <svg class="w-4 h-4 text-gold-deep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+              </svg>
+              <span>Позвонить <span class="js-phone-display">+992 90 448 40 33</span></span>
+            </a>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="mt-8 pt-6 border-t gold-border grid grid-cols-3 gap-2.5 sm:gap-5 max-w-lg mx-auto lg:mx-0">
+            <div class="text-center lg:text-left">
+              <div class="font-serif text-lg sm:text-xl font-bold text-espresso">2 000+</div>
+              <div class="text-[11px] sm:text-xs text-taupe leading-snug mt-0.5">подписчиков в TikTok</div>
+            </div>
+            <div class="text-center lg:text-left border-x gold-border px-2">
+              <div class="font-serif text-lg sm:text-xl font-bold text-espresso">2–4 часа</div>
+              <div class="text-[11px] sm:text-xs text-taupe leading-snug mt-0.5">доставка по Душанбе</div>
+            </div>
+            <div class="text-center lg:text-left">
+              <div class="font-serif text-lg sm:text-xl font-bold text-espresso">0 сом</div>
+              <div class="text-[11px] sm:text-xs text-taupe leading-snug mt-0.5">подарочная упаковка</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Editorial Banner Image -->
+        <div class="lg:col-span-6">
+          <div class="relative max-w-md mx-auto lg:max-w-none">
+            <div class="relative rounded-[28px] bg-white p-3 sm:p-4 border gold-border shadow-luxury">
+              <div class="relative aspect-[4/3.5] sm:aspect-[4/3.3] rounded-[22px] overflow-hidden bg-cream">
+                <img
+                  src="https://i.etsystatic.com/67343853/r/il/bec8fb/8432134722/il_fullxfull.8432134722_gdcm.jpg"
+                  alt="Эстетичные аксессуары для туалетного столика Lu Musya"
+                  class="w-full h-full object-cover"
+                  onerror="handleImgError(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkj86MepwppbOOfuw7XxVqXa33phHPDtQxM5Z3jji9f24XMfZpBuwd3nE&s=10')"
+                />
+                <div class="img-fallback hidden absolute inset-0 bg-gradient-to-br from-cream via-blush to-ivory flex flex-col items-center justify-center p-6 text-center">
+                  <span class="font-serif text-4xl font-semibold text-gold-deep">LM</span>
+                  <span class="text-xs uppercase tracking-[0.2em] text-taupe mt-1">Lu Musya Boutique</span>
+                </div>
+                <!-- Subtle dark bottom vignette for floating pill -->
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-espresso/50 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-xs font-semibold text-espresso shadow-sm">
+                    🎁 Промокод <span class="text-gold-deep">TIKTOK10</span> на −10%
+                  </span>
+                  <a
+                    href="https://www.tiktok.com/@lumusya"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-espresso/90 text-ivory text-xs font-semibold hover:bg-espresso transition-colors"
+                  >
+                    <span>@lumusya</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATALOG SECTION ==================== -->
+  <section id="catalog" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-gold-deep font-semibold">Коллекция в наличии</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">Каталог бутика</h2>
+        </div>
+        <p class="text-sm text-taupe max-w-md">
+          Все товары в наличии в Душанбе. Бесплатная доставка по городу при заказе от <strong class="text-espresso">300 сом</strong>.
+        </p>
+      </div>
+
+      <!-- Category Pills + Search + Sort -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered via JS -->
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+            <input
+              id="catalog-search"
+              type="text"
+              placeholder="Найти шкатулку, зонт, косметичку..."
+              class="w-full h-11 pl-10 pr-4 rounded-full bg-white border gold-border text-sm text-espresso placeholder:text-taupe/70 focus:outline-none focus:border-gold transition-colors"
+            />
+          </div>
+
+          <select
+            id="catalog-sort"
+            aria-label="Сортировка товаров"
+            class="h-11 px-4 rounded-full bg-white border gold-border text-sm text-espresso focus:outline-none focus:border-gold cursor-pointer"
+          >
+            <option value="popular">Популярные</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="catalog-empty" class="hidden text-center py-14 bg-white rounded-3xl border gold-border">
+        <p class="font-serif text-2xl font-semibold text-espresso">Ничего не нашлось</p>
+        <p class="text-sm text-taupe mt-1">Попробуйте другой запрос или откройте все товары.</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 px-5 py-2.5 rounded-full bg-cream text-espresso text-xs font-semibold hover:bg-blush transition-colors">
+          Показать весь каталог
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PERSONAL BRAND & PACKAGING SECTION ==================== -->
+  <section id="brand" class="py-14 sm:py-20 bg-cream/75 border-y gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Packaging Photo -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-[28px] bg-white p-3.5 border gold-border shadow-luxury max-w-md mx-auto lg:max-w-none">
+            <div class="relative aspect-[4/4.2] rounded-[20px] overflow-hidden bg-ivory">
+              <img
+                src="https://www.selforparis.com/matt-white-paper-bags-with-gold-ribbon-x-x-h-cm-g-5-568474.jpg"
+                alt="Фирменный белый пакет с золотой лентой Lu Musya"
+                class="w-full h-full object-cover"
+                onerror="handleImgError(this, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI4vUdruidrGgGuY5cCVuaqCYO5oSuWdcjb0-umgVOMmeYG3gahyBre_xW&s=10')"
+              />
+              <div class="img-fallback hidden absolute inset-0 bg-gradient-to-br from-ivory via-cream to-blush flex flex-col items-center justify-center p-6 text-center">
+                <span class="font-serif text-4xl font-semibold text-gold-deep">LM</span>
+                <span class="text-xs uppercase tracking-[0.2em] text-taupe mt-1">Фирменная упаковка</span>
+              </div>
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-semibold text-gold-deep border gold-border shadow-sm">
+                Made with Love ✨
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story & 3 Pillars -->
+        <div class="lg:col-span-7">
+          <span class="text-xs uppercase tracking-[0.22em] text-gold-deep font-semibold">О бренде Lu Musya</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1 leading-tight">
+            От уютного блога в TikTok до <span class="italic text-gold-deep font-normal">ежедневных заказов</span> по всему Душанбе
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-taupe leading-relaxed">
+            <strong class="text-espresso font-semibold">Lu Musya</strong> родился из искренней любви к красивым вещам, которые делают утро приятнее, а туалетный столик — эстетичным. Мы выросли в TikTok <a href="https://www.tiktok.com/@lumusya" target="_blank" rel="noopener noreferrer" class="text-gold-deep font-semibold underline decoration-gold/40 underline-offset-2">@lumusya</a> благодаря честным видео-обзорам, живому общению и вниманию к мелочам.
+          </p>
+          <p class="mt-3 text-sm sm:text-base text-taupe leading-relaxed">
+            Перед отправкой я лично проверяю каждую молнию, зеркало и деталь, а затем бережно складываю заказ в фирменный белый пакет с золотой лентой — чтобы вы могли сразу порадовать себя или вручить готовый подарок.
+          </p>
+
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm">
+              <div class="text-gold-deep font-serif text-xl font-bold">01. Личный отбор</div>
+              <p class="text-xs text-taupe mt-1.5 leading-relaxed">Только трендовые позиции с аккуратной фурнитурой и приятной фактурой.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm">
+              <div class="text-gold-deep font-serif text-xl font-bold">02. Подарочный вид</div>
+              <p class="text-xs text-taupe mt-1.5 leading-relaxed">Фирменный пакет с золотой лентой — бесплатно к любому заказу.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border gold-border shadow-sm">
+              <div class="text-gold-deep font-serif text-xl font-bold">03. Всё в наличии</div>
+              <p class="text-xs text-taupe mt-1.5 leading-relaxed">Не нужно ждать неделями — доставляем по Душанбе в день обращения.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMER REVIEWS SECTION ==================== -->
+  <section id="reviews" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.22em] text-gold-deep font-semibold">Отзывы клиенток</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">Нас рекомендуют подругам</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Review 1 -->
+        <div class="bg-white rounded-3xl p-6 border gold-border shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-espresso/90 leading-relaxed">
+              «Заказывала розовую бархатную шкатулку “Blush Velvet” — вживую она ещё нежнее, чем на видео в TikTok! Всё поместилось, зеркало удобное, а пакет с золотой лентой вообще восторг.»
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t gold-border flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-sm text-espresso">Мадина Р.</p>
+              <p class="text-xs text-taupe">Душанбе • р-н Сомони</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-blush/70 text-espresso font-medium">Шкатулка</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white rounded-3xl p-6 border gold-border shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-espresso/90 leading-relaxed">
+              «Взяла двухъярусную мраморную подставку “Marble Gold” и органайзер для кистей. Столик сразу стал выглядеть как из Pinterest! Курьер привёз через 2,5 часа, оплатила через Alif Mobi.»
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t gold-border flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-sm text-espresso">Нигина С.</p>
+              <p class="text-xs text-taupe">Душанбе • Сино</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-blush/70 text-espresso font-medium">Органайзеры</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white rounded-3xl p-6 border gold-border shadow-luxury flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold text-sm mb-3">★★★★★</div>
+            <p class="text-sm text-espresso/90 leading-relaxed">
+              «Прозрачный зонтик просто мечта — лёгкий, стильный, под любой образ подходит и на фото в дождь смотрится шикарно. Спасибо Lu Musya за быструю связь и приятный сервис!»
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t gold-border flex items-center justify-between">
+            <div>
+              <p class="font-semibold text-sm text-espresso">Фарангис М.</p>
+              <p class="text-xs text-taupe">Душанбе • Центр</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-blush/70 text-espresso font-medium">Зонт</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DELIVERY, PAYMENT & FAQ SECTION ==================== -->
+  <section id="delivery" class="py-14 sm:py-20 bg-cream/60 border-t gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.22em] text-gold-deep font-semibold">Сервис и забота</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1">Доставка, оплата и ответы</h2>
+      </div>
+
+      <!-- 3 Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+        <div class="bg-white rounded-3xl p-6 border gold-border shadow-sm">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blush text-espresso mb-3">Душанбе • 2–4 часа</span>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">Курьером до двери</h3>
+          <p class="text-sm text-taupe mt-2 leading-relaxed">
+            Стандартная доставка — <strong class="text-espresso">20 сом</strong>, экспресс за 2 часа — <strong class="text-espresso">35 сом</strong>. При заказе от <strong class="text-espresso">300 сом</strong> стандартная доставка бесплатна.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border gold-border shadow-sm">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream text-espresso mb-3">Таджикистан • 1–2 дня</span>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">Отправка в регионы</h3>
+          <p class="text-sm text-taupe mt-2 leading-relaxed">
+            Надёжно упаковываем и отправляем заказы в Худжанд, Бохтар, Куляб и другие города — всего <strong class="text-espresso">30 сом</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border gold-border shadow-sm">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream text-espresso mb-3">Удобная оплата</span>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">Наличные, Alif, DC</h3>
+          <p class="text-sm text-taupe mt-2 leading-relaxed">
+            Оплачивайте так, как вам удобно: наличными курьеру при получении или переводом на <strong class="text-espresso">Alif Mobi</strong> и <strong class="text-espresso">DC Next</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="max-w-3xl mx-auto">
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso text-center mb-6">Частые вопросы</h3>
+        <div id="faq-container" class="space-y-3">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="contacts" class="bg-espresso text-ivory pt-14 pb-24 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[28px] bg-white/5 border border-gold/25 p-6 sm:p-10 mb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-xs uppercase tracking-[0.22em] text-gold-soft font-semibold">Контакты бутика</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-1">
+              Поможем выбрать оттенок или собрать подарок
+            </h2>
+            <p class="text-sm text-ivory/75 mt-3 max-w-xl leading-relaxed">
+              Позвоните нам, напишите в WhatsApp или в TikTok — ответим быстро, покажем товар вживую и оформим доставку в удобное для вас время.
+            </p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-gold-soft/80">Телефон / WhatsApp</span>
+                <a href="tel:+992904484033" class="font-semibold text-ivory hover:text-gold-soft transition-colors js-phone-display">+992 90 448 40 33</a>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-gold-soft/80">График работы</span>
+                <span class="font-semibold text-ivory">Ежедневно 09:00 – 21:00</span>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-gold-soft/80">TikTok</span>
+                <a href="https://www.tiktok.com/@lumusya" target="_blank" rel="noopener noreferrer" class="font-semibold text-ivory hover:text-gold-soft transition-colors">@lumusya</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <a
+              href="https://wa.me/992904484033"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gold-btn text-white font-semibold text-sm px-6 py-3.5 rounded-full text-center shadow-gold-glow transition-all"
+            >
+              Написать в WhatsApp
+            </a>
+            <a
+              href="tel:+992904484033"
+              class="bg-white/10 hover:bg-white/15 border border-gold/30 text-ivory font-semibold text-sm px-6 py-3.5 rounded-full text-center transition-all"
+            >
+              Позвонить +992 90 448 40 33
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs text-ivory/60">
+        <div class="flex items-center gap-3">
+          <div id="footer-crest" class="w-10 h-10 shrink-0"></div>
+          <div>
+            <p class="font-serif text-base text-ivory font-medium">Lu Musya • Made with Love</p>
+            <p>Женский интернет-магазин • Душанбе, Таджикистан</p>
+          </div>
+        </div>
+        <p>© <span id="current-year"></span> Lu Musya. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING QUICK-CONTACT WIDGET ==================== -->
+  <div class="fixed bottom-4 right-4 z-30 flex items-center gap-2">
+    <a
+      href="tel:+992904484033"
+      aria-label="Позвонить"
+      class="w-12 h-12 rounded-full bg-white border gold-border text-espresso shadow-luxury flex items-center justify-center hover:border-gold hover:text-gold-deep transition-all"
+    >
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+      </svg>
+    </a>
+    <a
+      href="https://wa.me/992904484033?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20Lu%20Musya!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%83."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="h-12 px-4 sm:px-5 rounded-full gold-btn text-white text-xs sm:text-sm font-semibold shadow-gold-glow flex items-center gap-2 transition-all active:scale-95"
+    >
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.765.462 3.488 1.34 5.008L2 22l5.105-1.339a9.974 9.974 0 004.926 1.295h.004c5.524 0 10.02-4.496 10.02-10.021C22.055 6.495 17.556 2 12.031 2zm5.847 14.238c-.245.69-1.434 1.32-1.976 1.402-.496.074-1.138.105-1.835-.117-.423-.134-.967-.314-1.662-.614-2.922-1.263-4.831-4.212-4.977-4.407-.145-.195-1.187-1.579-1.187-3.012 0-1.433.751-2.138 1.018-2.43.267-.292.583-.365.777-.365.195 0 .389.002.559.01.18.009.421-.068.659.503.245.585.829 2.021.902 2.167.073.146.122.316.024.511-.097.195-.146.316-.292.487-.146.17-.307.381-.438.511-.146.146-.298.304-.128.596.17.292.756 1.247 1.624 2.02 1.116.995 2.057 1.304 2.349 1.45.292.146.462.122.632-.073.17-.195.73-.852.924-1.144.195-.292.389-.243.657-.146.267.097 1.703.803 1.995.949.292.146.486.219.559.341.073.122.073.706-.172 1.396z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- ==================== QUICK VIEW PRODUCT MODAL ==================== -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-5 bg-espresso/55 backdrop-blur-sm">
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto bg-ivory rounded-[28px] border gold-border shadow-2xl modal-pop">
+      <button
+        id="close-qv-btn"
+        type="button"
+        aria-label="Закрыть окно"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 border gold-border flex items-center justify-center text-espresso hover:bg-blush transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div id="qv-body" class="p-5 sm:p-7">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+    <div id="cart-backdrop" class="absolute inset-0 bg-espresso/45 backdrop-blur-[2px]"></div>
+    <aside id="cart-panel" class="drawer-panel translate-x-full absolute top-0 right-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col border-l gold-border">
+      <!-- Header -->
+      <div class="px-5 py-4 bg-white border-b gold-border flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">Корзина</h3>
+          <p id="cart-subtitle" class="text-xs text-taupe">0 товаров</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Закрыть корзину" class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-espresso hover:bg-blush transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="px-5 py-3 bg-cream/90 border-b gold-border">
+        <p id="free-delivery-text" class="text-xs text-espresso font-medium mb-1.5"></p>
+        <div class="w-full h-1.5 bg-white rounded-full overflow-hidden">
+          <div id="free-delivery-bar" class="h-full gold-btn rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Rendered via JS -->
+        </div>
+
+        <!-- Smart Checkout Form -->
+        <div id="cart-checkout-section" class="hidden space-y-5 pt-4 border-t gold-border">
+          <!-- Promo Code -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-deep mb-1.5">Промокод</label>
+            <div class="flex gap-2">
+              <input
+                id="promo-input"
+                type="text"
+                placeholder="Например, TIKTOK10"
+                class="flex-1 h-10 px-3.5 rounded-full bg-white border gold-border text-xs sm:text-sm text-espresso uppercase focus:outline-none focus:border-gold"
+              />
+              <button
+                id="apply-promo-btn"
+                type="button"
+                class="px-4 h-10 rounded-full bg-espresso text-ivory text-xs font-semibold hover:bg-espresso/90 transition-colors"
+              >
+                Применить
+              </button>
+            </div>
+            <p id="promo-hint" class="text-[11px] text-taupe mt-1">Промокод <strong class="text-espresso">TIKTOK10</strong> даёт скидку −10%</p>
+          </div>
+
+          <!-- Delivery Options -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-deep mb-2">Доставка</label>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <label class="flex items-center justify-between p-3 rounded-2xl bg-white border gold-border cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-blush/35">
+                <span class="flex items-center gap-2.5 text-espresso font-medium">
+                  <input type="radio" name="deliveryOption" value="dushanbe" checked class="accent-[#A37A3E]" />
+                  Курьером по Душанбе
+                </span>
+                <span id="dushanbe-cost-label" class="font-semibold text-gold-deep shrink-0">20 сом</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-2xl bg-white border gold-border cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-blush/35">
+                <span class="flex items-center gap-2.5 text-espresso font-medium">
+                  <input type="radio" name="deliveryOption" value="express" class="accent-[#A37A3E]" />
+                  Экспресс за 2 часа
+                </span>
+                <span class="font-semibold text-gold-deep shrink-0">35 сом</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-2xl bg-white border gold-border cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-blush/35">
+                <span class="flex items-center gap-2.5 text-espresso font-medium">
+                  <input type="radio" name="deliveryOption" value="pickup" class="accent-[#A37A3E]" />
+                  Самовывоз в Душанбе
+                </span>
+                <span class="font-semibold text-gold-deep shrink-0">0 сом</span>
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-2xl bg-white border gold-border cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-blush/35">
+                <span class="flex items-center gap-2.5 text-espresso font-medium">
+                  <input type="radio" name="deliveryOption" value="regions" class="accent-[#A37A3E]" />
+                  По Таджикистану (Худжанд, Бохтар, Куляб)
+                </span>
+                <span class="font-semibold text-gold-deep shrink-0">30 сом</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Payment Method Chips -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-deep mb-2">Способ оплаты</label>
+            <div id="payment-chips" class="grid grid-cols-3 gap-2">
+              <button type="button" data-pay="Наличными курьеру" class="pay-chip py-2.5 px-2 rounded-2xl text-[11px] sm:text-xs font-semibold border transition-all bg-espresso text-ivory border-espresso">Наличными</button>
+              <button type="button" data-pay="Alif Mobi" class="pay-chip py-2.5 px-2 rounded-2xl text-[11px] sm:text-xs font-semibold border transition-all bg-white text-espresso gold-border hover:border-gold">Alif Mobi</button>
+              <button type="button" data-pay="DC Next" class="pay-chip py-2.5 px-2 rounded-2xl text-[11px] sm:text-xs font-semibold border transition-all bg-white text-espresso gold-border hover:border-gold">DC Next</button>
+            </div>
+          </div>
+
+          <!-- Customer Info -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-deep">Данные получателя</label>
+            <input id="cust-name" type="text" placeholder="Ваше имя *" class="w-full h-11 px-4 rounded-2xl bg-white border gold-border text-sm text-espresso focus:outline-none focus:border-gold" />
+            <input id="cust-phone" type="tel" placeholder="Ваш телефон (+992...) *" class="w-full h-11 px-4 rounded-2xl bg-white border gold-border text-sm text-espresso focus:outline-none focus:border-gold" />
+            <input id="cust-address" type="text" placeholder="Адрес / ориентир в Душанбе" class="w-full h-11 px-4 rounded-2xl bg-white border gold-border text-sm text-espresso focus:outline-none focus:border-gold" />
+            <textarea id="cust-comment" rows="2" placeholder="Комментарий (время доставки, пожелание к открытке...)" class="w-full p-3.5 rounded-2xl bg-white border gold-border text-sm text-espresso focus:outline-none focus:border-gold resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Footer & 3 Checkout Actions -->
+      <div id="cart-footer" class="hidden px-5 py-4 bg-white border-t gold-border space-y-3">
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex justify-between text-taupe">
+            <span>Товары:</span>
+            <span id="sum-subtotal">0 сом</span>
+          </div>
+          <div id="sum-discount-row" class="hidden flex justify-between text-emerald-700 font-medium">
+            <span>Скидка (TIKTOK10):</span>
+            <span id="sum-discount">−0 сом</span>
+          </div>
+          <div class="flex justify-between text-taupe">
+            <span>Доставка:</span>
+            <span id="sum-delivery">20 сом</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-espresso pt-1.5 border-t gold-border">
+            <span>Итого:</span>
+            <span id="sum-total">0 сом</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <button
+            id="checkout-whatsapp-btn"
+            type="button"
+            class="w-full gold-btn text-white font-semibold text-sm py-3 rounded-full shadow-gold-glow transition-all active:scale-[0.99]"
+          >
+            Отправить заказ в WhatsApp
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              href="tel:+992904484033"
+              class="py-2.5 px-3 rounded-full bg-espresso text-ivory text-xs font-semibold text-center hover:bg-espresso/90 transition-colors"
+            >
+              Позвонить
+            </a>
+            <button
+              id="checkout-copy-btn"
+              type="button"
+              class="py-2.5 px-3 rounded-full bg-cream text-espresso border gold-border text-xs font-semibold hover:bg-blush transition-colors"
+            >
+              Скопировать заказ
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== SLIDE-OVER WISHLIST DRAWER ==================== -->
+  <div id="wishlist-drawer" class="hidden fixed inset-0 z-50">
+    <div id="wishlist-backdrop" class="absolute inset-0 bg-espresso/45 backdrop-blur-[2px]"></div>
+    <aside id="wishlist-panel" class="drawer-panel translate-x-full absolute top-0 right-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col border-l gold-border">
+      <div class="px-5 py-4 bg-white border-b gold-border flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">Избранное</h3>
+          <p id="wishlist-subtitle" class="text-xs text-taupe">0 товаров</p>
+        </div>
+        <button id="close-wishlist-btn" type="button" aria-label="Закрыть избранное" class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-espresso hover:bg-blush transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="wishlist-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <!-- Rendered via JS -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toast-text" class="px-5 py-3 rounded-full bg-espresso text-ivory text-xs sm:text-sm font-medium shadow-xl border border-gold/40 whitespace-nowrap">
+      Добавлено в корзину
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * КОНФИГУРАЦИЯ МАГАЗИНА (SHOP_CONFIG)
+     * Все контакты, тарифы доставки и промокод собраны в одном месте.
+     * =========================================================================
+     */
+    const SHOP_CONFIG = {
+      brandName: "Lu Musya",
+      subtitle: "Женский бутик эстетичных аксессуаров • Душанбе",
+      phoneDisplay: "+992 90 448 40 33",
+      phoneRaw: "992904484033",
+      tiktokHandle: "@lumusya",
+      tiktokUrl: "https://www.tiktok.com/@lumusya",
+      currency: "сом",
+      freeDeliveryThreshold: 300,
+      deliveryRates: {
+        dushanbe: 20,
+        express: 35,
+        pickup: 0,
+        regions: 30
+      },
+      promoCode: "TIKTOK10",
+      promoDiscountPct: 10
+    };
+
+    const CATEGORIES = [
+      { id: "all", label: "Все товары" },
+      { id: "boxes", label: "Шкатулки" },
+      { id: "bags", label: "Косметички и сумки" },
+      { id: "organizers", label: "Для столика" },
+      { id: "accessories", label: "Зонты и аксессуары" }
+    ];
+
+    /**
+     * КАТАЛОГ ТОВАРОВ (8 позиций с проверенными фото и резервными ссылками)
+     */
+    const PRODUCTS = [
+      {
+        id: "blush-velvet-box",
+        name: "Шкатулка для украшений «Blush Velvet»",
+        category: "boxes",
+        categoryLabel: "Шкатулки",
+        price: 185,
+        oldPrice: 220,
+        badge: "Хит TikTok",
+        popularity: 100,
+        colors: [
+          { name: "Нежно-розовый мрамор", hex: "#F0CED8" },
+          { name: "Пудровый беж", hex: "#EADBC8" }
+        ],
+        image: "https://cdn.lisaangel.co.uk/image/cache/data/product-images/ss24/sf/large-quilted-velvet-jewellery-box-4x3a0990-copy-515x515.jpeg",
+        gallery: [
+          "https://cdn.lisaangel.co.uk/image/cache/data/product-images/ss24/sf/large-quilted-velvet-jewellery-box-4x3a0990-copy-515x515.jpeg",
+          "https://www.fableengland.com/cdn/shop/files/pink-ladybird-circle-jewellery-box-open-web.jpg?v=1775654100&width=1200"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDV3R8fsTodfrGgAyNxYvE-7Cg10Lh-DID0LGtM9ddoQyE4cqi3UjmbWQ&s=10",
+        description: "Многоуровневая бархатная шкатулка с зеркалом, валиками для колец, секциями для серёжек и выдвижным отделением для браслетов и колье. Золотая фурнитура.",
+        specs: ["Размер: 23 × 17 × 13 см", "Материал: мягкий велюр", "Зеркало внутри: да"]
+      },
+      {
+        id: "caramel-noir-case",
+        name: "Косметичка-кейс «Caramel & Noir»",
+        category: "bags",
+        categoryLabel: "Косметички и сумки",
+        price: 180,
+        oldPrice: null,
+        badge: "В наличии",
+        popularity: 96,
+        colors: [
+          { name: "Карамель", hex: "#A86636" },
+          { name: "Чёрный оникс", hex: "#262220" }
+        ],
+        image: "https://i.etsystatic.com/25778130/r/il/a57105/8310452221/il_570xN.8310452221_ld6r.jpg",
+        gallery: [
+          "https://i.etsystatic.com/25778130/r/il/a57105/8310452221/il_570xN.8310452221_ld6r.jpg"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJp9ZEFhtQoJDkpUmwiq6EuNQXkIZHNCY9F7XA7FHFf_TK2WbneUDpbVs&s=10",
+        description: "Вместительный структурированный кейс из мягкой экокожи премиум-качества с золотой молнией и удобной верхней ручкой. Идеален для поездок и ежедневного хранения косметики.",
+        specs: ["Размер: 22 × 15 × 16 см", "Материал: плотная экокожа", "Фурнитура: золото"]
+      },
+      {
+        id: "marble-gold-rack",
+        name: "Двухъярусная подставка «Marble Gold»",
+        category: "organizers",
+        categoryLabel: "Для столика",
+        price: 220,
+        oldPrice: 255,
+        badge: "Бестселлер",
+        popularity: 98,
+        colors: [
+          { name: "Белый мрамор / Золото", hex: "#F7F4EE" }
+        ],
+        image: "https://syeddecor.com/cdn/shop/files/syed-decor-b08-4-01.webp?v=1792850435&width=1200",
+        gallery: [
+          "https://syeddecor.com/cdn/shop/files/syed-decor-b08-4-01.webp?v=1792850435&width=1200"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxGSKlEOvSfqJnzDqk4gXWkv8Rvp9Pom_XsCHgC2rS0MshANulItxHxXk2&s=10",
+        description: "Шикарный двухъярусный органайзер с мраморным принтом и металлическим каркасом под золото. Наводит идеальный порядок среди парфюма, кремов и уходовой косметики.",
+        specs: ["Высота: 31 см", "Основание: влагостойкий мраморный декор", "Каркас: металл с золотым покрытием"]
+      },
+      {
+        id: "pearl-dome-brushes",
+        name: "Органайзер для кистей «Pearl Dome»",
+        category: "organizers",
+        categoryLabel: "Для столика",
+        price: 90,
+        oldPrice: null,
+        badge: "Хит TikTok",
+        popularity: 91,
+        colors: [
+          { name: "Жемчужно-белый / Золото", hex: "#FAF7F2" }
+        ],
+        image: "https://i.ebayimg.com/images/g/wisAAOSwJWdm1MZ2/s-l400.jpg",
+        gallery: [
+          "https://i.ebayimg.com/images/g/wisAAOSwJWdm1MZ2/s-l400.jpg"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv4MADYsQYXLhKd7J63iDJ2gnQ848wCGDIFDDB8XurQp4Ju29hZBTT7w0&s=10",
+        description: "Элегантный держатель для кистей с прозрачным пылезащитным куполом и золотым ободком. Защищает кисти от пыли и украшает туалетный столик.",
+        specs: ["Высота: 21 см", "Защита от пыли: купол с крышкой", "Вместимость: до 18 кистей"]
+      },
+      {
+        id: "rain-aesthetic-umbrella",
+        name: "Прозрачный эстетичный зонт «Rain Aesthetic»",
+        category: "accessories",
+        categoryLabel: "Зонты и аксессуары",
+        price: 80,
+        oldPrice: null,
+        badge: "Тренд сезона",
+        popularity: 94,
+        colors: [
+          { name: "Кристально прозрачный / Белая ручка", hex: "#E5EEF2" }
+        ],
+        image: "https://i.etsystatic.com/67871037/r/il/9c7b3b/8727361658/il_fullxfull.8727361658_n8uy.jpg",
+        gallery: [
+          "https://i.etsystatic.com/67871037/r/il/9c7b3b/8727361658/il_fullxfull.8727361658_n8uy.jpg"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSbikQ8erhpccUyASlJ_k3CH5wYEeW5Ds2MwyjilL8X9TM5AMuttEWssU&s=10",
+        description: "Купольный прозрачный зонт-трость, как из эстетичных видео в TikTok. Лёгкий, прочный, подходит под любой образ и идеально смотрится на фото в дождь.",
+        specs: ["Диаметр купола: 96 см", "Механизм: полуавтомат", "Спицы: антиветер"]
+      },
+      {
+        id: "aurelia-round-tray",
+        name: "Круглый мраморный поднос «Aurelia»",
+        category: "organizers",
+        categoryLabel: "Для столика",
+        price: 145,
+        oldPrice: null,
+        badge: "Эстетика",
+        popularity: 86,
+        colors: [
+          { name: "Молочный / Золотой борт", hex: "#F4EFE6" }
+        ],
+        image: "https://melodymaison.co.uk/cdn/shop/files/round-metal-gold-ivory-tray_MM34644.jpg?v=1772219150",
+        gallery: [
+          "https://melodymaison.co.uk/cdn/shop/files/round-metal-gold-ivory-tray_MM34644.jpg?v=1772219150"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiakSQ2ZQRno3e8wJyD2J9LMgCW9ZGeitc-vG6iYsSAJStIJeUFGWOkN55&s=10",
+        description: "Минималистичный круглый поднос с тонкой золотой окантовкой для парфюма, свечей, украшений и утреннего кофе.",
+        specs: ["Диаметр: 25 см", "Бортик: золотой металл", "Поверхность: легко очищается"]
+      },
+      {
+        id: "champagne-minimal-bag",
+        name: "Сумка-багет «Champagne Minimal»",
+        category: "bags",
+        categoryLabel: "Косметички и сумки",
+        price: 260,
+        oldPrice: 295,
+        badge: "Новинка",
+        popularity: 92,
+        colors: [
+          { name: "Тёплый беж", hex: "#E5D3BE" },
+          { name: "Молочный шоколад", hex: "#6B4E3D" }
+        ],
+        image: "https://i.etsystatic.com/50393449/r/il/90c6cf/6383466633/il_fullxfull.6383466633_pazy.jpg",
+        gallery: [
+          "https://i.etsystatic.com/50393449/r/il/90c6cf/6383466633/il_fullxfull.6383466633_pazy.jpg"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-iCT22L36Zzp30T7blkBEDjJucOnPhOlYajFNSZsJ0hrq6D3lJCkqiouP&s=10",
+        description: "Лаконичная женская сумка на плечо с плавной линией силуэта. Держит форму, вмещает телефон, косметичку и всё необходимое на день.",
+        specs: ["Размер: 26 × 15 × 7 см", "Материал: гладкая экокожа", "Застёжка: молния"]
+      },
+      {
+        id: "golden-hour-tray",
+        name: "Мраморный поднос на ножках «Golden Hour»",
+        category: "boxes",
+        categoryLabel: "Шкатулки",
+        price: 165,
+        oldPrice: null,
+        badge: "Подарок",
+        popularity: 88,
+        colors: [
+          { name: "Белый мрамор / Золотые ножки", hex: "#F8F6F1" }
+        ],
+        image: "https://i.etsystatic.com/67343853/r/il/bec8fb/8432134722/il_fullxfull.8432134722_gdcm.jpg",
+        gallery: [
+          "https://i.etsystatic.com/67343853/r/il/bec8fb/8432134722/il_fullxfull.8432134722_gdcm.jpg"
+        ],
+        fallbackImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkj86MepwppbOOfuw7XxVqXa33phHPDtQxM5Z3jji9f24XMfZpBuwd3nE&s=10",
+        description: "Прямоугольный поднос из мраморной фактуры на изящных золотых ножках — идеальная база для ароматических свечей, духов и любимых колец.",
+        specs: ["Размер: 30 × 20 см", "Ножки: металл, золотой финиш", "Упаковка: подарочная"]
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: "Как быстро доставите заказ по Душанбе?",
+        a: "Стандартная доставка курьером занимает 2–4 часа в день заказа (20 сом, а от 300 сом — бесплатно). Если нужно срочно, выберите экспресс-доставку за 2 часа (35 сом)."
+      },
+      {
+        q: "Как можно оплатить заказ?",
+        a: "В Душанбе можно оплатить наличными курьеру при получении после осмотра, либо переводом на Alif Mobi или DC Next. Для отправки в регионы — удобный перевод на Alif / DC."
+      },
+      {
+        q: "Есть ли подарочная упаковка?",
+        a: "Да! Каждый заказ мы бесплатно упаковываем в фирменный белый пакет Lu Musya с золотой лентой. Вы можете сразу вручать его как готовый подарок."
+      },
+      {
+        q: "Можно ли проверить товар при получении?",
+        a: "Конечно. Перед отправкой мы лично проверяем каждую позицию, а при получении у курьера вы можете спокойно осмотреть товар. Если вдруг обнаружится брак — сразу обменяем."
+      }
+    ];
+
+    // ==================== GLOBAL IMAGE FALLBACK HANDLER ====================
+    window.handleImgError = function (imgEl, fallbackUrl) {
+      if (!imgEl.dataset.fallbackTried && fallbackUrl) {
+        imgEl.dataset.fallbackTried = "1";
+        imgEl.src = fallbackUrl;
+      } else {
+        imgEl.classList.add("hidden");
+        const fallbackBox = imgEl.parentElement && imgEl.parentElement.querySelector(".img-fallback");
+        if (fallbackBox) fallbackBox.classList.remove("hidden");
+      }
+    };
+
+    // ==================== STATE MANAGEMENT ====================
+    let state = {
+      category: "all",
+      search: "",
+      sort: "popular",
+      cart: [],
+      wishlist: [],
+      selectedColors: {},
+      promoApplied: false,
+      paymentMethod: "Наличными курьеру"
+    };
+
+    PRODUCTS.forEach(p => {
+      state.selectedColors[p.id] = p.colors[0].name;
+    });
+
+    function loadPersistedState() {
+      try {
+        const c = localStorage.getItem("lumusya_v2_cart");
+        const w = localStorage.getItem("lumusya_v2_wishlist");
+        if (c) state.cart = JSON.parse(c);
+        if (w) state.wishlist = JSON.parse(w);
+      } catch (e) {
+        console.warn("Storage read skipped:", e);
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem("lumusya_v2_cart", JSON.stringify(state.cart));
+        localStorage.setItem("lumusya_v2_wishlist", JSON.stringify(state.wishlist));
+      } catch (e) {
+        console.warn("Storage write skipped:", e);
+      }
+    }
+
+    // ==================== INLINE SVG CREST ====================
+    function createBrandCrestSVG() {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crestGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E5CFA8"/>
+              <stop offset="50%" stop-color="#C49A5B"/>
+              <stop offset="100%" stop-color="#9A7136"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="#F5EBE0" stroke="url(#crestGold)" stroke-width="2.2"/>
+          <circle cx="50" cy="50" r="41.5" stroke="url(#crestGold)" stroke-width="0.7" stroke-dasharray="2 2"/>
+          <path d="M40 26 L43.5 18.5 L50 23 L56.5 18.5 L60 26 Z" fill="url(#crestGold)"/>
+          <circle cx="43.5" cy="17.5" r="1.4" fill="#C49A5B"/>
+          <circle cx="50" cy="16" r="1.6" fill="#C49A5B"/>
+          <circle cx="56.5" cy="17.5" r="1.4" fill="#C49A5B"/>
+          <text x="50" y="57" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="31" font-weight="600" fill="url(#crestGold)" letter-spacing="-2">LM</text>
+          <text x="50" y="73" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="11.5" font-weight="600" fill="#6F532E">Lu Musya</text>
+          <text x="50" y="83" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="5" letter-spacing="1.5" fill="#A37A3E">MADE WITH LOVE</text>
+        </svg>
+      `;
+    }
+
+    // ==================== UTILITIES ====================
+    function formatPrice(n) {
+      return `${Math.round(n).toLocaleString("ru-RU")} ${SHOP_CONFIG.currency}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = message;
+      el.classList.remove("opacity-0", "translate-y-3");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-3");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2500);
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // ==================== RENDER CATALOG ====================
+    function renderCategoryTabs() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === "all"
+          ? PRODUCTS.length
+          : PRODUCTS.filter(p => p.category === cat.id).length;
+        const active = state.category === cat.id;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 ${
+              active
+                ? "bg-espresso text-ivory border-espresso shadow-sm"
+                : "bg-white text-taupe gold-border hover:border-gold hover:text-espresso"
+            }"
+          >
+            <span>${cat.label}</span>
+            <span class="text-[11px] opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategoryTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter(p => {
+        const matchCat = state.category === "all" || p.category === state.category;
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.categoryLabel.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => b.popularity - a.popularity);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("catalog-empty");
+      const items = getFilteredProducts();
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = items.map(p => {
+        const isWish = state.wishlist.includes(p.id);
+        const activeColor = state.selectedColors[p.id] || p.colors[0].name;
+        const badgeClass = p.badge === "Хит TikTok" || p.badge === "Бестселлер"
+          ? "bg-espresso text-ivory"
+          : "bg-white/95 text-gold-deep border gold-border";
+
+        return `
+          <article class="group bg-white rounded-[24px] border gold-border overflow-hidden shadow-luxury hover:shadow-xl transition-all duration-300 flex flex-col">
+            <!-- 4:5 Photo Container -->
+            <div class="relative aspect-[4/5] bg-cream overflow-hidden cursor-pointer js-open-qv" data-id="${p.id}">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="handleImgError(this, '${p.fallbackImg}')"
+              />
+              <div class="img-fallback hidden absolute inset-0 bg-gradient-to-br from-cream via-blush to-ivory flex flex-col items-center justify-center p-4 text-center">
+                <span class="font-serif text-3xl font-semibold text-gold-deep">LM</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-taupe mt-1">${p.categoryLabel}</span>
+              </div>
+
+              <!-- Badge -->
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide ${badgeClass}">
+                ${p.badge}
+              </span>
+
+              <!-- Wishlist Button -->
+              <button
+                type="button"
+                aria-label="В избранное"
+                data-id="${p.id}"
+                class="js-toggle-wish absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 backdrop-blur-xs border gold-border flex items-center justify-center transition-all hover:scale-105 ${isWish ? "text-rose-500" : "text-taupe hover:text-rose-500"}"
+              >
+                <svg class="w-4 h-4" fill="${isWish ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <span class="text-[11px] uppercase tracking-wider text-gold-deep font-semibold">${p.categoryLabel}</span>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-espresso leading-snug mt-1 cursor-pointer hover:text-gold-deep transition-colors js-open-qv" data-id="${p.id}">
+                ${p.name}
+              </h3>
+
+              <!-- Color Dots -->
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${p.colors.map(c => `
+                    <button
+                      type="button"
+                      title="${c.name}"
+                      data-id="${p.id}"
+                      data-color="${c.name}"
+                      class="js-color-dot w-4 h-4 rounded-full border transition-transform ${
+                        activeColor === c.name ? "ring-2 ring-gold ring-offset-1 scale-110 border-gold" : "border-taupe/30"
+                      }"
+                      style="background-color: ${c.hex};"
+                    ></button>
+                  `).join("")}
+                </div>
+                <span class="text-[11px] text-taupe truncate max-w-[140px]">${activeColor}</span>
+              </div>
+
+              <!-- Price & Buttons -->
+              <div class="mt-auto pt-4">
+                <div class="flex items-baseline gap-2 mb-3">
+                  <span class="font-serif text-2xl font-bold text-espresso">${formatPrice(p.price)}</span>
+                  ${p.oldPrice ? `<span class="text-xs text-taupe line-through">${formatPrice(p.oldPrice)}</span>` : ""}
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-id="${p.id}"
+                    class="js-open-qv h-10 rounded-full bg-cream hover:bg-blush text-espresso text-xs font-semibold transition-colors"
+                  >
+                    Подробнее
+                  </button>
+                  <button
+                    type="button"
+                    data-id="${p.id}"
+                    class="js-add-cart h-10 rounded-full gold-btn text-white text-xs font-semibold shadow-sm transition-all active:scale-95"
+                  >
+                    В корзину
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".js-open-qv").forEach(el => el.addEventListener("click", () => openQuickView(el.dataset.id)));
+      grid.querySelectorAll(".js-toggle-wish").forEach(el => el.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleWishlist(el.dataset.id);
+      }));
+      grid.querySelectorAll(".js-color-dot").forEach(el => el.addEventListener("click", () => {
+        state.selectedColors[el.dataset.id] = el.dataset.color;
+        renderProducts();
+      }));
+      grid.querySelectorAll(".js-add-cart").forEach(el => el.addEventListener("click", () => {
+        const id = el.dataset.id;
+        addToCart(id, state.selectedColors[id], 1, true);
+      }));
+    }
+
+    // ==================== QUICK VIEW MODAL ====================
+    function openQuickView(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      let chosenColor = state.selectedColors[p.id] || p.colors[0].name;
+      let activePhotoIdx = 0;
+      let qty = 1;
+      let giftBag = true;
+
+      const modal = document.getElementById("quickview-modal");
+      const body = document.getElementById("qv-body");
+
+      function renderQV() {
+        const photos = p.gallery && p.gallery.length ? p.gallery : [p.image];
+        const waDirectText = encodeURIComponent(
+          `Здравствуйте, Lu Musya! Хочу заказать в 1 клик:\n• ${p.name} (${chosenColor}) × ${qty} = ${formatPrice(p.price * qty)}\n• Фирменный пакет с золотой лентой: ${giftBag ? "Да (0 сом)" : "Нет"}`
+        );
+
+        body.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <!-- Photo & Thumbnails -->
+            <div>
+              <div class="relative aspect-[4/4.6] rounded-3xl overflow-hidden bg-cream border gold-border">
+                <img
+                  src="${photos[activePhotoIdx]}"
+                  alt="${p.name}"
+                  class="w-full h-full object-cover"
+                  onerror="handleImgError(this, '${p.fallbackImg}')"
+                />
+                <div class="img-fallback hidden absolute inset-0 bg-gradient-to-br from-cream via-blush to-ivory flex flex-col items-center justify-center">
+                  <span class="font-serif text-4xl font-semibold text-gold-deep">LM</span>
+                </div>
+              </div>
+
+              ${photos.length > 1 ? `
+                <div class="mt-3 flex items-center gap-2.5">
+                  ${photos.map((url, i) => `
+                    <button type="button" data-idx="${i}" class="qv-thumb w-16 h-16 rounded-2xl overflow-hidden border-2 transition-all ${i === activePhotoIdx ? "border-gold scale-105" : "border-transparent opacity-70 hover:opacity-100"}">
+                      <img src="${url}" alt="Фото ${i + 1}" class="w-full h-full object-cover" onerror="handleImgError(this, '${p.fallbackImg}')" />
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- Info -->
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-deep font-semibold">${p.categoryLabel}</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1 leading-tight">${p.name}</h3>
+
+              <div class="mt-2.5 flex items-baseline gap-2.5">
+                <span class="font-serif text-3xl font-bold text-espresso">${formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<span class="text-sm text-taupe line-through">${formatPrice(p.oldPrice)}</span>` : ""}
+                <span class="ml-auto text-xs px-2.5 py-0.5 rounded-full bg-blush text-espresso font-semibold">В наличии</span>
+              </div>
+
+              <p class="mt-3 text-sm text-taupe leading-relaxed">${p.description}</p>
+
+              <ul class="mt-4 space-y-1.5 text-xs text-espresso bg-white rounded-2xl p-3.5 border gold-border">
+                ${p.specs.map(s => `
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold shrink-0"></span>
+                    <span>${s}</span>
+                  </li>
+                `).join("")}
+              </ul>
+
+              <!-- Colors -->
+              <div class="mt-4">
+                <span class="block text-xs font-semibold text-espresso mb-2">Оттенок: <span class="text-gold-deep">${chosenColor}</span></span>
+                <div class="flex flex-wrap gap-2">
+                  ${p.colors.map(c => `
+                    <button type="button" data-color="${c.name}" class="qv-color flex items-center gap-2 px-3 py-1.5 rounded-full text-xs border transition-all ${
+                      chosenColor === c.name ? "border-gold bg-blush/50 text-espresso font-semibold" : "gold-border bg-white text-taupe"
+                    }">
+                      <span class="w-3.5 h-3.5 rounded-full border border-taupe/30" style="background:${c.hex}"></span>
+                      <span>${c.name}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Free Gift Bag Checkbox -->
+              <label class="mt-4 flex items-center gap-2.5 p-3 rounded-2xl bg-blush/45 border gold-border cursor-pointer">
+                <input id="qv-gift-bag" type="checkbox" ${giftBag ? "checked" : ""} class="accent-[#A37A3E] w-4 h-4" />
+                <span class="text-xs text-espresso">Упаковать в фирменный пакет с золотой лентой — <strong>0 сом</strong></span>
+              </label>
+
+              <!-- Qty & Actions -->
+              <div class="mt-5 flex items-center gap-2.5">
+                <div class="flex items-center rounded-full bg-white border gold-border h-12 px-2">
+                  <button id="qv-minus" type="button" class="w-8 h-8 font-bold text-espresso hover:text-gold-deep">−</button>
+                  <span class="w-7 text-center text-sm font-semibold">${qty}</span>
+                  <button id="qv-plus" type="button" class="w-8 h-8 font-bold text-espresso hover:text-gold-deep">+</button>
+                </div>
+                <button id="qv-add-btn" type="button" class="flex-1 h-12 rounded-full gold-btn text-white font-semibold text-sm shadow-gold-glow transition-all active:scale-[0.98]">
+                  В корзину • ${formatPrice(p.price * qty)}
+                </button>
+              </div>
+
+              <a
+                href="https://wa.me/${SHOP_CONFIG.phoneRaw}?text=${waDirectText}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-2.5 w-full h-11 rounded-full bg-espresso hover:bg-espresso/90 text-ivory text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>Купить в 1 клик через WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        `;
+
+        body.querySelectorAll(".qv-thumb").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activePhotoIdx = +btn.dataset.idx;
+            renderQV();
+          });
+        });
+        body.querySelectorAll(".qv-color").forEach(btn => {
+          btn.addEventListener("click", () => {
+            chosenColor = btn.dataset.color;
+            state.selectedColors[p.id] = chosenColor;
+            renderQV();
+            renderProducts();
+          });
+        });
+        document.getElementById("qv-gift-bag").addEventListener("change", e => {
+          giftBag = e.target.checked;
+        });
+        document.getElementById("qv-minus").addEventListener("click", () => {
+          if (qty > 1) { qty--; renderQV(); }
+        });
+        document.getElementById("qv-plus").addEventListener("click", () => {
+          qty++; renderQV();
+        });
+        document.getElementById("qv-add-btn").addEventListener("click", () => {
+          addToCart(p.id, chosenColor, qty, giftBag);
+          closeQuickView();
+        });
+      }
+
+      renderQV();
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeQuickView() {
+      document.getElementById("quickview-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    // ==================== CART & WISHLIST LOGIC ====================
+    function addToCart(productId, color, qty = 1, giftBag = true) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const chosenColor = color || p.colors[0].name;
+      const existing = state.cart.find(i => i.id === productId && i.color === chosenColor);
+      if (existing) {
+        existing.qty += qty;
+        existing.giftBag = existing.giftBag || giftBag;
+      } else {
+        state.cart.push({ id: productId, color: chosenColor, qty, giftBag });
+      }
+      savePersistedState();
+      updateUI();
+      showToast(`«${p.name}» добавлено в корзину`);
+    }
+
+    function updateCartQty(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      savePersistedState();
+      updateUI();
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      savePersistedState();
+      updateUI();
+    }
+
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast("Удалено из избранного");
+      } else {
+        state.wishlist.push(productId);
+        showToast("Добавлено в избранное ✨");
+      }
+      savePersistedState();
+      renderProducts();
+      updateUI();
+    }
+
+    function computeTotals() {
+      let subtotal = 0;
+      let count = 0;
+      state.cart.forEach(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (p) {
+          subtotal += p.price * item.qty;
+          count += item.qty;
+        }
+      });
+
+      const discount = state.promoApplied ? Math.round(subtotal * (SHOP_CONFIG.promoDiscountPct / 100)) : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+
+      const selectedRadio = document.querySelector('input[name="deliveryOption"]:checked');
+      const deliveryKey = selectedRadio ? selectedRadio.value : "dushanbe";
+
+      let deliveryCost = SHOP_CONFIG.deliveryRates[deliveryKey] ?? 20;
+      if (deliveryKey === "dushanbe" && afterDiscount >= SHOP_CONFIG.freeDeliveryThreshold) {
+        deliveryCost = 0;
+      }
+      if (count === 0) deliveryCost = 0;
+
+      const deliveryLabels = {
+        dushanbe: "Курьером по Душанбе",
+        express: "Экспресс-доставка за 2 часа",
+        pickup: "Самовывоз в Душанбе",
+        regions: "Отправка по Таджикистану"
+      };
+
+      return {
+        subtotal,
+        discount,
+        afterDiscount,
+        count,
+        deliveryKey,
+        deliveryName: deliveryLabels[deliveryKey],
+        deliveryCost,
+        total: afterDiscount + deliveryCost
+      };
+    }
+
+    function updateUI() {
+      const t = computeTotals();
+
+      // Header counters
+      document.getElementById("cart-badge").textContent = t.count;
+      document.getElementById("header-cart-sum").textContent = formatPrice(t.afterDiscount);
+
+      const wishBadge = document.getElementById("wishlist-badge");
+      wishBadge.textContent = state.wishlist.length;
+      wishBadge.classList.toggle("hidden", state.wishlist.length === 0);
+
+      // Cart Subtitle & Free Delivery Progress Bar
+      document.getElementById("cart-subtitle").textContent = `${t.count} шт. • ${formatPrice(t.afterDiscount)}`;
+      const remaining = SHOP_CONFIG.freeDeliveryThreshold - t.afterDiscount;
+      const pct = Math.min(100, Math.round((t.afterDiscount / SHOP_CONFIG.freeDeliveryThreshold) * 100));
+      document.getElementById("free-delivery-bar").style.width = `${pct}%`;
+      document.getElementById("free-delivery-text").innerHTML = remaining > 0
+        ? `Добавьте ещё <strong>${formatPrice(remaining)}</strong> для бесплатной доставки по Душанбе!`
+        : `Поздравляем! Доставка по Душанбе бесплатна ✨`;
+
+      document.getElementById("dushanbe-cost-label").textContent =
+        t.afterDiscount >= SHOP_CONFIG.freeDeliveryThreshold ? "Бесплатно" : "20 сом";
+
+      // Cart Items List
+      const itemsContainer = document.getElementById("cart-items-container");
+      const checkoutSection = document.getElementById("cart-checkout-section");
+      const footer = document.getElementById("cart-footer");
+
+      if (state.cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12">
+            <p class="font-serif text-2xl font-semibold text-espresso">Корзина пуста</p>
+            <p class="text-xs text-taupe mt-1">Выберите эстетичные аксессуары из каталога Lu Musya</p>
+          </div>
+        `;
+        checkoutSection.classList.add("hidden");
+        footer.classList.add("hidden");
+      } else {
+        checkoutSection.classList.remove("hidden");
+        footer.classList.remove("hidden");
+
+        itemsContainer.innerHTML = state.cart.map((item, idx) => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          if (!p) return "";
+          return `
+            <div class="flex gap-3 p-3 rounded-2xl bg-white border gold-border">
+              <div class="relative w-16 h-20 rounded-xl overflow-hidden bg-cream shrink-0">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="handleImgError(this, '${p.fallbackImg}')" />
+                <div class="img-fallback hidden absolute inset-0 bg-blush flex items-center justify-center font-serif text-gold-deep font-semibold">LM</div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-serif text-base font-semibold text-espresso leading-tight truncate">${p.name}</h4>
+                  <button type="button" data-idx="${idx}" class="js-rm-cart text-taupe hover:text-rose-500 p-0.5" aria-label="Удалить">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+                <p class="text-[11px] text-taupe mt-0.5">${item.color}${item.giftBag ? " • 🎁 пакет" : ""}</p>
+                <div class="mt-2 flex items-center justify-between">
+                  <div class="flex items-center rounded-full bg-cream h-7 px-1">
+                    <button type="button" data-idx="${idx}" class="js-qty-minus w-6 h-6 text-xs font-bold text-espresso">−</button>
+                    <span class="w-6 text-center text-xs font-semibold">${item.qty}</span>
+                    <button type="button" data-idx="${idx}" class="js-qty-plus w-6 h-6 text-xs font-bold text-espresso">+</button>
+                  </div>
+                  <span class="text-sm font-bold text-espresso">${formatPrice(p.price * item.qty)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        itemsContainer.querySelectorAll(".js-qty-minus").forEach(b => b.addEventListener("click", () => updateCartQty(+b.dataset.idx, -1)));
+        itemsContainer.querySelectorAll(".js-qty-plus").forEach(b => b.addEventListener("click", () => updateCartQty(+b.dataset.idx, 1)));
+        itemsContainer.querySelectorAll(".js-rm-cart").forEach(b => b.addEventListener("click", () => removeCartItem(+b.dataset.idx)));
+
+        document.getElementById("sum-subtotal").textContent = formatPrice(t.subtotal);
+        document.getElementById("sum-discount-row").classList.toggle("hidden", !state.promoApplied);
+        document.getElementById("sum-discount").textContent = `−${formatPrice(t.discount)}`;
+        document.getElementById("sum-delivery").textContent = t.deliveryCost === 0 ? "Бесплатно" : formatPrice(t.deliveryCost);
+        document.getElementById("sum-total").textContent = formatPrice(t.total);
+      }
+
+      renderWishlistDrawer();
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById("wishlist-items-container");
+      document.getElementById("wishlist-subtitle").textContent = `${state.wishlist.length} товаров`;
+
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <p class="font-serif text-2xl font-semibold text-espresso">В избранном пусто</p>
+            <p class="text-xs text-taupe mt-1">Нажимайте на сердечко, чтобы сохранить любимые товары.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return "";
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border gold-border">
+            <div class="relative w-16 h-20 rounded-xl overflow-hidden bg-cream shrink-0">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="handleImgError(this, '${p.fallbackImg}')" />
+              <div class="img-fallback hidden absolute inset-0 bg-blush flex items-center justify-center font-serif text-gold-deep font-semibold">LM</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-base font-semibold text-espresso leading-tight truncate">${p.name}</h4>
+              <p class="text-xs font-bold text-gold-deep mt-0.5">${formatPrice(p.price)}</p>
+              <div class="mt-2 flex items-center gap-2">
+                <button type="button" data-id="${p.id}" class="js-wish-add px-3.5 py-1.5 rounded-full gold-btn text-white text-[11px] font-semibold">В корзину</button>
+                <button type="button" data-id="${p.id}" class="js-wish-rm text-[11px] text-taupe hover:text-rose-500">Удалить</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".js-wish-add").forEach(b => b.addEventListener("click", () => addToCart(b.dataset.id, state.selectedColors[b.dataset.id], 1, true)));
+      container.querySelectorAll(".js-wish-rm").forEach(b => b.addEventListener("click", () => toggleWishlist(b.dataset.id)));
+    }
+
+    // ==================== BUILD ORDER MESSAGE ====================
+    function buildOrderText(requireFields = true) {
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const comment = document.getElementById("cust-comment").value.trim();
+
+      if (requireFields && (!name || !phone)) {
+        showToast("Пожалуйста, укажите имя и телефон");
+        if (!name) document.getElementById("cust-name").focus();
+        else document.getElementById("cust-phone").focus();
+        return null;
+      }
+
+      const t = computeTotals();
+      const lines = [
+        `✨ Новый заказ — ${SHOP_CONFIG.brandName}`,
+        `——————————————`,
+        ...state.cart.map((item, i) => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          return `${i + 1}. ${p.name} (${item.color}) × ${item.qty} = ${formatPrice(p.price * item.qty)}${item.giftBag ? " [фирм. пакет]" : ""}`;
+        }),
+        `——————————————`,
+        `Товары: ${formatPrice(t.subtotal)}`,
+        state.promoApplied ? `Промокод TIKTOK10: −${formatPrice(t.discount)}` : null,
+        `Доставка: ${t.deliveryName} (${t.deliveryCost === 0 ? "Бесплатно" : formatPrice(t.deliveryCost)})`,
+        `Оплата: ${state.paymentMethod}`,
+        `Итого к оплате: ${formatPrice(t.total)}`,
+        ``,
+        name ? `👤 Имя: ${name}` : null,
+        phone ? `📞 Телефон: ${phone}` : null,
+        address ? `📍 Адрес: ${address}` : null,
+        comment ? `💬 Комментарий: ${comment}` : null
+      ].filter(Boolean);
+
+      return lines.join("\n");
+    }
+
+    // ==================== DRAWERS & FAQ ====================
+    function openDrawer(drawerId, panelId) {
+      const d = document.getElementById(drawerId);
+      const p = document.getElementById(panelId);
+      d.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      requestAnimationFrame(() => p.classList.remove("translate-x-full"));
+    }
+
+    function closeDrawer(drawerId, panelId) {
+      const d = document.getElementById(drawerId);
+      const p = document.getElementById(panelId);
+      p.classList.add("translate-x-full");
+      document.body.classList.remove("overflow-hidden");
+      setTimeout(() => d.classList.add("hidden"), 320);
+    }
+
+    function renderFAQ() {
+      const container = document.getElementById("faq-container");
+      container.innerHTML = FAQ_ITEMS.map(item => `
+        <div class="bg-white rounded-2xl border gold-border overflow-hidden">
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-espresso hover:bg-cream/40 transition-colors">
+            <span>${item.q}</span>
+            <svg class="faq-chevron w-5 h-5 text-gold-deep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+            </svg>
+          </button>
+          <div class="faq-answer hidden px-5 pb-4 pt-3 text-xs sm:text-sm text-taupe leading-relaxed border-t gold-border">
+            ${item.a}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".faq-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ans = btn.nextElementSibling;
+          const chev = btn.querySelector(".faq-chevron");
+          const isOpen = !ans.classList.contains("hidden");
+          ans.classList.toggle("hidden", isOpen);
+          chev.classList.toggle("rotate-180", !isOpen);
+        });
+      });
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPersistedState();
+
+      document.getElementById("header-crest").innerHTML = createBrandCrestSVG();
+      document.getElementById("footer-crest").innerHTML = createBrandCrestSVG();
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+
+      renderCategoryTabs();
+      renderProducts();
+      renderFAQ();
+      updateUI();
+
+      // Header search button scrolls to & focuses catalog search
+      document.getElementById("header-search-btn").addEventListener("click", () => {
+        const searchEl = document.getElementById("catalog-search");
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => searchEl.focus(), 450);
+      });
+
+      // Live search & sort
+      document.getElementById("catalog-search").addEventListener("input", e => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("catalog-sort").addEventListener("change", e => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.category = "all";
+        state.search = "";
+        document.getElementById("catalog-search").value = "";
+        renderCategoryTabs();
+        renderProducts();
+      });
+
+      // Drawers
+      document.getElementById("open-cart-btn").addEventListener("click", () => openDrawer("cart-drawer", "cart-panel"));
+      document.getElementById("close-cart-btn").addEventListener("click", () => closeDrawer("cart-drawer", "cart-panel"));
+      document.getElementById("cart-backdrop").addEventListener("click", () => closeDrawer("cart-drawer", "cart-panel"));
+
+      document.getElementById("open-wishlist-btn").addEventListener("click", () => openDrawer("wishlist-drawer", "wishlist-panel"));
+      document.getElementById("close-wishlist-btn").addEventListener("click", () => closeDrawer("wishlist-drawer", "wishlist-panel"));
+      document.getElementById("wishlist-backdrop").addEventListener("click", () => closeDrawer("wishlist-drawer", "wishlist-panel"));
+
+      // Quick View Close
+      document.getElementById("close-qv-btn").addEventListener("click", closeQuickView);
+      document.getElementById("quickview-modal").addEventListener("click", e => {
+        if (e.target.id === "quickview-modal") closeQuickView();
+      });
+
+      // Delivery & Payment controls
+      document.querySelectorAll('input[name="deliveryOption"]').forEach(r => {
+        r.addEventListener("change", updateUI);
+      });
+      document.querySelectorAll(".pay-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.paymentMethod = btn.dataset.pay;
+          document.querySelectorAll(".pay-chip").forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("bg-espresso", active);
+            b.classList.toggle("text-ivory", active);
+            b.classList.toggle("border-espresso", active);
+            b.classList.toggle("bg-white", !active);
+            b.classList.toggle("text-espresso", !active);
+            b.classList.toggle("gold-border", !active);
+          });
+        });
+      });
+
+      // Promo Code
+      document.getElementById("apply-promo-btn").addEventListener("click", () => {
+        const val = document.getElementById("promo-input").value.trim().toUpperCase();
+        if (val === SHOP_CONFIG.promoCode) {
+          state.promoApplied = true;
+          updateUI();
+          showToast("Промокод TIKTOK10 применён (−10%) ✨");
+        } else {
+          showToast("Неверный промокод. Попробуйте TIKTOK10");
+        }
+      });
+
+      // Checkout: WhatsApp
+      document.getElementById("checkout-whatsapp-btn").addEventListener("click", () => {
+        const text = buildOrderText(true);
+        if (!text) return;
+        const url = `https://wa.me/${SHOP_CONFIG.phoneRaw}?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Checkout: Copy text
+      document.getElementById("checkout-copy-btn").addEventListener("click", () => {
+        const text = buildOrderText(false);
+        if (!text) return;
+        const ok = copyToClipboard(text);
+        showToast(ok ? "Заказ скопирован! Вставьте в TikTok или SMS" : "Не удалось скопировать");
+      });
+    });
+  </script>
+</body>
+</html>
