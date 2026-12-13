@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>RustamDent — Врач-стоматолог в Душанбе | Брекеты, коронки, реставрация</title>
+    <meta name="description" content="Клиника RustamDent в Душанбе (район Садбарг). Брекеты со скидкой 30%, коронки, эстетическая реставрация зубов. Поэтапная онлайн-запись в WhatsApp.">
+
+    <!-- Google Fonts: Cormorant Garamond & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF9F6',
+                        surface: '#FFFFFF',
+                        line: '#E8E6E1',
+                        ink: '#14181F',
+                        muted: '#5C6672',
+                        brand: '#1D4E89',
+                        brandHover: '#163D6B',
+                        brandSoft: '#EDF4FC',
+                        wa: '#1E8E5A',
+                        waHover: '#177348',
+                        tint: '#F2F0EB',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Manrope"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #FAF9F6;
+            color: #14181F;
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Плавные переходы вкладок, каталога и шагов формы */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-view {
+            animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-modal {
+            animation: modalPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Активные вкладки */
+        .desktop-tab[aria-selected="true"] {
+            color: #14181F;
+            font-weight: 600;
+        }
+        .desktop-tab[aria-selected="true"]::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background-color: #1D4E89;
+        }
+
+        .mobile-tab[aria-selected="true"] {
+            color: #1D4E89;
+        }
+        .mobile-tab[aria-selected="true"] span {
+            font-weight: 600;
+        }
+
+        /* Активные карточки и пилюли в форме */
+        .choice-card[aria-pressed="true"] {
+            border-color: #1D4E89;
+            background-color: #EDF4FC;
+        }
+
+        .choice-pill[aria-pressed="true"] {
+            background-color: #1D4E89;
+            color: #FFFFFF;
+            border-color: #1D4E89;
+        }
+
+        /* Аккуратный скроллбар */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D7D4CC;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8B4AA;
+        }
+
+        /* Отступы для мобильной нижней панели */
+        .pb-safe-nav {
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+        }
+        .bottom-bar-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink selection:bg-brand/15 selection:text-brand min-h-screen flex flex-col">
+
+    <!-- ==================== ВЕРХНЯЯ ШАПКА ==================== -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-line">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Логотип -->
+            <button type="button" data-tab-target="home" class="flex items-center gap-3 text-left group focus:outline-none">
+                <span class="w-8 h-8 md:w-9 md:h-9 rounded-full border border-line bg-surface flex items-center justify-center text-brand group-hover:border-brand transition-colors">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7.5 3.5C5.2 3.5 3.5 5.3 3.5 7.8C3.5 10.6 4.7 13.1 5.4 15.8C6 18.2 6.6 20.5 8 20.5C9.2 20.5 9.7 18.2 10.3 16.5C10.7 15.3 11.3 14.8 12 14.8C12.7 14.8 13.3 15.3 13.7 16.5C14.3 18.2 14.8 20.5 16 20.5C17.4 20.5 18 18.2 18.6 15.8C19.3 13.1 20.5 10.6 20.5 7.8C20.5 5.3 18.8 3.5 16.5 3.5C14.9 3.5 13.6 4.4 12 4.4C10.4 4.4 9.1 3.5 7.5 3.5Z"/>
+                    </svg>
+                </span>
+                <div class="flex flex-col leading-none">
+                    <span class="font-serif text-2xl font-semibold tracking-tight text-ink">RustamDent</span>
+                    <span class="text-[10px] uppercase tracking-[0.18em] text-muted mt-0.5">Душанбе · Садбарг</span>
+                </div>
+            </button>
+
+            <!-- Десктопная навигация (4 вкладки) -->
+            <nav class="hidden md:flex items-center gap-8 h-full" role="tablist" aria-label="Разделы сайта">
+                <button type="button" role="tab" aria-selected="true" data-tab-target="home" class="desktop-tab relative h-full inline-flex items-center text-sm text-muted hover:text-ink transition-colors">
+                    Главная
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-target="services" class="desktop-tab relative h-full inline-flex items-center text-sm text-muted hover:text-ink transition-colors">
+                    Услуги
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-target="booking" class="desktop-tab relative h-full inline-flex items-center text-sm text-muted hover:text-ink transition-colors">
+                    Запись
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-target="contacts" class="desktop-tab relative h-full inline-flex items-center text-sm text-muted hover:text-ink transition-colors">
+                    Контакты
+                </button>
+                <button type="button" data-open-booking-modal class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-brand text-white hover:bg-brandHover transition-colors">
+                    <span>Записаться</span>
+                </button>
+            </nav>
+
+            <!-- Мобильная правая кнопка -->
+            <a href="tel:+992988811424" class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface border border-line text-xs font-medium text-ink active:bg-tint transition-colors">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Позвонить</span>
+            </a>
+
+        </div>
+    </header>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ВКЛАДОК ==================== -->
+    <main class="flex-grow pb-safe-nav md:pb-16">
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
+        <!-- ===================================================================== -->
+        <section id="tab-home" class="tab-view animate-view" role="tabpanel">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14">
+
+                <!-- HERO -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Левая колонка -->
+                    <div class="lg:col-span-7 order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line text-xs font-medium text-muted mb-5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                            <span>Врач-стоматолог &bull; Душанбе, Садбарг</span>
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] leading-[1.06] font-medium text-ink tracking-tight mb-5">
+                            Начни день с улыбкой — сделаем её безупречной
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-7">
+                            Доктор Рустам (<a href="https://instagram.com/rustamdentt" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline font-medium">@rustamdentt</a>) &bull; Качество, профессионализм и гарантия на каждый этап лечения.
+                        </p>
+
+                        <!-- Кнопки действий -->
+                        <div class="flex flex-col sm:flex-row gap-3.5 mb-9">
+                            <button type="button" data-open-booking-modal class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-medium transition-colors">
+                                <span>Записаться на консультацию</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                            <button type="button" data-tab-target="services" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-surface hover:bg-tint border border-line text-ink text-sm font-medium transition-colors">
+                                Смотреть каталог услуг
+                            </button>
+                        </div>
+
+                        <!-- Минималистичная строка фактов -->
+                        <div class="pt-6 border-t border-line grid grid-cols-3 gap-4 sm:gap-6">
+                            <div>
+                                <div class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-none mb-1">24,2 тыс.+</div>
+                                <div class="text-xs text-muted leading-snug">подписчиков в Instagram</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-2xl sm:text-3xl font-medium text-brand leading-none mb-1">−30%</div>
+                                <div class="text-xs text-muted leading-snug">на все виды брекетов</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-none mb-1">Гарантия</div>
+                                <div class="text-xs text-muted leading-snug">на работу и материалы</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Портрет врача Рустама -->
+                    <div class="lg:col-span-5 order-1 lg:order-2">
+                        <div class="rounded-2xl overflow-hidden bg-surface border border-line">
+                            <div class="relative aspect-[4/5] w-full bg-tint overflow-hidden">
+                                <img 
+                                    id="doctor-hero-img"
+                                    src="https://images.pexels.com/photos/6627836/pexels-photo-6627836.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                                    alt="Доктор Рустам — врач-стоматолог RustamDent"
+                                    class="w-full h-full object-cover object-top transition-opacity duration-500"
+                                >
+
+                                <!-- Полупрозрачная кнопка загрузки настоящего фото врача -->
+                                <label for="doctor-photo-input" class="cursor-pointer absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface/85 hover:bg-surface backdrop-blur-md border border-line text-xs font-medium text-ink transition-colors">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                                    <span>Загрузить фото врача</span>
+                                </label>
+                                <input type="file" id="doctor-photo-input" accept="image/*" class="hidden">
+                            </div>
+
+                            <div class="px-5 py-3.5 bg-surface border-t border-line flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm font-semibold text-ink">Доктор Рустам</div>
+                                    <div class="text-xs text-muted">Ортодонтия и эстетическая стоматология</div>
+                                </div>
+                                <a href="https://instagram.com/rustamdentt" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-brand hover:underline">
+                                    @rustamdentt
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Блок преимуществ (3 чистые карточки) -->
+                <div class="mt-14 sm:mt-20 grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-surface border border-line rounded-2xl p-6">
+                        <div class="w-9 h-9 rounded-full bg-brandSoft text-brand flex items-center justify-center mb-4">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </div>
+                        <h3 class="text-base font-semibold text-ink mb-1.5">Современная диагностика</h3>
+                        <p class="text-sm text-muted leading-relaxed">Точная оценка прикуса и состояния эмали перед началом любого лечения.</p>
+                    </div>
+
+                    <div class="bg-surface border border-line rounded-2xl p-6">
+                        <div class="w-9 h-9 rounded-full bg-brandSoft text-brand flex items-center justify-center mb-4">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </div>
+                        <h3 class="text-base font-semibold text-ink mb-1.5">Прозрачный план лечения</h3>
+                        <p class="text-sm text-muted leading-relaxed">Понятные сроки, честная стоимость и согласование каждого этапа заранее.</p>
+                    </div>
+
+                    <div class="bg-surface border border-line rounded-2xl p-6">
+                        <div class="w-9 h-9 rounded-full bg-brandSoft text-brand flex items-center justify-center mb-4">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                        </div>
+                        <h3 class="text-base font-semibold text-ink mb-1.5">Комфорт и эстетика</h3>
+                        <p class="text-sm text-muted leading-relaxed">Бережное безболезненное лечение и естественный результат на долгие годы.</p>
+                    </div>
+                </div>
+
+                <!-- Быстрый предпросмотр 3 главных направлений -->
+                <div class="mt-14 sm:mt-20">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.2em] text-muted font-medium mb-2">Направления</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Основные услуги клиники</h2>
+                        </div>
+                        <button type="button" data-tab-target="services" class="text-sm font-medium text-brand hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto">
+                            <span>Открыть весь каталог</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Превью 1: Брекеты -->
+                        <article data-go-catalog="braces" class="group cursor-pointer bg-surface border border-line hover:border-brand/40 rounded-2xl overflow-hidden flex flex-col transition-all">
+                            <div class="relative aspect-[4/3] bg-tint overflow-hidden">
+                                <img src="https://images.pexels.com/photos/6528909/pexels-photo-6528909.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Брекет-системы" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand text-white text-xs font-semibold">−30%</span>
+                            </div>
+                            <div class="p-5 flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-serif text-2xl font-medium text-ink">Брекеты</h3>
+                                    <p class="text-xs text-muted mt-0.5">Металл, керамика, самолигирующие</p>
+                                </div>
+                                <span class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-brand group-hover:bg-brandSoft transition-colors">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </span>
+                            </div>
+                        </article>
+
+                        <!-- Превью 2: Коронки -->
+                        <article data-go-catalog="crowns" class="group cursor-pointer bg-surface border border-line hover:border-brand/40 rounded-2xl overflow-hidden flex flex-col transition-all">
+                            <div class="relative aspect-[4/3] bg-tint overflow-hidden">
+                                <img src="https://images.pexels.com/photos/6812502/pexels-photo-6812502.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Зубные коронки" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            </div>
+                            <div class="p-5 flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-serif text-2xl font-medium text-ink">Коронки</h3>
+                                    <p class="text-xs text-muted mt-0.5">Цирконий, E-max, на имплантах</p>
+                                </div>
+                                <span class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-brand group-hover:bg-brandSoft transition-colors">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </span>
+                            </div>
+                        </article>
+
+                        <!-- Превью 3: Реставрация -->
+                        <article data-go-catalog="restoration" class="group cursor-pointer bg-surface border border-line hover:border-brand/40 rounded-2xl overflow-hidden flex flex-col transition-all">
+                            <div class="relative aspect-[4/3] bg-tint overflow-hidden">
+                                <img src="https://images.pexels.com/photos/7298633/pexels-photo-7298633.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Реставрация зубов" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            </div>
+                            <div class="p-5 flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-serif text-2xl font-medium text-ink">Реставрация зубов</h3>
+                                    <p class="text-xs text-muted mt-0.5">Зона улыбки, сколы, жевательные</p>
+                                </div>
+                                <span class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-brand group-hover:bg-brandSoft transition-colors">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 2: УСЛУГИ (ИНТЕРАКТИВНЫЙ ФОТО-КАТАЛОГ) -->
+        <!-- ===================================================================== -->
+        <section id="tab-services" class="tab-view hidden" role="tabpanel">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.2em] text-muted font-medium mb-2">Фото-каталог</p>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink tracking-tight">
+                            Услуги и разновидности
+                        </h2>
+                    </div>
+
+                    <!-- Переключатель категорий -->
+                    <div class="inline-flex p-1 rounded-full bg-surface border border-line self-start overflow-x-auto max-w-full">
+                        <button type="button" data-cat-tab="braces" class="cat-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-brand text-white transition-colors whitespace-nowrap">
+                            Брекеты (−30%)
+                        </button>
+                        <button type="button" data-cat-tab="crowns" class="cat-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors whitespace-nowrap">
+                            Коронки
+                        </button>
+                        <button type="button" data-cat-tab="restoration" class="cat-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors whitespace-nowrap">
+                            Реставрация
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Контейнер динамического каталога (рендерится из JS) -->
+                <div id="catalog-content" class="animate-view"></div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 3: ЗАПИСЬ (ПОЭТАПНАЯ КАРТОЧКА ПРЯМО НА СТРАНИЦЕ) -->
+        <!-- ===================================================================== -->
+        <section id="tab-booking" class="tab-view hidden" role="tabpanel">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+                <div class="text-center mb-7">
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted font-medium mb-2">Онлайн-запись</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink tracking-tight mb-2">
+                        Запись на консультацию
+                    </h2>
+                    <p class="text-sm text-muted">
+                        Всего 3 простых шага — заявка сразу откроется в WhatsApp доктору Рустаму.
+                    </p>
+                </div>
+
+                <!-- Сюда монтируется поэтапная форма записи -->
+                <div id="inline-booking-host" class="bg-surface border border-line rounded-2xl p-5 sm:p-8 shadow-sm"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ВКЛАДКА 4: КОНТАКТЫ -->
+        <!-- ===================================================================== -->
+        <section id="tab-contacts" class="tab-view hidden" role="tabpanel">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+
+                <div class="max-w-2xl mb-9">
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted font-medium mb-2">Контакты</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink tracking-tight">
+                        Клиника RustamDent
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-6 bg-surface border border-line rounded-2xl p-6 sm:p-9 flex flex-col justify-between">
+                        <div class="divide-y divide-line">
+                            <div class="pb-5">
+                                <div class="text-xs uppercase tracking-[0.15em] text-muted mb-1">Адрес</div>
+                                <div class="text-base sm:text-lg font-medium text-ink">г. Душанбе, район Садбарг</div>
+                            </div>
+                            <div class="py-5">
+                                <div class="text-xs uppercase tracking-[0.15em] text-muted mb-1">Телефон</div>
+                                <div class="flex flex-wrap items-center gap-3 mt-1">
+                                    <a href="tel:+992988811424" class="text-base sm:text-lg font-semibold text-brand hover:underline">+992 98 881 14 24</a>
+                                    <a href="tel:+992988811424" class="px-3.5 py-1.5 rounded-full bg-brandSoft text-brand text-xs font-medium hover:bg-brand hover:text-white transition-colors">Позвонить</a>
+                                </div>
+                            </div>
+                            <div class="py-5">
+                                <div class="text-xs uppercase tracking-[0.15em] text-muted mb-1">WhatsApp</div>
+                                <a href="https://wa.me/992988811424" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wa hover:bg-waHover text-white text-xs sm:text-sm font-medium transition-colors">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                    <span>Написать в WhatsApp</span>
+                                </a>
+                            </div>
+                            <div class="py-5">
+                                <div class="text-xs uppercase tracking-[0.15em] text-muted mb-1">Instagram</div>
+                                <a href="https://instagram.com/rustamdentt" target="_blank" rel="noopener noreferrer" class="text-base font-medium text-ink hover:text-brand transition-colors">
+                                    @rustamdentt <span class="text-xs text-muted font-normal">(24,2 тыс.+ подписчиков)</span>
+                                </a>
+                            </div>
+                            <div class="pt-5">
+                                <div class="text-xs uppercase tracking-[0.15em] text-muted mb-1">График приёма</div>
+                                <div class="text-base font-medium text-ink">Пн–Сб, 09:00 – 19:00</div>
+                                <div class="text-xs text-muted mt-0.5">По предварительной записи</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-line">
+                            <button type="button" data-open-booking-modal class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-medium transition-colors">
+                                <span>Открыть запись на приём</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-line bg-tint min-h-[300px]">
+                        <img 
+                            src="https://images.pexels.com/photos/6627601/pexels-photo-6627601.jpeg?auto=compress&cs=tinysrgb&w=1000" 
+                            alt="Стоматологический кабинет RustamDent"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== МОБИЛЬНАЯ НИЖНЯЯ НАВИГАЦИЯ ==================== -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line bottom-bar-safe" role="tablist" aria-label="Мобильная навигация">
+        <div class="grid grid-cols-4 h-16">
+            <button type="button" role="tab" aria-selected="true" data-tab-target="home" class="mobile-tab flex flex-col items-center justify-center gap-1 text-muted">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <span class="text-[11px]">Главная</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-tab-target="services" class="mobile-tab flex flex-col items-center justify-center gap-1 text-muted">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                <span class="text-[11px]">Услуги</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-tab-target="booking" class="mobile-tab flex flex-col items-center justify-center gap-1 text-muted">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <span class="text-[11px]">Запись</span>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-tab-target="contacts" class="mobile-tab flex flex-col items-center justify-center gap-1 text-muted">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span class="text-[11px]">Контакты</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ПОЭТАПНОЙ ЗАПИСИ ==================== -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-ink/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Запись на приём">
+        <div id="booking-modal-backdrop" class="absolute inset-0"></div>
+        <div class="relative z-10 w-full max-w-xl max-h-[92vh] overflow-y-auto bg-surface border border-line rounded-2xl p-5 sm:p-7 shadow-2xl animate-modal">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
+                <div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-none">Запись на приём</h3>
+                    <p class="text-xs text-muted mt-1">RustamDent &bull; Душанбе, Садбарг</p>
+                </div>
+                <button type="button" id="close-booking-modal" aria-label="Закрыть окно" class="w-9 h-9 rounded-full border border-line bg-paper hover:bg-tint flex items-center justify-center text-muted hover:text-ink transition-colors">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <!-- Сюда монтируется та же поэтапная форма -->
+            <div id="modal-booking-host"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ЛАЙТБОКС ПРОСМОТРА ФОТО КАТАЛОГА ==================== -->
+    <div id="photo-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <div id="lightbox-backdrop" class="absolute inset-0"></div>
+        <div class="relative z-10 w-full max-w-2xl bg-surface rounded-2xl overflow-hidden border border-line shadow-2xl animate-modal">
+            <div class="relative aspect-[4/3] bg-tint">
+                <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover">
+                <button type="button" id="close-lightbox" aria-label="Закрыть фото" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface/90 hover:bg-surface border border-line flex items-center justify-center text-ink transition-colors">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+                <p id="lightbox-caption" class="text-sm font-medium text-ink"></p>
+                <div id="lightbox-angles" class="flex items-center gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== УВЕДОМЛЕНИЕ (ТОСТ) ==================== -->
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* -------------------------------------------------------------------
+             * 1. ДАННЫЕ КАТАЛОГА (ТОЛЬКО ПРОВЕРЕННЫЕ ФОТО PEXELS)
+             * ------------------------------------------------------------------- */
+            const CLINIC_WA = '992988811424';
+
+            const CATALOG_DATA = {
+                braces: {
+                    id: 'braces',
+                    title: 'Брекеты',
+                    badge: '−30%',
+                    cover: 'https://images.pexels.com/photos/6528909/pexels-photo-6528909.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                    subtitle: 'Скидка 30% на все виды брекет-систем. Подберём оптимальный вариант под ваш прикус и бюджет.',
+                    items: [
+                        {
+                            name: 'Металлические брекеты',
+                            shortName: 'Металлические',
+                            photos: [
+                                'https://images.pexels.com/photos/5524021/pexels-photo-5524021.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                                'https://images.pexels.com/photos/19147369/pexels-photo-19147369.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Надёжная классика, высокая прочность, эффективны при любой сложности прикуса.',
+                            term: '12–18 мес.',
+                            pros: ['Высокая скорость коррекции', 'Максимальная прочность', 'Оптимальная стоимость']
+                        },
+                        {
+                            name: 'Керамические брекеты',
+                            shortName: 'Керамические',
+                            photos: [
+                                'https://images.pexels.com/photos/11887613/pexels-photo-11887613.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                                'https://images.pexels.com/photos/6502309/pexels-photo-6502309.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Эстетичный светлый материал под цвет эмали, деликатный внешний вид при улыбке.',
+                            term: '14–20 мес.',
+                            pros: ['Малозаметны на зубах', 'Не окрашиваются', 'Гладкие комфортные края']
+                        },
+                        {
+                            name: 'Самолигирующие брекеты',
+                            shortName: 'Самолигирующие',
+                            photos: [
+                                'https://images.pexels.com/photos/6528907/pexels-photo-6528907.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                                'https://images.pexels.com/photos/6502309/pexels-photo-6502309.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Современная безлигатурная система, мягкое перемещение зубов, более редкие визиты на коррекцию.',
+                            term: '10–16 мес.',
+                            pros: ['Без резинок-лигатур', 'Лёгкая гигиена', 'Редкие визиты к врачу']
+                        }
+                    ]
+                },
+                crowns: {
+                    id: 'crowns',
+                    title: 'Коронки',
+                    badge: 'Ортопедия',
+                    cover: 'https://images.pexels.com/photos/6812502/pexels-photo-6812502.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                    subtitle: 'Точное восстановление анатомии, прочности и естественного оттенка зубов.',
+                    items: [
+                        {
+                            name: 'Циркониевые коронки',
+                            shortName: 'Циркониевые',
+                            photos: [
+                                'https://images.pexels.com/photos/6812502/pexels-photo-6812502.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Максимальная прочность и биосовместимость, естественная прозрачность.',
+                            term: '5–7 дней',
+                            pros: ['Служат 15+ лет', 'Гипоаллергенны', 'Подходят для любых зубов']
+                        },
+                        {
+                            name: 'Керамические коронки E-max',
+                            shortName: 'Керамические E-max',
+                            photos: [
+                                'https://images.pexels.com/photos/6812494/pexels-photo-6812494.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Идеальная эстетика для зоны улыбки, точный подбор оттенка под свои зубы.',
+                            term: '5–7 дней',
+                            pros: ['Неотличимы от своих зубов', 'Минимальная обточка', 'Идеальны для зоны улыбки']
+                        },
+                        {
+                            name: 'Протезирование и коронки на имплантах',
+                            shortName: 'Коронка на импланте',
+                            photos: [
+                                'https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                                'https://images.pexels.com/photos/6627601/pexels-photo-6627601.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Точное восстановление утраченных зубов и жевательной функции.',
+                            term: 'Индивидуально',
+                            pros: ['Полное восстановление жевания', 'Надёжная фиксация', 'Сохранение соседних зубов']
+                        }
+                    ]
+                },
+                restoration: {
+                    id: 'restoration',
+                    title: 'Реставрация зубов',
+                    badge: 'Эстетика',
+                    cover: 'https://images.pexels.com/photos/7298633/pexels-photo-7298633.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                    subtitle: 'Художественное восстановление формы, симметрии и естественного блеска эмали.',
+                    items: [
+                        {
+                            name: 'Художественная реставрация зоны улыбки',
+                            shortName: 'Эстетическая зоны улыбки',
+                            photos: [
+                                'https://images.pexels.com/photos/7298633/pexels-photo-7298633.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Восстановление естественной анатомии, симметрии и блеска передних зубов за один визит.',
+                            term: '1 визит',
+                            pros: ['Естественная прозрачность', 'Безболезненно', 'Результат сразу']
+                        },
+                        {
+                            name: 'Устранение сколов и точный подбор оттенка',
+                            shortName: 'Устранение сколов',
+                            photos: [
+                                'https://images.pexels.com/photos/6627599/pexels-photo-6627599.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Незаметное восстановление трещин, сколов и диастем современными композитами.',
+                            term: '1 визит',
+                            pros: ['Сохранение живого зуба', 'Точный подбор цвета', 'Незаметный переход']
+                        },
+                        {
+                            name: 'Восстановление жевательных зубов',
+                            shortName: 'Жевательные зубы',
+                            photos: [
+                                'https://images.pexels.com/photos/6528778/pexels-photo-6528778.jpeg?auto=compress&cs=tinysrgb&w=1000',
+                                'https://images.pexels.com/photos/12374351/pexels-photo-12374351.jpeg?auto=compress&cs=tinysrgb&w=1000'
+                            ],
+                            description: 'Прочное воссоздание анатомической формы и правильного контакта при смыкании.',
+                            term: '1 визит',
+                            pros: ['Высокая износостойкость', 'Правильный прикус', 'Защита от кариеса']
+                        }
+                    ]
+                }
+            };
+
+            const BOOKING_SERVICES = [
+                {
+                    key: 'braces',
+                    label: 'Брекеты',
+                    badge: '−30%',
+                    thumb: 'https://images.pexels.com/photos/6528909/pexels-photo-6528909.jpeg?auto=compress&cs=tinysrgb&w=300',
+                    subtypes: [
+                        { label: 'Металлические', thumb: 'https://images.pexels.com/photos/5524021/pexels-photo-5524021.jpeg?auto=compress&cs=tinysrgb&w=300' },
+                        { label: 'Керамические', thumb: 'https://images.pexels.com/photos/11887613/pexels-photo-11887613.jpeg?auto=compress&cs=tinysrgb&w=300' },
+                        { label: 'Самолигирующие', thumb: 'https://images.pexels.com/photos/6528907/pexels-photo-6528907.jpeg?auto=compress&cs=tinysrgb&w=300' }
+                    ]
+                },
+                {
+                    key: 'crowns',
+                    label: 'Коронки',
+                    badge: '',
+                    thumb: 'https://images.pexels.com/photos/6812502/pexels-photo-6812502.jpeg?auto=compress&cs=tinysrgb&w=300',
+                    subtypes: [
+                        { label: 'Циркониевые', thumb: 'https://images.pexels.com/photos/6812502/pexels-photo-6812502.jpeg?auto=compress&cs=tinysrgb&w=300' },
+                        { label: 'Керамические E-max', thumb: 'https://images.pexels.com/photos/6812494/pexels-photo-6812494.jpeg?auto=compress&cs=tinysrgb&w=300' },
+                        { label: 'Коронка на импланте', thumb: 'https://images.pexels.com/photos/6502305/pexels-photo-6502305.jpeg?auto=compress&cs=tinysrgb&w=300' }
+                    ]
+                },
+                {
+                    key: 'restoration',
+                    label: 'Реставрация зубов',
+                    badge: '',
+                    thumb: 'https://images.pexels.com/photos/7298633/pexels-photo-7298633.jpeg?auto=compress&cs=tinysrgb&w=300',
+                    subtypes: [
+                        { label: 'Эстетическая зоны улыбки', thumb: 'https://images.pexels.com/photos/7298633/pexels-photo-7298633.jpeg?auto=compress&cs=tinysrgb&w=300' },
+                        { label: 'Устранение сколов', thumb: 'https://images.pexels.com/photos/6627599/pexels-photo-6627599.jpeg?auto=compress&cs=tinysrgb&w=300' },
+                        { label: 'Жевательные зубы', thumb: 'https://images.pexels.com/photos/6528778/pexels-photo-6528778.jpeg?auto=compress&cs=tinysrgb&w=300' }
+                    ]
+                },
+                {
+                    key: 'consultation',
+                    label: 'Первичная консультация',
+                    badge: '',
+                    thumb: 'https://images.pexels.com/photos/6627836/pexels-photo-6627836.jpeg?auto=compress&cs=tinysrgb&w=300',
+                    subtypes: []
+                }
+            ];
+
+            /* -------------------------------------------------------------------
+             * 2. УМНАЯ ЗАГРУЗКА И АВТО-КАДРИРОВАНИЕ ФОТО ВРАЧА
+             * ------------------------------------------------------------------- */
+            const heroImg = document.getElementById('doctor-hero-img');
+            const doctorPhotoInput = document.getElementById('doctor-photo-input');
+            const STORAGE_PHOTO_KEY = 'rustamdent_doctor_photo_v1';
+
+            function applyDoctorImage(src, saveToStorage, onFail) {
+                const probe = new Image();
+                probe.crossOrigin = 'anonymous';
+                probe.onload = () => {
+                    const w = probe.naturalWidth;
+                    const h = probe.naturalHeight;
+                    let finalSrc = src;
+
+                    // Если вертикальный скриншот Instagram (h > w * 1.4), вырезаем правую верхнюю часть с портретом врача
+                    if (h > w * 1.4) {
+                        try {
+                            const sx = Math.round(w * 0.42);
+                            const sy = Math.round(h * 0.21);
+                            const sw = Math.round(w * 0.56);
+                            const sh = Math.round(h * 0.36);
+
+                            const canvas = document.createElement('canvas');
+                            canvas.width = sw;
+                            canvas.height = sh;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(probe, sx, sy, sw, sh, 0, 0, sw, sh);
+                            finalSrc = canvas.toDataURL('image/jpeg', 0.9);
+                        } catch (e) {
+                            finalSrc = src;
+                        }
+                    }
+
+                    heroImg.src = finalSrc;
+                    if (saveToStorage) {
+                        try {
+                            localStorage.setItem(STORAGE_PHOTO_KEY, finalSrc);
+                        } catch (e) {
+                            // Игнорируем переполнение localStorage
+                        }
+                    }
+                };
+                probe.onerror = () => {
+                    if (typeof onFail === 'function') onFail();
+                };
+                probe.src = src;
+            }
+
+            // Порядок проверки: localStorage -> локальные файлы -> стоковый портрет
+            const savedPhoto = (() => {
+                try { return localStorage.getItem(STORAGE_PHOTO_KEY); } catch (e) { return null; }
+            })();
+
+            if (savedPhoto) {
+                heroImg.src = savedPhoto;
+            } else {
+                const localCandidates = ['doctor.jpg', 'doctor.png', '1000096362_2.jpg', '1000096362.jpg'];
+                const tryNext = (idx) => {
+                    if (idx >= localCandidates.length) return; // Остаётся стоковый портрет
+                    applyDoctorImage(localCandidates[idx], false, () => tryNext(idx + 1));
+                };
+                tryNext(0);
+            }
+
+            doctorPhotoInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    applyDoctorImage(ev.target.result, true);
+                    showToast('Фото врача обновлено');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            /* -------------------------------------------------------------------
+             * 3. ТОСТ-УВЕДОМЛЕНИЕ
+             * ------------------------------------------------------------------- */
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                }, 2600);
+            }
+
+            /* -------------------------------------------------------------------
+             * 4. НАВИГАЦИЯ ПО 4 ВКЛАДКАМ
+             * ------------------------------------------------------------------- */
+            const tabViews = {
+                home: document.getElementById('tab-home'),
+                services: document.getElementById('tab-services'),
+                booking: document.getElementById('tab-booking'),
+                contacts: document.getElementById('tab-contacts')
+            };
+
+            function switchTab(tabName) {
+                if (!tabViews[tabName]) return;
+
+                Object.keys(tabViews).forEach((key) => {
+                    const el = tabViews[key];
+                    if (key === tabName) {
+                        el.classList.remove('hidden');
+                        el.classList.remove('animate-view');
+                        void el.offsetWidth;
+                        el.classList.add('animate-view');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                });
+
+                document.querySelectorAll('[data-tab-target]').forEach((btn) => {
+                    if (btn.getAttribute('role') === 'tab') {
+                        btn.setAttribute('aria-selected', btn.getAttribute('data-tab-target') === tabName ? 'true' : 'false');
+                    }
+                });
+
+                if (tabName === 'booking') {
+                    mountBookingForm('inline');
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('[data-tab-target]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    switchTab(btn.getAttribute('data-tab-target'));
+                });
+            });
+
+            // Переход с главной в конкретную категорию каталога
+            document.querySelectorAll('[data-go-catalog]').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const cat = card.getAttribute('data-go-catalog');
+                    setCatalogCategory(cat);
+                    switchTab('services');
+                });
+            });
+
+            /* -------------------------------------------------------------------
+             * 5. ИНТЕРАКТИВНЫЙ ФОТО-КАТАЛОГ + ЛАЙТБОКС
+             * ------------------------------------------------------------------- */
+            const catalogContent = document.getElementById('catalog-content');
+            const catTabBtns = document.querySelectorAll('.cat-tab-btn');
+            let activeCatalogCat = 'braces';
+
+            function setCatalogCategory(catKey) {
+                if (!CATALOG_DATA[catKey]) return;
+                activeCatalogCat = catKey;
+
+                catTabBtns.forEach((btn) => {
+                    if (btn.getAttribute('data-cat-tab') === catKey) {
+                        btn.className = 'cat-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-brand text-white transition-colors whitespace-nowrap';
+                    } else {
+                        btn.className = 'cat-tab-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors whitespace-nowrap';
+                    }
+                });
+
+                renderCatalog();
+            }
+
+            function renderCatalog() {
+                const cat = CATALOG_DATA[activeCatalogCat];
+                const cardsHtml = cat.items.map((item, idx) => {
+                    const hasMultiple = item.photos.length > 1;
+                    const prosHtml = item.pros.map(p => `
+                        <li class="flex items-center gap-2 text-xs text-ink">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                            <span>${p}</span>
+                        </li>
+                    `).join('');
+
+                    const angleButtons = hasMultiple ? `
+                        <div class="absolute bottom-3 left-3 flex items-center gap-1.5">
+                            ${item.photos.map((_, pIdx) => `
+                                <button type="button" data-card-idx="${idx}" data-photo-idx="${pIdx}" class="angle-dot px-2.5 py-1 rounded-full text-[11px] font-medium backdrop-blur-md transition-colors ${pIdx === 0 ? 'bg-brand text-white' : 'bg-surface/85 text-ink hover:bg-surface'}">
+                                    Ракурс ${pIdx + 1}
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : '';
+
+                    return `
+                        <article class="bg-surface border border-line rounded-2xl overflow-hidden flex flex-col">
+                            <div class="relative aspect-[4/3] bg-tint overflow-hidden group">
+                                <img 
+                                    id="cat-img-${idx}"
+                                    src="${item.photos[0]}" 
+                                    alt="${item.name}"
+                                    loading="lazy"
+                                    data-zoom-idx="${idx}"
+                                    class="cursor-zoom-in w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                >
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface/90 backdrop-blur-sm border border-line text-[11px] font-semibold text-brand">
+                                    ${cat.id === 'braces' ? '−30%' : item.term}
+                                </span>
+                                ${angleButtons}
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <div class="flex items-baseline justify-between gap-2 mb-2">
+                                    <h3 class="font-serif text-2xl sm:text-[26px] font-medium text-ink leading-tight">${item.name}</h3>
+                                </div>
+                                <p class="text-sm text-muted leading-relaxed mb-4">${item.description}</p>
+                                <div class="py-3.5 border-y border-line mb-5 flex-grow space-y-2">
+                                    <div class="flex items-center justify-between text-xs pb-1.5">
+                                        <span class="text-muted">Срок</span>
+                                        <span class="font-semibold text-ink">${item.term}</span>
+                                    </div>
+                                    <ul class="space-y-1.5">${prosHtml}</ul>
+                                </div>
+                                <button type="button" data-book-cat="${cat.id}" data-book-sub="${item.shortName}" class="w-full py-3 px-5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-medium transition-colors">
+                                    Выбрать и записаться
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                catalogContent.innerHTML = `
+                    <p class="text-sm sm:text-base text-muted max-w-2xl mb-7">${cat.subtitle}</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">${cardsHtml}</div>
+                `;
+                catalogContent.classList.remove('animate-view');
+                void catalogContent.offsetWidth;
+                catalogContent.classList.add('animate-view');
+
+                // Переключение ракурсов на карточке
+                catalogContent.querySelectorAll('.angle-dot').forEach((btn) => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const cIdx = Number(btn.getAttribute('data-card-idx'));
+                        const pIdx = Number(btn.getAttribute('data-photo-idx'));
+                        const imgEl = document.getElementById(`cat-img-${cIdx}`);
+                        imgEl.src = cat.items[cIdx].photos[pIdx];
+
+                        catalogContent.querySelectorAll(`.angle-dot[data-card-idx="${cIdx}"]`).forEach((b) => {
+                            const active = Number(b.getAttribute('data-photo-idx')) === pIdx;
+                            b.className = `angle-dot px-2.5 py-1 rounded-full text-[11px] font-medium backdrop-blur-md transition-colors ${active ? 'bg-brand text-white' : 'bg-surface/85 text-ink hover:bg-surface'}`;
+                        });
+                    });
+                });
+
+                // Клик по фото -> лайтбокс
+                catalogContent.querySelectorAll('[data-zoom-idx]').forEach((img) => {
+                    img.addEventListener('click', () => {
+                        const cIdx = Number(img.getAttribute('data-zoom-idx'));
+                        openLightbox(cat.items[cIdx]);
+                    });
+                });
+
+                // Кнопка «Выбрать и записаться» -> открывает поэтапное окно с предвыбором
+                catalogContent.querySelectorAll('[data-book-cat]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        openBookingModal(btn.getAttribute('data-book-cat'), btn.getAttribute('data-book-sub'));
+                    });
+                });
+            }
+
+            catTabBtns.forEach((btn) => {
+                btn.addEventListener('click', () => setCatalogCategory(btn.getAttribute('data-cat-tab')));
+            });
+
+            // Лайтбокс
+            const lightbox = document.getElementById('photo-lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxAngles = document.getElementById('lightbox-angles');
+
+            function openLightbox(item) {
+                lightboxImg.src = item.photos[0];
+                lightboxImg.alt = item.name;
+                lightboxCaption.textContent = item.name;
+                lightboxAngles.innerHTML = item.photos.length > 1 ? item.photos.map((url, i) => `
+                    <button type="button" data-lb-src="${url}" class="px-3 py-1 rounded-full text-xs font-medium border ${i === 0 ? 'bg-brand text-white border-brand' : 'bg-paper text-ink border-line'}">
+                        Фото ${i + 1}
+                    </button>
+                `).join('') : '';
+
+                lightboxAngles.querySelectorAll('button').forEach((b) => {
+                    b.addEventListener('click', () => {
+                        lightboxImg.src = b.getAttribute('data-lb-src');
+                        lightboxAngles.querySelectorAll('button').forEach((x) => {
+                            x.className = x === b
+                                ? 'px-3 py-1 rounded-full text-xs font-medium border bg-brand text-white border-brand'
+                                : 'px-3 py-1 rounded-full text-xs font-medium border bg-paper text-ink border-line';
+                        });
+                    });
+                });
+
+                lightbox.classList.remove('hidden');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+            }
+
+            document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+            document.getElementById('lightbox-backdrop').addEventListener('click', closeLightbox);
+
+            /* -------------------------------------------------------------------
+             * 6. ПОЭТАПНАЯ ЗАПИСЬ НА ПРИЁМ (3 ШАГА: МОДАЛКА + ВКЛАДКА «ЗАПИСЬ»)
+             * ------------------------------------------------------------------- */
+            const bookingState = {
+                step: 1,
+                serviceKey: 'braces',
+                subtype: 'Металлические',
+                name: '',
+                phone: '',
+                comment: '',
+                day: 'Завтра',
+                customDate: '',
+                time: 'День (12:00–16:00)'
+            };
+
+            const inlineHost = document.getElementById('inline-booking-host');
+            const modalHost = document.getElementById('modal-booking-host');
+            const bookingModal = document.getElementById('booking-modal');
+            let activeBookingHost = inlineHost;
+
+            const STEP_TITLES = {
+                1: 'Шаг 1 из 3 • Выберите услугу',
+                2: 'Шаг 2 из 3 • Имя и номер',
+                3: 'Шаг 3 из 3 • Удобное время'
+            };
+
+            function formatRuDate(iso) {
+                if (!iso) return 'Уточню в чате';
+                const p = iso.split('-');
+                return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+            }
+
+            function getServiceSummaryText() {
+                const svc = BOOKING_SERVICES.find(s => s.key === bookingState.serviceKey) || BOOKING_SERVICES[0];
+                if (svc.key === 'braces') {
+                    return `Брекеты (${bookingState.subtype}, скидка −30%)`;
+                }
+                if (svc.subtypes.length && bookingState.subtype) {
+                    return `${svc.label} — ${bookingState.subtype}`;
+                }
+                return svc.label;
+            }
+
+            function buildWhatsAppMessage() {
+                const dayText = bookingState.day === 'custom'
+                    ? formatRuDate(bookingState.customDate)
+                    : bookingState.day;
+
+                const lines = [
+                    'Здравствуйте, доктор Рустам! Хочу записаться на консультацию в RustamDent.',
+                    '',
+                    `• Услуга: ${getServiceSummaryText()}`,
+                    `• Имя: ${bookingState.name.trim()}`,
+                    `• Телефон: +992 ${bookingState.phone.trim()}`,
+                    `• Удобный день: ${dayText}`,
+                    `• Удобное время: ${bookingState.time}`
+                ];
+
+                if (bookingState.comment.trim()) {
+                    lines.push(`• Пожелание: ${bookingState.comment.trim()}`);
+                }
+
+                return lines.join('\n');
+            }
+
+            function renderStepperHtml(step) {
+                const circle = (num) => {
+                    if (step > num) {
+                        return `<div class="w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center text-xs font-semibold shrink-0 transition-all">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>`;
+                    }
+                    if (step === num) {
+                        return `<div class="w-8 h-8 rounded-full bg-brand text-white ring-4 ring-brandSoft flex items-center justify-center text-xs font-semibold shrink-0 transition-all">${num}</div>`;
+                    }
+                    return `<div class="w-8 h-8 rounded-full bg-tint text-muted border border-line flex items-center justify-center text-xs font-semibold shrink-0 transition-all">${num}</div>`;
+                };
+
+                const line = (filled) => `
+                    <div class="flex-1 h-[2px] mx-2 rounded-full transition-colors ${filled ? 'bg-brand' : 'bg-line'}"></div>
+                `;
+
+                return `
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between max-w-xs mx-auto mb-3">
+                            ${circle(1)}
+                            ${line(step > 1)}
+                            ${circle(2)}
+                            ${line(step > 2)}
+                            ${circle(3)}
+                        </div>
+                        <p class="text-center text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+                            ${STEP_TITLES[step]}
+                        </p>
+                    </div>
+                `;
+            }
+
+            function renderBookingStep() {
+                const svc = BOOKING_SERVICES.find(s => s.key === bookingState.serviceKey) || BOOKING_SERVICES[0];
+                let bodyHtml = '';
+
+                // ЭТАП 1: Выбор услуги и разновидности
+                if (bookingState.step === 1) {
+                    const serviceCards = BOOKING_SERVICES.map(item => `
+                        <button type="button" data-step-service="${item.key}" aria-pressed="${bookingState.serviceKey === item.key}" class="choice-card p-3 rounded-xl border border-line hover:border-brand/40 transition-colors text-left flex items-center gap-3">
+                            <img src="${item.thumb}" alt="${item.label}" class="w-12 h-12 rounded-lg object-cover bg-tint shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-sm font-semibold text-ink truncate">${item.label}</span>
+                                    ${item.badge ? `<span class="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10px] font-semibold shrink-0">${item.badge}</span>` : ''}
+                                </div>
+                                <span class="text-[11px] text-muted">${item.subtypes.length ? 'Выбор разновидности' : 'Осмотр и план лечения'}</span>
+                            </div>
+                        </button>
+                    `).join('');
+
+                    const subtypesHtml = svc.subtypes.length ? `
+                        <div class="mt-5 pt-5 border-t border-line animate-view">
+                            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted mb-3">Уточните разновидность</p>
+                            <div class="grid grid-cols-3 gap-2.5">
+                                ${svc.subtypes.map(sub => `
+                                    <button type="button" data-step-subtype="${sub.label}" aria-pressed="${bookingState.subtype === sub.label}" class="choice-card p-2 rounded-xl border border-line hover:border-brand/40 transition-colors text-left flex flex-col">
+                                        <img src="${sub.thumb}" alt="${sub.label}" class="w-full aspect-[4/3] rounded-lg object-cover bg-tint mb-2">
+                                        <span class="text-[11px] sm:text-xs font-medium text-ink leading-tight">${sub.label}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : '';
+
+                    bodyHtml = `
+                        <div class="animate-view">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${serviceCards}</div>
+                            ${subtypesHtml}
+                            <div class="mt-7 flex justify-end">
+                                <button type="button" id="step-next-1" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-medium transition-colors">
+                                    <span>Далее</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // ЭТАП 2: Имя и номер
+                if (bookingState.step === 2) {
+                    bodyHtml = `
+                        <div class="animate-view space-y-4">
+                            <div>
+                                <label for="bf-name" class="block text-xs font-medium text-muted mb-1.5">Ваше имя <span class="text-brand">*</span></label>
+                                <input type="text" id="bf-name" value="${escapeAttr(bookingState.name)}" placeholder="Например, Амир" autocomplete="name" class="w-full px-4 py-3.5 rounded-xl border border-line bg-paper text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-brand transition-colors">
+                                <p id="bf-name-err" class="hidden text-xs text-red-600 mt-1">Пожалуйста, введите ваше имя</p>
+                            </div>
+
+                            <div>
+                                <label for="bf-phone" class="block text-xs font-medium text-muted mb-1.5">Номер телефона / WhatsApp <span class="text-brand">*</span></label>
+                                <div class="flex items-center rounded-xl border border-line bg-paper focus-within:border-brand transition-colors overflow-hidden" id="bf-phone-wrap">
+                                    <span class="pl-4 pr-2.5 py-3.5 text-sm font-semibold text-ink bg-tint/60 border-r border-line select-none">+992</span>
+                                    <input type="tel" id="bf-phone" value="${escapeAttr(bookingState.phone)}" placeholder="98 881 14 24" autocomplete="tel-national" class="w-full px-3.5 py-3.5 bg-transparent text-sm text-ink placeholder:text-muted/60 focus:outline-none">
+                                </div>
+                                <p id="bf-phone-err" class="hidden text-xs text-red-600 mt-1">Укажите номер телефона для связи</p>
+                            </div>
+
+                            <div>
+                                <label for="bf-comment" class="block text-xs font-medium text-muted mb-1.5">Пожелание или вопрос (необязательно)</label>
+                                <input type="text" id="bf-comment" value="${escapeAttr(bookingState.comment)}" placeholder="Например: интересует стоимость или есть снимок" class="w-full px-4 py-3.5 rounded-xl border border-line bg-paper text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-brand transition-colors">
+                            </div>
+
+                            <div class="pt-3 flex items-center justify-between gap-3">
+                                <button type="button" id="step-back-2" class="px-6 py-3.5 rounded-full bg-surface hover:bg-tint border border-line text-sm font-medium text-ink transition-colors">
+                                    Назад
+                                </button>
+                                <button type="button" id="step-next-2" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-medium transition-colors">
+                                    <span>Далее</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // ЭТАП 3: Удобное время и отправка в WhatsApp
+                if (bookingState.step === 3) {
+                    const days = ['Сегодня', 'Завтра', 'Послезавтра', 'В ближайшие дни', 'custom'];
+                    const times = ['Утро (09:00–12:00)', 'День (12:00–16:00)', 'Вечер (16:00–19:00)', 'Любое время'];
+                    const todayIso = new Date().toISOString().split('T')[0];
+
+                    const dayText = bookingState.day === 'custom' ? formatRuDate(bookingState.customDate) : bookingState.day;
+
+                    bodyHtml = `
+                        <div class="animate-view space-y-5">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted mb-2.5">Удобный день</p>
+                                <div class="flex flex-wrap gap-2">
+                                    ${days.map(d => `
+                                        <button type="button" data-step-day="${d}" aria-pressed="${bookingState.day === d}" class="choice-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-line text-ink hover:border-brand/40 transition-colors">
+                                            ${d === 'custom' ? 'Выбрать дату' : d}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div id="bf-custom-date-wrap" class="${bookingState.day === 'custom' ? '' : 'hidden'} mt-3">
+                                    <input type="date" id="bf-date" min="${todayIso}" value="${escapeAttr(bookingState.customDate)}" class="w-full sm:w-56 px-3.5 py-2.5 rounded-xl border border-line bg-paper text-sm text-ink focus:outline-none focus:border-brand">
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted mb-2.5">Удобное время</p>
+                                <div class="flex flex-wrap gap-2">
+                                    ${times.map(t => `
+                                        <button type="button" data-step-time="${t}" aria-pressed="${bookingState.time === t}" class="choice-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-line text-ink hover:border-brand/40 transition-colors">
+                                            ${t}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Компактная сводка -->
+                            <div class="p-4 rounded-xl bg-paper border border-line text-xs sm:text-sm space-y-1.5">
+                                <div class="flex justify-between gap-3"><span class="text-muted">Услуга</span><span class="font-medium text-ink text-right">${getServiceSummaryText()}</span></div>
+                                <div class="flex justify-between gap-3"><span class="text-muted">Имя</span><span class="font-medium text-ink text-right">${escapeHtml(bookingState.name)}</span></div>
+                                <div class="flex justify-between gap-3"><span class="text-muted">Телефон</span><span class="font-medium text-ink text-right">+992 ${escapeHtml(bookingState.phone)}</span></div>
+                                <div class="flex justify-between gap-3"><span class="text-muted">Время</span><span class="font-medium text-ink text-right" id="bf-summary-time">${dayText}, ${bookingState.time}</span></div>
+                            </div>
+
+                            <div class="pt-1 space-y-2.5">
+                                <div class="flex items-center gap-3">
+                                    <button type="button" id="step-back-3" class="px-5 py-3.5 rounded-full bg-surface hover:bg-tint border border-line text-sm font-medium text-ink transition-colors">
+                                        Назад
+                                    </button>
+                                    <button type="button" id="bf-wa-submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-wa hover:bg-waHover text-white text-sm font-medium transition-colors">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                        <span>Записаться в WhatsApp</span>
+                                    </button>
+                                </div>
+                                <button type="button" id="bf-copy-btn" class="w-full py-2.5 text-xs font-medium text-muted hover:text-brand transition-colors">
+                                    Скопировать текст заявки
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                activeBookingHost.innerHTML = renderStepperHtml(bookingState.step) + bodyHtml;
+                bindBookingStepEvents();
+            }
+
+            function bindBookingStepEvents() {
+                if (bookingState.step === 1) {
+                    activeBookingHost.querySelectorAll('[data-step-service]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const key = btn.getAttribute('data-step-service');
+                            bookingState.serviceKey = key;
+                            const found = BOOKING_SERVICES.find(s => s.key === key);
+                            bookingState.subtype = found && found.subtypes.length ? found.subtypes[0].label : '';
+                            renderBookingStep();
+                        });
+                    });
+
+                    activeBookingHost.querySelectorAll('[data-step-subtype]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            bookingState.subtype = btn.getAttribute('data-step-subtype');
+                            renderBookingStep();
+                        });
+                    });
+
+                    const next1 = activeBookingHost.querySelector('#step-next-1');
+                    if (next1) {
+                        next1.addEventListener('click', () => {
+                            bookingState.step = 2;
+                            renderBookingStep();
+                        });
+                    }
+                }
+
+                if (bookingState.step === 2) {
+                    const nameEl = activeBookingHost.querySelector('#bf-name');
+                    const phoneEl = activeBookingHost.querySelector('#bf-phone');
+                    const commentEl = activeBookingHost.querySelector('#bf-comment');
+                    const nameErr = activeBookingHost.querySelector('#bf-name-err');
+                    const phoneErr = activeBookingHost.querySelector('#bf-phone-err');
+                    const phoneWrap = activeBookingHost.querySelector('#bf-phone-wrap');
+
+                    nameEl.addEventListener('input', (e) => {
+                        bookingState.name = e.target.value;
+                        if (bookingState.name.trim()) {
+                            nameErr.classList.add('hidden');
+                            nameEl.classList.remove('border-red-500');
+                        }
+                    });
+
+                    phoneEl.addEventListener('input', (e) => {
+                        bookingState.phone = e.target.value;
+                        if (bookingState.phone.replace(/\D/g, '').length >= 6) {
+                            phoneErr.classList.add('hidden');
+                            phoneWrap.classList.remove('border-red-500');
+                        }
+                    });
+
+                    commentEl.addEventListener('input', (e) => {
+                        bookingState.comment = e.target.value;
+                    });
+
+                    activeBookingHost.querySelector('#step-back-2').addEventListener('click', () => {
+                        bookingState.step = 1;
+                        renderBookingStep();
+                    });
+
+                    activeBookingHost.querySelector('#step-next-2').addEventListener('click', () => {
+                        let valid = true;
+                        if (!bookingState.name.trim()) {
+                            nameErr.classList.remove('hidden');
+                            nameEl.classList.add('border-red-500');
+                            nameEl.focus();
+                            valid = false;
+                        }
+                        if (bookingState.phone.replace(/\D/g, '').length < 6) {
+                            phoneErr.classList.remove('hidden');
+                            phoneWrap.classList.add('border-red-500');
+                            if (valid) phoneEl.focus();
+                            valid = false;
+                        }
+                        if (!valid) return;
+
+                        bookingState.step = 3;
+                        renderBookingStep();
+                    });
+                }
+
+                if (bookingState.step === 3) {
+                    activeBookingHost.querySelectorAll('[data-step-day]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            bookingState.day = btn.getAttribute('data-step-day');
+                            renderBookingStep();
+                        });
+                    });
+
+                    activeBookingHost.querySelectorAll('[data-step-time]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            bookingState.time = btn.getAttribute('data-step-time');
+                            renderBookingStep();
+                        });
+                    });
+
+                    const dateEl = activeBookingHost.querySelector('#bf-date');
+                    if (dateEl) {
+                        dateEl.addEventListener('change', (e) => {
+                            bookingState.customDate = e.target.value;
+                            const sumEl = activeBookingHost.querySelector('#bf-summary-time');
+                            if (sumEl) {
+                                sumEl.textContent = `${formatRuDate(bookingState.customDate)}, ${bookingState.time}`;
+                            }
+                        });
+                    }
+
+                    activeBookingHost.querySelector('#step-back-3').addEventListener('click', () => {
+                        bookingState.step = 2;
+                        renderBookingStep();
+                    });
+
+                    activeBookingHost.querySelector('#bf-wa-submit').addEventListener('click', () => {
+                        const url = `https://wa.me/${CLINIC_WA}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                    });
+
+                    activeBookingHost.querySelector('#bf-copy-btn').addEventListener('click', () => {
+                        const text = buildWhatsAppMessage();
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try {
+                            document.execCommand('copy');
+                            showToast('Текст заявки скопирован');
+                        } catch (e) {
+                            showToast('Не удалось скопировать текст');
+                        }
+                        document.body.removeChild(ta);
+                    });
+                }
+            }
+
+            function mountBookingForm(mode) {
+                if (mode === 'modal') {
+                    inlineHost.innerHTML = '';
+                    activeBookingHost = modalHost;
+                } else {
+                    modalHost.innerHTML = '';
+                    activeBookingHost = inlineHost;
+                }
+                renderBookingStep();
+            }
+
+            function openBookingModal(serviceKey, subtype) {
+                if (serviceKey) {
+                    bookingState.serviceKey = serviceKey;
+                    const found = BOOKING_SERVICES.find(s => s.key === serviceKey);
+                    bookingState.subtype = subtype || (found && found.subtypes.length ? found.subtypes[0].label : '');
+                }
+                bookingState.step = 1;
+                bookingModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                mountBookingForm('modal');
+            }
+
+            function closeBookingModal() {
+                bookingModal.classList.add('hidden');
+                document.body.style.overflow = '';
+                // Если пользователь сейчас на вкладке «Запись», возвращаем форму туда
+                if (!tabViews.booking.classList.contains('hidden')) {
+                    mountBookingForm('inline');
+                }
+            }
+
+            document.querySelectorAll('[data-open-booking-modal]').forEach((btn) => {
+                btn.addEventListener('click', () => openBookingModal());
+            });
+
+            document.getElementById('close-booking-modal').addEventListener('click', closeBookingModal);
+            document.getElementById('booking-modal-backdrop').addEventListener('click', closeBookingModal);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (!bookingModal.classList.contains('hidden')) closeBookingModal();
+                    if (!lightbox.classList.contains('hidden')) closeLightbox();
+                }
+            });
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function escapeAttr(str) {
+                return escapeHtml(str).replace(/"/g, '&quot;');
+            }
+
+            // Первичная инициализация каталога и формы
+            renderCatalog();
+            mountBookingForm('inline');
+        });
+    </script>
+</body>
+</html>
