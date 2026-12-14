@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KURSACHPRO — Курсовые, рефераты, дипломы, практика и ВКР (РФ и РБ)</title>
+  <meta name="description" content="Помощь студентам РФ, РБ и других стран 24/7: курсовые, рефераты, дипломы (ВКР) и отчёты по практике. Готовая работа уже через пару часов, бессрочная гарантия качества." />
+
+  <!-- Google Fonts: Manrope & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: '#111827',
+            slateMuted: '#646873',
+            surface: '#F6F7FA',
+            brand: {
+              DEFAULT: '#1D4ED8',
+              hover: '#1E40AF',
+              soft: '#EFF6FF',
+            },
+            tg: {
+              DEFAULT: '#0088CC',
+              hover: '#0073AD',
+            }
+          },
+          boxShadow: {
+            'nav': '0 12px 36px -6px rgba(17, 24, 39, 0.14), 0 4px 12px -2px rgba(17, 24, 39, 0.06)',
+            'card': '0 4px 24px -4px rgba(17, 24, 39, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Плавное появление шагов формы */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .step-animate {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+
+    /* Кастомный ползунок оригинальности */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #E5E7EB;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #111827;
+      border: 3px solid #1D4ED8;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Скрытие скроллбара для горизонтальной ленты */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans selection:bg-brand-soft selection:text-ink pb-28 sm:pb-32 overflow-x-hidden">
+
+  <!-- ==================== КОМПАКТНАЯ ШАПКА ==================== -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Логотип KURSACHPRO -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+        <svg class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип KURSACHPRO">
+          <!-- Тёмно-синий круг в стиле аватарки -->
+          <circle cx="32" cy="32" r="30" fill="#163A70" stroke="#1D4ED8" stroke-width="3"/>
+          <!-- Раскрытая книга -->
+          <path d="M32 23C28.2 20.5 23 19.5 18 20.5V41.5C23 40.5 28.2 41.5 32 44M32 23C35.8 20.5 41 19.5 46 20.5V41.5C41 40.5 35.8 41.5 32 44M32 23V44" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 26.5H27.5M22 31.5H27.5M36.5 26.5H42M36.5 31.5H42" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-lg tracking-tight text-ink">KURSACHPRO</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-brand-soft text-brand border border-brand/20">
+              24/7
+            </span>
+          </div>
+          <p class="text-[11px] text-slateMuted hidden sm:block">Курсовые · Дипломы · Практика · Рефераты</p>
+        </div>
+      </a>
+
+      <!-- Быстрая кнопка Telegram -->
+      <a href="https://t.me/kursach_pro1" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-tg hover:bg-tg-hover text-white text-xs sm:text-sm font-medium transition-colors shadow-sm">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.25l-1.92 9.05c-.14.64-.52.8-1.06.5l-2.94-2.17-1.42 1.37c-.16.16-.29.29-.59.29l.21-2.99 5.44-4.91c.24-.21-.05-.33-.37-.12l-6.72 4.23-2.9-.91c-.63-.2-.64-.63.13-.93l11.33-4.37c.52-.19.98.13.81.96z"/>
+        </svg>
+        <span class="hidden sm:inline">Написать в Telegram</span>
+        <span class="sm:hidden">Telegram</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. ГЛАВНАЯ (HERO + PUT IMAGES OUTSIDE THE LAYOUT) ==================== -->
+    <section id="home" class="pt-12 sm:pt-20 pb-16 sm:pb-24">
+      <!-- Узкая читаемая текстовая колонка (max-w-2xl) -->
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-soft border border-brand/25 text-xs font-medium text-brand mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand"></span>
+          <span>Работаем 24/7 по РФ, РБ и другим странам</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-ink leading-[1.12] mb-5">
+          Готовая работа у вас уже через пару часов&nbsp;— экономьте своё время
+        </h1>
+
+        <p class="text-base sm:text-lg text-slateMuted leading-relaxed mb-8">
+          Выполняем курсовые, дипломные (ВКР), отчёты по практике и рефераты с высокой оригинальностью, оформлением по ГОСТ и бессрочной гарантией качества.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-10">
+          <a href="#order"
+             class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-ink hover:bg-neutral-800 text-white font-medium text-sm sm:text-base transition-all shadow-sm">
+            <span>Рассчитать стоимость</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="#services"
+             class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-surface hover:bg-gray-200/70 text-ink font-medium text-sm sm:text-base transition-colors">
+            Смотреть цены
+          </a>
+        </div>
+
+        <!-- Компактные факты доверия -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-100">
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-2xl text-ink">24/7</div>
+            <div class="text-xs text-slateMuted mt-0.5">на связи без выходных</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-2xl text-ink">от 2 ч.</div>
+            <div class="text-xs text-slateMuted mt-0.5">срочная готовность</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-xl sm:text-2xl text-ink">100%</div>
+            <div class="text-xs text-slateMuted mt-0.5">бессрочная гарантия</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПРАВИЛО UX/UI: Put Images Outside The Layout -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 sm:mt-14">
+        <div class="grid grid-cols-12 gap-4 sm:gap-5 items-stretch">
+          <!-- Главный широкий кадр -->
+          <div class="col-span-9 sm:col-span-9 rounded-3xl overflow-hidden bg-surface relative group shadow-card">
+            <img
+              src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.src='https://placehold.co/1200x680/F6F7FA/111827?text=KURSACHPRO+%E2%80%94+%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D1%8B%D0%B5+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B'"
+              alt="Студент работает над дипломной работой с ноутбуком и конспектами"
+              class="w-full h-56 sm:h-80 md:h-[380px] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-sm px-4 py-2.5 rounded-2xl shadow-sm flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-brand-soft flex items-center justify-center text-brand shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <div class="text-xs sm:text-sm">
+                <span class="font-semibold text-ink block">Бессрочная гарантия качества</span>
+                <span class="text-slateMuted">Бесплатные правки по методичке вуза</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Выглядывающая правая карточка (иммерсивный журнальный приём) -->
+          <div class="col-span-3 sm:col-span-3 rounded-3xl overflow-hidden bg-surface relative group shadow-card">
+            <img
+              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/400x680/1D4ED8/FFFFFF?text=24%2F7'"
+              alt="Выпускники и студенты университета"
+              class="w-full h-56 sm:h-80 md:h-[380px] object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/65 via-transparent to-transparent flex items-end p-3 sm:p-5">
+              <span class="text-white font-display font-bold text-xs sm:text-sm leading-snug">
+                Вузы РФ, РБ и других стран
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. УСЛУГИ И ЦЕНЫ (MAKE IMAGES STAND OUT — ASYMMETRIC LEAD LAYOUT) ==================== -->
+    <section id="services" class="py-16 sm:py-24 bg-surface/70 border-y border-gray-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand">Виды работ и стоимость</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-2 tracking-tight">
+            Прозрачные цены и скидки студентам
+          </h2>
+          <p class="text-slateMuted mt-3 text-sm sm:text-base">
+            Выберите нужный формат работы — мы подберём профильного автора и сразу рассчитаем точную стоимость с учётом ваших сроков.
+          </p>
+        </div>
+
+        <!-- ПРАВИЛО UX/UI: Make Images Stand Out (1 широкая -> 2 средние -> 1 широкая) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+
+          <!-- КАРТОЧКА 1 (LEAD FULL-WIDTH): Дипломная работа (ВКР) -->
+          <article class="md:col-span-2 bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col md:flex-row group">
+            <div class="md:w-1/2 overflow-hidden bg-surface relative min-h-[220px] sm:min-h-[260px]">
+              <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80"
+                onerror="this.src='https://placehold.co/800x500/111827/FFFFFF?text=%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC%D0%BD%D0%B0%D1%8F+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0'"
+                alt="Дипломная работа (ВКР)"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand text-white text-xs font-bold shadow-sm">
+                Хит · Под ключ
+              </span>
+            </div>
+            <div class="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-medium text-slateMuted bg-surface px-2.5 py-1 rounded-lg">Срок: от 3–7 дней</span>
+                  <span class="font-display font-extrabold text-xl sm:text-2xl text-ink">от 7 500 ₽</span>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-ink mb-3">Дипломная работа (ВКР)</h3>
+                <p class="text-sm sm:text-base text-slateMuted leading-relaxed mb-5">
+                  Оригинальность от 75%, строгое оформление по ГОСТ и методичке вашего вуза. Бессрочная гарантия и сопровождение до самой защиты.
+                </p>
+              </div>
+              <button type="button" onclick="selectServiceAndScroll('Дипломная работа (ВКР)')"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-ink hover:bg-neutral-800 text-white text-sm font-medium transition-colors">
+                <span>Заказать дипломную</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- КАРТОЧКА 2 (HALF-WIDTH): Курсовая работа -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col group">
+            <div class="h-52 overflow-hidden bg-surface relative">
+              <img
+                src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/600x400/F6F7FA/111827?text=%D0%9A%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%B0%D1%8F+%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0'"
+                alt="Курсовая работа"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-medium text-slateMuted bg-surface px-2.5 py-1 rounded-lg">Срок: от 1–3 дней</span>
+                  <span class="font-display font-extrabold text-xl text-ink">от 2 200 ₽</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-ink mb-2">Курсовая работа</h3>
+                <p class="text-sm text-slateMuted leading-relaxed mb-6">
+                  Теория + практическая часть, проверка на антиплагиат и бесплатные правки по замечаниям научного руководителя.
+                </p>
+              </div>
+              <button type="button" onclick="selectServiceAndScroll('Курсовая работа')"
+                      class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-surface hover:bg-brand hover:text-white text-ink font-semibold text-sm transition-colors">
+                <span>Заказать курсовую</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- КАРТОЧКА 3 (HALF-WIDTH): Отчёт по практике -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col group">
+            <div class="h-52 overflow-hidden bg-surface relative">
+              <img
+                src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/600x400/F6F7FA/111827?text=%D0%9E%D1%82%D1%87%D1%91%D1%82+%D0%BF%D0%BE+%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B5'"
+                alt="Отчёт по практике"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-medium text-slateMuted bg-surface px-2.5 py-1 rounded-lg">Срок: от 1–2 дней</span>
+                  <span class="font-display font-extrabold text-xl text-ink">от 1 800 ₽</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-ink mb-2">Отчёт по практике</h3>
+                <p class="text-sm text-slateMuted leading-relaxed mb-6">
+                  Учебная, производственная или преддипломная практика: дневник, характеристика, расчёты и приложения по шаблону кафедры.
+                </p>
+              </div>
+              <button type="button" onclick="selectServiceAndScroll('Отчёт по практике')"
+                      class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-surface hover:bg-brand hover:text-white text-ink font-semibold text-sm transition-colors">
+                <span>Заказать практику</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- КАРТОЧКА 4 (LEAD FULL-WIDTH): Реферат -->
+          <article class="md:col-span-2 bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col md:flex-row-reverse group">
+            <div class="md:w-5/12 overflow-hidden bg-surface relative min-h-[200px]">
+              <img
+                src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
+                onerror="this.src='https://placehold.co/700x400/F6F7FA/111827?text=%D0%A0%D0%B5%D1%84%D0%B5%D1%80%D0%B0%D1%82'"
+                alt="Реферат"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="md:w-7/12 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-medium text-slateMuted bg-surface px-2.5 py-1 rounded-lg">Срок: от пары часов</span>
+                  <span class="font-display font-extrabold text-xl sm:text-2xl text-ink">от 800 ₽</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-ink mb-2">Реферат</h3>
+                <p class="text-sm sm:text-base text-slateMuted leading-relaxed mb-5">
+                  Чёткая структура, титульный лист, свежие источники и готовый документ в Word — можно получить уже через пару часов.
+                </p>
+              </div>
+              <button type="button" onclick="selectServiceAndScroll('Реферат')"
+                      class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-surface hover:bg-brand hover:text-white text-ink font-semibold text-sm transition-colors">
+                <span>Заказать реферат</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ГАРАНТИИ (SPLIT IMAGES INTO COLUMNS) ==================== -->
+    <section id="guarantees" class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <!-- ПРАВИЛО UX/UI: Split Images Into Columns (без обтекания текста вокруг картинки) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 items-stretch">
+          <!-- Левая колонка: текст и список гарантий -->
+          <div class="md:col-span-7 flex flex-col justify-center">
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand">Почему выбирают нас</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-2 tracking-tight mb-6">
+              Преимущества KURSACHPRO
+            </h2>
+
+            <div class="space-y-5">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface/80 border border-gray-100">
+                <div class="w-10 h-10 rounded-xl bg-white border border-gray-200/80 flex items-center justify-center shrink-0 text-brand">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base text-ink">Готово уже через пару часов</h3>
+                  <p class="text-sm text-slateMuted mt-1">Работаем 24/7 без выходных — выручаем даже при горящих дедлайнах перед самой сдачей.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface/80 border border-gray-100">
+                <div class="w-10 h-10 rounded-xl bg-white border border-gray-200/80 flex items-center justify-center shrink-0 text-brand">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base text-ink">Бессрочная гарантия качества</h3>
+                  <p class="text-sm text-slateMuted mt-1">Сопровождаем до защиты и бесплатно вносим корректировки по замечаниям преподавателя, когда бы они ни появились.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-surface/80 border border-gray-100">
+                <div class="w-10 h-10 rounded-xl bg-white border border-gray-200/80 flex items-center justify-center shrink-0 text-ink">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base text-ink">Работаем со многими странами</h3>
+                  <p class="text-sm text-slateMuted mt-1">Знаем стандарты вузов РФ, РБ и СНГ. Полная конфиденциальность и удобные способы оплаты.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: высокая вертикальная фотография на всю высоту блока -->
+          <div class="md:col-span-5 rounded-3xl overflow-hidden bg-surface shadow-card min-h-[320px] md:min-h-[440px]">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x800/F6F7FA/111827?text=%D0%93%D0%B0%D1%80%D0%B0%D0%BD%D1%82%D0%B8%D1%8F+%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0'"
+              alt="Командная работа и консультация студентов"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ПОШАГОВАЯ ФОРМА ЗАКАЗА (SPLIT LONG FORMS INTO STEPS & SHOWCASE PROGRESS) ==================== -->
+    <section id="order" class="py-16 sm:py-24 bg-surface/80 border-y border-gray-100">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand">Онлайн-заявка за 1 минуту</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-2 tracking-tight">
+            Оформить заказ
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted mt-2">
+            Ответьте на 4 коротких шага — система рассчитает примерную цену и сформирует готовое сообщение в Telegram.
+          </p>
+        </div>
+
+        <!-- Карточка мастера заказа -->
+        <div class="bg-white rounded-3xl p-5 sm:p-8 border border-gray-200/80 shadow-card">
+
+          <!-- ПРАВИЛО UX/UI: Индикатор прогресса из 4 шагов (галочки на пройденных) -->
+          <div class="mb-8" aria-label="Прогресс заполнения формы">
+            <div class="flex items-center justify-between relative">
+              <!-- Фоновая соединительная линия -->
+              <div class="absolute left-4 right-4 top-4 h-0.5 bg-gray-200 -z-0"></div>
+              <!-- Активная полоса прогресса -->
+              <div id="stepper-line" class="absolute left-4 top-4 h-0.5 bg-ink transition-all duration-300 -z-0" style="width: 0%;"></div>
+
+              <!-- Шаг 1 -->
+              <div class="relative z-10 flex flex-col items-center">
+                <div id="step-dot-1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-ink text-white ring-4 ring-brand/25">1</div>
+                <span class="text-[11px] font-medium text-ink mt-1.5">Услуга</span>
+              </div>
+              <!-- Шаг 2 -->
+              <div class="relative z-10 flex flex-col items-center">
+                <div id="step-dot-2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-gray-100 text-slateMuted border border-gray-200">2</div>
+                <span class="text-[11px] font-medium text-slateMuted mt-1.5">Детали</span>
+              </div>
+              <!-- Шаг 3 -->
+              <div class="relative z-10 flex flex-col items-center">
+                <div id="step-dot-3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-gray-100 text-slateMuted border border-gray-200">3</div>
+                <span class="text-[11px] font-medium text-slateMuted mt-1.5">Детали+</span>
+              </div>
+              <!-- Шаг 4 -->
+              <div class="relative z-10 flex flex-col items-center">
+                <div id="step-dot-4" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-gray-100 text-slateMuted border border-gray-200">4</div>
+                <span class="text-[11px] font-medium text-slateMuted mt-1.5">Отправка</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок ошибок валидации -->
+          <div id="form-error" class="hidden mb-5 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium"></div>
+
+          <form id="order-form" novalidate>
+
+            <!-- ===== ШАГ 1: ВЫБОР УСЛУГИ И ПРЕДМЕТА ===== -->
+            <div id="step-1" class="step-pane step-animate">
+              <label class="block text-sm font-semibold text-ink mb-3">1. Какая работа вам нужна?</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="service" value="Дипломная работа (ВКР)" data-base="7500" class="peer sr-only" checked />
+                  <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 transition-all">
+                    <div class="font-display font-bold text-sm text-ink">Дипломная работа (ВКР)</div>
+                    <div class="text-xs text-slateMuted mt-0.5">от 7 500 ₽ · от 3–7 дней</div>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="service" value="Курсовая работа" data-base="2200" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 transition-all">
+                    <div class="font-display font-bold text-sm text-ink">Курсовая работа</div>
+                    <div class="text-xs text-slateMuted mt-0.5">от 2 200 ₽ · от 1–3 дней</div>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="service" value="Отчёт по практике" data-base="1800" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 transition-all">
+                    <div class="font-display font-bold text-sm text-ink">Отчёт по практике</div>
+                    <div class="text-xs text-slateMuted mt-0.5">от 1 800 ₽ · от 1–2 дней</div>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="service" value="Реферат" data-base="800" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 transition-all">
+                    <div class="font-display font-bold text-sm text-ink">Реферат</div>
+                    <div class="text-xs text-slateMuted mt-0.5">от 800 ₽ · от пары часов</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="mb-6">
+                <label for="subject-input" class="block text-sm font-semibold text-ink mb-2">Предмет / дисциплина</label>
+                <input id="subject-input" type="text" placeholder="Например: Экономика, Юриспруденция, IT..."
+                       class="w-full px-4 py-3 rounded-2xl bg-surface border border-gray-200 focus:border-brand focus:bg-white focus:outline-none text-sm transition-colors" />
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                <div>
+                  <span class="text-xs text-slateMuted block">Ориентировочно</span>
+                  <span class="font-display font-extrabold text-lg text-ink live-price">от 7 500 ₽</span>
+                </div>
+                <button type="button" onclick="nextStep()"
+                        class="px-6 py-3 rounded-2xl bg-ink hover:bg-neutral-800 text-white text-sm font-semibold transition-colors">
+                  Далее
+                </button>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 2: ТЕМА, СРОК И ОРИГИНАЛЬНОСТЬ ===== -->
+            <div id="step-2" class="step-pane hidden">
+              <div class="mb-5">
+                <label for="topic-input" class="block text-sm font-semibold text-ink mb-2">Тема работы</label>
+                <input id="topic-input" type="text" placeholder="Введите тему, если она уже утверждена"
+                       class="w-full px-4 py-3 rounded-2xl bg-surface border border-gray-200 focus:border-brand focus:bg-white focus:outline-none text-sm transition-colors" />
+                <label class="inline-flex items-center gap-2 mt-2.5 cursor-pointer select-none">
+                  <input id="help-topic" type="checkbox" class="w-4 h-4 rounded accent-brand" />
+                  <span class="text-xs text-slateMuted">Темы пока нет — помогите выбрать</span>
+                </label>
+              </div>
+
+              <div class="mb-5">
+                <label class="block text-sm font-semibold text-ink mb-2">Желаемый срок</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="urgency" value="Через пару часов" data-mult="1.4" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      Через пару часов
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="urgency" value="1–2 дня" data-mult="1.2" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      1–2 дня
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="urgency" value="3–7 дней" data-mult="1.0" class="peer sr-only" checked />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      3–7 дней
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="urgency" value="Не срочно" data-mult="0.95" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      Не срочно
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="orig-slider" class="text-sm font-semibold text-ink">Требуемая оригинальность</label>
+                  <span id="orig-value" class="text-sm font-display font-bold text-brand bg-brand-soft px-2.5 py-0.5 rounded-lg">75%</span>
+                </div>
+                <input id="orig-slider" type="range" min="50" max="90" step="5" value="75" class="w-full" />
+                <div class="flex justify-between text-[11px] text-slateMuted mt-1">
+                  <span>50%</span>
+                  <span>70%</span>
+                  <span>90%</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-gray-100 gap-2">
+                <button type="button" onclick="prevStep()"
+                        class="px-4 py-3 rounded-2xl bg-surface hover:bg-gray-200/70 text-ink text-sm font-medium transition-colors">
+                  Назад
+                </button>
+                <div class="text-right flex items-center gap-3">
+                  <div class="hidden sm:block">
+                    <span class="text-[11px] text-slateMuted block">Оценка</span>
+                    <span class="font-display font-extrabold text-base text-ink live-price">от 7 500 ₽</span>
+                  </div>
+                  <button type="button" onclick="nextStep()"
+                          class="px-6 py-3 rounded-2xl bg-ink hover:bg-neutral-800 text-white text-sm font-semibold transition-colors">
+                    Далее
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 3: ДОПОЛНИТЕЛЬНЫЕ ТРЕБОВАНИЯ (С КНОПКОЙ "ПРОПУСТИТЬ") ===== -->
+            <div id="step-3" class="step-pane hidden">
+              <div class="mb-5">
+                <label for="notes-input" class="block text-sm font-semibold text-ink mb-2">Методичка и пожелания (необязательно)</label>
+                <textarea id="notes-input" rows="3" placeholder="Укажите объём страниц, страну/вуз, требования преподавателя или ссылку на методичку..."
+                          class="w-full px-4 py-3 rounded-2xl bg-surface border border-gray-200 focus:border-brand focus:bg-white focus:outline-none text-sm transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="mb-6">
+                <label class="block text-sm font-semibold text-ink mb-2">Удобный способ оплаты</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="payment" value="Карта РФ / СБП" class="peer sr-only" checked />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      Карта РФ / СБП
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="payment" value="Карта РБ / ЕРИП" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      Карта РБ / ЕРИП
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="payment" value="Перевод (другая страна)" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      Другая страна
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="payment" value="Уточню с менеджером" class="peer sr-only" />
+                    <div class="px-3 py-2.5 rounded-xl border border-gray-200 peer-checked:border-brand peer-checked:bg-brand-soft/70 text-xs sm:text-sm font-medium text-center transition-all">
+                      Уточню в чате
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-4 border-t border-gray-100 gap-2">
+                <button type="button" onclick="prevStep()"
+                        class="px-4 py-3 rounded-2xl bg-surface hover:bg-gray-200/70 text-ink text-sm font-medium transition-colors">
+                  Назад
+                </button>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="skipStep3()"
+                          class="px-4 py-3 rounded-2xl bg-brand-soft hover:bg-brand/15 text-brand text-sm font-semibold transition-colors">
+                    Пропустить
+                  </button>
+                  <button type="button" onclick="nextStep()"
+                          class="px-6 py-3 rounded-2xl bg-ink hover:bg-neutral-800 text-white text-sm font-semibold transition-colors">
+                    Далее
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== ШАГ 4: КОНТАКТЫ И ОТПРАВКА В TELEGRAM ===== -->
+            <div id="step-4" class="step-pane hidden">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                <div>
+                  <label for="name-input" class="block text-sm font-semibold text-ink mb-2">Ваше имя</label>
+                  <input id="name-input" type="text" placeholder="Например: Алексей"
+                         class="w-full px-4 py-3 rounded-2xl bg-surface border border-gray-200 focus:border-brand focus:bg-white focus:outline-none text-sm transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-input" class="block text-sm font-semibold text-ink mb-2">Telegram или VK</label>
+                  <input id="contact-input" type="text" placeholder="@username или ссылка на ВК"
+                         class="w-full px-4 py-3 rounded-2xl bg-surface border border-gray-200 focus:border-brand focus:bg-white focus:outline-none text-sm transition-colors" />
+                </div>
+              </div>
+
+              <!-- Сводка заказа -->
+              <div class="p-4 rounded-2xl bg-surface border border-gray-200/80 mb-6 text-sm">
+                <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-gray-200/70">
+                  <span class="font-semibold text-ink">Итог заявки</span>
+                  <span class="font-display font-extrabold text-base text-ink live-price">от 7 500 ₽</span>
+                </div>
+                <div id="order-summary-list" class="space-y-1 text-xs sm:text-sm text-slateMuted"></div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-gray-100">
+                <button type="button" onclick="prevStep()"
+                        class="px-4 py-3 rounded-2xl bg-surface hover:bg-gray-200/70 text-ink text-sm font-medium transition-colors">
+                  Назад
+                </button>
+                <div class="flex flex-col sm:flex-row gap-2.5 flex-1 sm:justify-end">
+                  <button type="button" onclick="copyOrderText()"
+                          class="px-4 py-3 rounded-2xl border border-gray-200 hover:bg-surface text-ink text-sm font-medium transition-colors">
+                    Скопировать
+                  </button>
+                  <button type="button" onclick="sendToTelegram()"
+                          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-tg hover:bg-tg-hover text-white text-sm font-semibold transition-colors shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.25l-1.92 9.05c-.14.64-.52.8-1.06.5l-2.94-2.17-1.42 1.37c-.16.16-.29.29-.59.29l.21-2.99 5.44-4.91c.24-.21-.05-.33-.37-.12l-6.72 4.23-2.9-.91c-.63-.2-.64-.63.13-.93l11.33-4.37c.52-.19.98.13.81.96z"/>
+                    </svg>
+                    <span>Отправить в Telegram</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ОТЗЫВЫ (USE TEXT WRAPPING SMARTLY — ФОТО СТРОГО СВЕРХУ) ==================== -->
+    <section id="reviews" class="py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand">Отзывы студентов</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-2 tracking-tight">
+            Нам доверяют студенты из РФ, РБ и СНГ
+          </h2>
+        </div>
+
+        <!-- ПРАВИЛО UX/UI: Use Text Wrapping Smartly (изображения строго сверху во всю ширину карточки, не разрывая текст) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Отзыв 1 -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col">
+            <img
+              src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x340/F6F7FA/111827?text=%D0%92%D0%9A%D0%A0'"
+              alt="Защита диплома"
+              class="w-full h-44 object-cover"
+            />
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">Диплом · РФ</span>
+                  <span class="text-brand text-sm tracking-tight">★★★★★</span>
+                </div>
+                <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                  «Заказывала диплом по экономике. Научрук попросил дополнить третью главу — всё поправили бесплатно по гарантии за один вечер. Защитилась на отлично!»
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-ink">Анна К. · 2026</div>
+            </div>
+          </article>
+
+          <!-- Отзыв 2 -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x340/F6F7FA/111827?text=%D0%9A%D1%83%D1%80%D1%81%D0%BE%D0%B2%D0%B0%D1%8F'"
+              alt="Срочная курсовая работа"
+              class="w-full h-44 object-cover"
+            />
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">Курсовая · РБ</span>
+                  <span class="text-brand text-sm tracking-tight">★★★★★</span>
+                </div>
+                <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                  «Выручили ночью перед сдачей! Написал в Telegram, ответили сразу и прислали готовую курсовую с уникальностью 80% точно к сроку.»
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-ink">Дмитрий В. · 2026</div>
+            </div>
+          </article>
+
+          <!-- Отзыв 3 -->
+          <article class="bg-white rounded-3xl overflow-hidden border border-gray-200/70 shadow-card flex flex-col">
+            <img
+              src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/600x340/F6F7FA/111827?text=%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0'"
+              alt="Отчёт по производственной практике"
+              class="w-full h-44 object-cover"
+            />
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-soft text-brand">Практика · РФ</span>
+                  <span class="text-brand text-sm tracking-tight">★★★★★</span>
+                </div>
+                <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                  «Сделали отчёт по производственной практике вместе с дневником и оформлением строго по методичке вуза. Приняли с первого раза без единого замечания.»
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-ink">Екатерина М. · 2025</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. КОНТАКТЫ ==================== -->
+    <section id="contacts" class="py-16 sm:py-20 bg-surface/70 border-t border-gray-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand">Связь с нами</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ink mt-2 tracking-tight">
+            Контакты KURSACHPRO
+          </h2>
+          <p class="text-sm sm:text-base text-slateMuted mt-2">
+            Работаем 24/7 без выходных. Быстрее всего отвечаем в Telegram и ВКонтакте.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Telegram -->
+          <a href="https://t.me/kursach_pro1" target="_blank" rel="noopener noreferrer"
+             class="p-5 rounded-3xl bg-white border border-gray-200/80 hover:border-tg transition-all shadow-card group">
+            <div class="w-10 h-10 rounded-2xl bg-sky-50 text-tg flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.25l-1.92 9.05c-.14.64-.52.8-1.06.5l-2.94-2.17-1.42 1.37c-.16.16-.29.29-.59.29l.21-2.99 5.44-4.91c.24-.21-.05-.33-.37-.12l-6.72 4.23-2.9-.91c-.63-.2-.64-.63.13-.93l11.33-4.37c.52-.19.98.13.81.96z"/>
+              </svg>
+            </div>
+            <div class="text-xs text-slateMuted">Telegram (заказы 24/7)</div>
+            <div class="font-display font-bold text-sm text-ink mt-0.5 group-hover:text-tg transition-colors">t.me/kursach_pro1</div>
+          </a>
+
+          <!-- VK -->
+          <a href="https://vk.ru/kursachpro25" target="_blank" rel="noopener noreferrer"
+             class="p-5 rounded-3xl bg-white border border-gray-200/80 hover:border-brand transition-all shadow-card group">
+            <div class="w-10 h-10 rounded-2xl bg-brand-soft text-brand flex items-center justify-center mb-4 font-display font-extrabold text-sm">
+              VK
+            </div>
+            <div class="text-xs text-slateMuted">ВКонтакте</div>
+            <div class="font-display font-bold text-sm text-ink mt-0.5 group-hover:text-brand transition-colors">vk.ru/kursachpro25</div>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/kursachpro" target="_blank" rel="noopener noreferrer"
+             class="p-5 rounded-3xl bg-white border border-gray-200/80 hover:border-ink transition-all shadow-card group">
+            <div class="w-10 h-10 rounded-2xl bg-surface text-ink flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="text-xs text-slateMuted">Instagram</div>
+            <div class="font-display font-bold text-sm text-ink mt-0.5">@kursachpro</div>
+          </a>
+
+          <!-- Режим работы -->
+          <a href="#order"
+             class="p-5 rounded-3xl bg-white border border-gray-200/80 hover:border-ink transition-all shadow-card group">
+            <div class="w-10 h-10 rounded-2xl bg-brand-soft text-brand flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="text-xs text-slateMuted">График и география</div>
+            <div class="font-display font-bold text-sm text-ink mt-0.5">24/7 · РФ, РБ и др.</div>
+          </a>
+        </div>
+
+        <footer class="mt-12 pt-6 border-t border-gray-200/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slateMuted">
+          <span>© 2026 KURSACHPRO · Работаем 24/7</span>
+          <span>Курсовые · Рефераты · Дипломы · Практика · ВКР</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== НИЖНЯЯ НАВИГАЦИЯ (KEEP NAVIGATION LABELS SHORT AND SWEET) ==================== -->
+  <nav aria-label="Основная навигация"
+       class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-white/95 backdrop-blur-md border border-gray-200/80 rounded-full shadow-nav px-2 py-2">
+    <ul class="grid grid-cols-4 gap-1">
+      <li>
+        <a href="#home" data-nav="home"
+           class="nav-item flex flex-col items-center justify-center py-1.5 rounded-full text-brand bg-brand-soft transition-all">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="text-[11px] font-semibold leading-none">Главная</span>
+        </a>
+      </li>
+      <li>
+        <a href="#services" data-nav="services"
+           class="nav-item flex flex-col items-center justify-center py-1.5 rounded-full text-slateMuted hover:text-ink transition-all">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+          </svg>
+          <span class="text-[11px] font-semibold leading-none">Услуги</span>
+        </a>
+      </li>
+      <li>
+        <a href="#order" data-nav="order"
+           class="nav-item flex flex-col items-center justify-center py-1.5 rounded-full text-slateMuted hover:text-ink transition-all">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span class="text-[11px] font-semibold leading-none">Заказ</span>
+        </a>
+      </li>
+      <li>
+        <a href="#contacts" data-nav="contacts"
+           class="nav-item flex flex-col items-center justify-center py-1.5 rounded-full text-slateMuted hover:text-ink transition-all">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span class="text-[11px] font-semibold leading-none">Контакты</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-ink text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+    Заявка скопирована в буфер обмена
+  </div>
+
+  <!-- ==================== СКРИПТ ЛОГИКИ ==================== -->
+  <script>
+    // Состояние пошаговой формы
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    // Элементы формы
+    const origSlider = document.getElementById('orig-slider');
+    const origValue = document.getElementById('orig-value');
+    const helpTopicCheckbox = document.getElementById('help-topic');
+    const topicInput = document.getElementById('topic-input');
+    const formError = document.getElementById('form-error');
+
+    // Расчёт ориентировочной стоимости в рублях
+    function calculatePrice() {
+      const selectedService = document.querySelector('input[name="service"]:checked');
+      const selectedUrgency = document.querySelector('input[name="urgency"]:checked');
+      const basePrice = selectedService ? Number(selectedService.dataset.base) : 7500;
+      const mult = selectedUrgency ? Number(selectedUrgency.dataset.mult) : 1.0;
+      const orig = Number(origSlider.value);
+
+      // Небольшая надбавка за высокую оригинальность (>75%)
+      const origBonus = orig > 75 ? Math.round((orig - 75) * 40) : 0;
+      const finalPrice = Math.round((basePrice * mult + origBonus) / 100) * 100;
+      const formatted = finalPrice.toLocaleString('ru-RU');
+
+      document.querySelectorAll('.live-price').forEach(el => {
+        el.textContent = `от ${formatted} ₽`;
+      });
+      return formatted;
+    }
+
+    // Обновление отображения шага и прогресс-бара
+    function updateStepUI() {
+      formError.classList.add('hidden');
+
+      for (let i = 1; i <= totalSteps; i++) {
+        const pane = document.getElementById(`step-${i}`);
+        const dot = document.getElementById(`step-dot-${i}`);
+
+        if (i === currentStep) {
+          pane.classList.remove('hidden');
+          pane.classList.add('step-animate');
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-ink text-white ring-4 ring-brand/25';
+          dot.textContent = i;
+        } else if (i < currentStep) {
+          pane.classList.add('hidden');
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-brand text-white';
+          dot.innerHTML = '✓';
+        } else {
+          pane.classList.add('hidden');
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200 bg-gray-100 text-slateMuted border border-gray-200';
+          dot.textContent = i;
+        }
+      }
+
+      // Полоса прогресса (0%, 33%, 66%, 100%)
+      const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+      document.getElementById('stepper-line').style.width = `calc(${progressPercent}% - ${progressPercent === 100 ? '2rem' : '0rem'})`;
+
+      if (currentStep === 4) {
+        renderSummary();
+      }
+    }
+
+    // Валидация текущего шага
+    function validateStep(step) {
+      if (step === 1) {
+        const subject = document.getElementById('subject-input').value.trim();
+        if (!subject) {
+          showError('Пожалуйста, укажите предмет или дисциплину.');
+          return false;
+        }
+      }
+      if (step === 4) {
+        const name = document.getElementById('name-input').value.trim();
+        const contact = document.getElementById('contact-input').value.trim();
+        if (!name || !contact) {
+          showError('Укажите ваше имя и Telegram или VK для связи.');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.remove('hidden');
+    }
+
+    function nextStep() {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      }
+    }
+
+    function skipStep3() {
+      document.getElementById('notes-input').value = '';
+      currentStep = 4;
+      updateStepUI();
+    }
+
+    // Выбор услуги из карточек и плавный скролл к форме
+    function selectServiceAndScroll(serviceName) {
+      const radio = document.querySelector(`input[name="service"][value="${serviceName}"]`);
+      if (radio) {
+        radio.checked = true;
+        calculatePrice();
+      }
+      currentStep = 1;
+      updateStepUI();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Сбор данных формы
+    function getOrderData() {
+      const service = document.querySelector('input[name="service"]:checked')?.value || 'Дипломная работа (ВКР)';
+      const subject = document.getElementById('subject-input').value.trim() || 'Не указан';
+      const helpTopic = helpTopicCheckbox.checked;
+      const topic = helpTopic ? 'Нужна помощь с выбором темы' : (topicInput.value.trim() || 'Уточню в чате');
+      const urgency = document.querySelector('input[name="urgency"]:checked')?.value || '3–7 дней';
+      const originality = origSlider.value + '%';
+      const notes = document.getElementById('notes-input').value.trim() || 'Без доп. пожеланий';
+      const payment = document.querySelector('input[name="payment"]:checked')?.value || 'Карта РФ / СБП';
+      const name = document.getElementById('name-input').value.trim() || 'Студент';
+      const contact = document.getElementById('contact-input').value.trim() || 'Не указан';
+      const price = calculatePrice();
+
+      return { service, subject, topic, urgency, originality, notes, payment, name, contact, price };
+    }
+
+    // Отрисовка сводки на шаге 4
+    function renderSummary() {
+      const d = getOrderData();
+      const summaryEl = document.getElementById('order-summary-list');
+      summaryEl.innerHTML = `
+        <div><strong class="text-ink">Услуга:</strong> ${d.service}</div>
+        <div><strong class="text-ink">Предмет:</strong> ${d.subject}</div>
+        <div><strong class="text-ink">Тема:</strong> ${d.topic}</div>
+        <div><strong class="text-ink">Срок:</strong> ${d.urgency} · <strong class="text-ink">Оригинальность:</strong> ${d.originality}</div>
+        <div><strong class="text-ink">Оплата:</strong> ${d.payment}</div>
+      `;
+    }
+
+    // Формирование текста сообщения для Telegram
+    function buildOrderMessage() {
+      const d = getOrderData();
+      return [
+        `Здравствуйте, KURSACHPRO! Хочу оформить заказ:`,
+        ``,
+        `• Услуга: ${d.service}`,
+        `• Предмет: ${d.subject}`,
+        `• Тема: ${d.topic}`,
+        `• Срок: ${d.urgency}`,
+        `• Оригинальность: ${d.originality}`,
+        `• Пожелания: ${d.notes}`,
+        `• Оплата: ${d.payment}`,
+        `• Оценка на сайте: от ${d.price} ₽`,
+        ``,
+        `Имя: ${d.name}`,
+        `Контакт: ${d.contact}`
+      ].join('\n');
+    }
+
+    // Отправка в Telegram (t.me/kursach_pro1)
+    function sendToTelegram() {
+      if (!validateStep(4)) return;
+      const text = encodeURIComponent(buildOrderMessage());
+      const url = `https://t.me/kursach_pro1?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Копирование заявки в буфер обмена
+    function copyOrderText() {
+      const text = buildOrderMessage();
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = text;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Заявка скопирована в буфер обмена');
+      } catch (err) {
+        showToast('Не удалось скопировать текст');
+      }
+      document.body.removeChild(tempTextarea);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    // Слушатели пересчёта цены
+    document.querySelectorAll('input[name="service"], input[name="urgency"]').forEach(el => {
+      el.addEventListener('change', calculatePrice);
+    });
+    origSlider.addEventListener('input', () => {
+      origValue.textContent = origSlider.value + '%';
+      calculatePrice();
+    });
+    helpTopicCheckbox.addEventListener('change', () => {
+      topicInput.disabled = helpTopicCheckbox.checked;
+      topicInput.classList.toggle('opacity-50', helpTopicCheckbox.checked);
+    });
+
+    // Подсветка активной вкладки в нижней навигации при скролле (Scroll-Spy)
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = ['home', 'services', 'order', 'contacts'].map(id => document.getElementById(id));
+
+    function setActiveNav(id) {
+      navItems.forEach(link => {
+        const isActive = link.dataset.nav === id;
+        if (isActive) {
+          link.classList.add('text-brand', 'bg-brand-soft');
+          link.classList.remove('text-slateMuted');
+        } else {
+          link.classList.remove('text-brand', 'bg-brand-soft');
+          link.classList.add('text-slateMuted');
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveNav(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 });
+
+    sections.forEach(sec => {
+      if (sec) observer.observe(sec);
+    });
+
+    // Инициализация при загрузке
+    calculatePrice();
+  </script>
+</body>
+</html>
