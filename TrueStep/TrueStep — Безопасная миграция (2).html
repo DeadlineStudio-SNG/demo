@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TrueStep — Safe Migration & Job Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            surface: '#F8FAFC',
+            mint: '#ECFDF5',
+            mintSoft: '#D1FAE5',
+            emeraldBrand: '#047857',
+            emeraldBright: '#059669',
+            ink: '#0F172A',
+            muted: '#475569',
+            borderSoft: '#E2E8F0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --surface: #F8FAFC;
+      --emerald: #047857;
+      --emerald-bright: #059669;
+      --emerald-dark: #065F46;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Wayfare-style Mobile Hero Emerald Gradient */
+    .hero-emerald {
+      background: linear-gradient(150deg, #064E3B 0%, #047857 55%, #059669 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-emerald::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.28) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Tactile 3D Press Button */
+    .btn-3d {
+      background: linear-gradient(180deg, #059669 0%, #047857 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.30),
+        0 4px 0 #064E3B,
+        0 10px 22px -6px rgba(4, 120, 87, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 1px 0 #064E3B,
+        0 4px 10px -4px rgba(4, 120, 87, 0.35);
+    }
+    .btn-3d:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Clean Secondary Full-Width Button */
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-secondary:hover {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+    }
+    .btn-secondary:active {
+      transform: scale(0.99);
+    }
+
+    /* Floating iOS Glassmorphism Bottom Dock */
+    .ios-dock {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Desktop Sticky Glass Navbar */
+    .desktop-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    /* Settings Modal — Direct child of body, guaranteed above everything */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 99999;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-dialog {
+      position: relative;
+      z-index: 100000;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    /* Collision-Free Toast / Snackbar strictly above bottom dock */
+    .toast-container {
+      position: fixed;
+      left: 50%;
+      bottom: 96px;
+      transform: translateX(-50%) translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100010;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-container.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (min-width: 900px) {
+      .toast-container {
+        bottom: 24px;
+      }
+    }
+
+    /* Drag-over visual state */
+    .drop-active {
+      border-color: #047857 !important;
+      background-color: #ECFDF5 !important;
+    }
+
+    /* Circular Risk Gauge */
+    .gauge-ring {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+
+    /* Hide scrollbar for horizontal chip rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth Tab Reveal */
+    .tab-pane { animation: fadeSlide 0.2s ease; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 min-[900px]:pb-12">
+
+  <!-- ==================== DESKTOP STICKY NAVBAR (>= 900px) ==================== -->
+  <header class="desktop-nav hidden min-[900px]:block sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button onclick="switchTab('check')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-emeraldBrand text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-lg tracking-tight text-ink block leading-none">TrueStep</span>
+          <span class="text-[11px] font-medium text-muted" data-i18n="brandSub">Safe Migration</span>
+        </div>
+      </button>
+
+      <!-- 4 Single-Word Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-surface p-1 rounded-full border border-borderSoft">
+        <button onclick="switchTab('check')" data-nav="check" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-bold transition-all"></button>
+        <button onclick="switchTab('base')" data-nav="base" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-bold transition-all"></button>
+        <button onclick="switchTab('rights')" data-nav="rights" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-bold transition-all"></button>
+        <button onclick="switchTab('sos')" data-nav="sos" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-bold transition-all"></button>
+      </nav>
+
+      <!-- Language Switcher + Settings -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center bg-surface p-1 rounded-full border border-borderSoft text-xs font-bold">
+          <button onclick="setLang('tj')" data-lang-btn="tj" class="lang-btn px-2.5 py-1 rounded-full transition">TJ</button>
+          <button onclick="setLang('ru')" data-lang-btn="ru" class="lang-btn px-2.5 py-1 rounded-full transition">RU</button>
+          <button onclick="setLang('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full transition">EN</button>
+        </div>
+        <button onclick="openSettings()" class="relative w-10 h-10 rounded-full bg-white border border-borderSoft flex items-center justify-center text-ink hover:border-emeraldBrand transition" aria-label="Settings">
+          <span class="aiStatusDot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE COMPACT HEADER (Non-Check Tabs) ==================== -->
+  <header id="mobileCompactHeader" class="min-[900px]:hidden hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-borderSoft px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-emeraldBrand text-white flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <span class="font-display font-extrabold text-base text-ink">TrueStep</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="flex items-center bg-surface p-0.5 rounded-full border border-borderSoft text-[11px] font-bold">
+        <button onclick="setLang('tj')" data-lang-btn="tj" class="lang-btn px-2 py-1 rounded-full transition">TJ</button>
+        <button onclick="setLang('ru')" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded-full transition">RU</button>
+        <button onclick="setLang('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-full transition">EN</button>
+      </div>
+      <button onclick="openSettings()" class="relative w-9 h-9 rounded-full bg-surface border border-borderSoft flex items-center justify-center text-ink" aria-label="Settings">
+        <span class="aiStatusDot absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400"></span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="w-full">
+
+    <!-- ==================== TAB 1: CHECK ==================== -->
+    <section id="tab-check" class="tab-pane">
+      <!-- Mobile Hero Header -->
+      <div class="hero-emerald min-[900px]:hidden px-5 pt-4 pb-12 text-white">
+        <svg class="absolute -right-6 bottom-1 w-40 h-40 text-white/10 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5l-6 6z"/>
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-between mb-6">
+          <div class="flex items-center bg-white/15 backdrop-blur-md p-0.5 rounded-full border border-white/20 text-[11px] font-bold">
+            <button onclick="setLang('tj')" data-lang-btn="tj" class="lang-hero-btn px-2 py-1 rounded-full transition">TJ</button>
+            <button onclick="setLang('ru')" data-lang-btn="ru" class="lang-hero-btn px-2 py-1 rounded-full transition">RU</button>
+            <button onclick="setLang('en')" data-lang-btn="en" class="lang-hero-btn px-2 py-1 rounded-full transition">EN</button>
+          </div>
+          <span class="font-display font-extrabold text-base tracking-tight">TrueStep</span>
+          <button onclick="openSettings()" class="relative w-9 h-9 rounded-full bg-white/15 border border-white/20 flex items-center justify-center text-white" aria-label="Settings">
+            <span class="aiStatusDot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-300"></span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative z-10 max-w-xs">
+          <h1 class="text-[28px] leading-[1.14] font-extrabold tracking-tight mb-2" data-i18n="heroTitle"></h1>
+          <p class="text-sm text-emerald-100/90 leading-snug" data-i18n="heroSubtitle"></p>
+        </div>
+      </div>
+
+      <!-- Check Content Container -->
+      <div class="max-w-6xl mx-auto px-4 min-[900px]:px-6 -mt-6 min-[900px]:mt-8 relative z-20">
+        <!-- Desktop Header Row -->
+        <div class="hidden min-[900px]:flex items-end justify-between mb-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint text-emeraldBrand text-xs font-bold mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldBright"></span>
+              <span data-i18n="desktopBadge"></span>
+            </span>
+            <h1 class="text-3xl font-extrabold tracking-tight text-ink" data-i18n="heroTitle"></h1>
+            <p class="text-muted mt-1 text-sm" data-i18n="heroSubtitle"></p>
+          </div>
+          <button onclick="openSettings()" id="aiStatusChipDesk" class="px-3.5 py-2 rounded-full bg-white border border-borderSoft text-xs font-bold text-muted flex items-center gap-2 hover:border-emeraldBrand transition"></button>
+        </div>
+
+        <!-- 2-Column Responsive Grid -->
+        <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT COLUMN: Input Card + 3 Demo Presets -->
+          <div class="min-[900px]:col-span-5 space-y-4">
+            <div id="dropZoneCard" class="bg-white rounded-3xl p-5 shadow-sm border border-borderSoft transition-colors">
+              <!-- Mode Toggle -->
+              <div class="grid grid-cols-2 gap-1 bg-surface p-1 rounded-2xl border border-borderSoft mb-4">
+                <button id="modeJobBtn" onclick="setCheckMode('job')" class="py-2 rounded-xl text-sm font-bold transition"></button>
+                <button id="modeContractBtn" onclick="setCheckMode('contract')" class="py-2 rounded-xl text-sm font-bold transition"></button>
+              </div>
+
+              <!-- Multi-Screenshot Thumbnail Grid (up to 6 images, object-fit: cover) -->
+              <div id="multiImageSection" class="hidden mb-4">
+                <div class="flex items-center justify-between mb-2 px-0.5">
+                  <span id="imageCountBadge" class="px-2.5 py-0.5 rounded-full bg-mint text-emeraldBrand text-[11px] font-extrabold">0 / 6</span>
+                  <button type="button" onclick="clearAllImages()" class="text-xs font-bold text-muted hover:text-red-600 transition" data-i18n="clearPhotosBtn"></button>
+                </div>
+                <div id="imageThumbGrid" class="grid grid-cols-3 gap-2"></div>
+              </div>
+
+              <!-- Upload Button (Supports multiple files + appending up to 6) -->
+              <input id="fileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)" />
+              <button id="uploadTriggerBtn" type="button" onclick="triggerFileUpload()" class="btn-secondary w-full py-3 px-4 rounded-2xl flex items-center gap-3 mb-3 text-left">
+                <div class="w-9 h-9 rounded-xl bg-mint text-emeraldBrand flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div id="uploadBtnTitleEl" class="text-sm font-bold text-ink truncate" data-i18n="uploadBtnTitle"></div>
+                  <div class="text-xs text-muted truncate" data-i18n="uploadBtnSub"></div>
+                </div>
+              </button>
+
+              <!-- Text Input -->
+              <div class="mb-4">
+                <textarea id="checkTextInput" rows="4" class="w-full rounded-2xl bg-surface border border-borderSoft p-3.5 text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:border-emeraldBrand focus:bg-white transition resize-none" data-i18n-placeholder="inputPlaceholder"></textarea>
+              </div>
+
+              <!-- Primary 3D Press Button -->
+              <button id="analyzeBtn" onclick="runAnalysis()" class="btn-3d w-full py-3.5 px-5 rounded-full font-bold text-base flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span id="analyzeBtnText" data-i18n="checkBtn"></span>
+              </button>
+            </div>
+
+            <!-- 3 One-Tap Demo Presets -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-borderSoft">
+              <div class="flex items-center justify-between mb-2.5 px-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n="demoTitle"></span>
+                <span class="text-[11px] font-bold text-emeraldBrand" data-i18n="demoTap"></span>
+              </div>
+              <div class="space-y-2">
+                <button onclick="runDemo('scam')" class="btn-secondary w-full py-2.5 px-3.5 rounded-2xl flex items-center gap-3 text-left">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+                  <span class="text-xs font-semibold text-ink flex-1 leading-snug" data-i18n="demoScam"></span>
+                  <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button onclick="runDemo('caution')" class="btn-secondary w-full py-2.5 px-3.5 rounded-2xl flex items-center gap-3 text-left">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                  <span class="text-xs font-semibold text-ink flex-1 leading-snug" data-i18n="demoCaution"></span>
+                  <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button onclick="runDemo('safe')" class="btn-secondary w-full py-2.5 px-3.5 rounded-2xl flex items-center gap-3 text-left">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span class="text-xs font-semibold text-ink flex-1 leading-snug" data-i18n="demoSafe"></span>
+                  <svg class="w-4 h-4 text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Analysis Verdict Dashboard -->
+          <div id="resultColumn" class="min-[900px]:col-span-7">
+            <!-- Empty State -->
+            <div id="resultEmpty" class="bg-white rounded-3xl p-6 min-[900px]:p-8 border border-borderSoft shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-mint text-emeraldBrand flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <h2 class="text-lg font-extrabold text-ink mb-1.5" data-i18n="emptyTitle"></h2>
+              <p class="text-sm text-muted mb-5 leading-relaxed" data-i18n="emptyDesc"></p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+                  <div class="text-xs font-extrabold text-emeraldBrand mb-1">01</div>
+                  <div class="text-xs font-bold text-ink" data-i18n="emptyStep1"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+                  <div class="text-xs font-extrabold text-emeraldBrand mb-1">02</div>
+                  <div class="text-xs font-bold text-ink" data-i18n="emptyStep2"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+                  <div class="text-xs font-extrabold text-emeraldBrand mb-1">03</div>
+                  <div class="text-xs font-bold text-ink" data-i18n="emptyStep3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loading State with Live Step Progress -->
+            <div id="resultLoading" class="hidden bg-white rounded-3xl p-8 border border-borderSoft shadow-sm text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full border-4 border-mintSoft border-t-emeraldBrand animate-spin"></div>
+              <h3 id="loadingTitleEl" class="text-base font-bold text-ink mb-1" data-i18n="loadingTitle"></h3>
+              <p id="loadingSubEl" class="text-xs text-muted font-medium" data-i18n="loadingSub"></p>
+            </div>
+
+            <!-- Live Analysis Result -->
+            <div id="resultContent" class="hidden space-y-4">
+              <!-- Traffic Light Risk Card -->
+              <div class="bg-white rounded-3xl p-5 min-[900px]:p-6 border border-borderSoft shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                  <div class="relative w-28 h-28 shrink-0 mx-auto sm:mx-0">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#D1FAE5" stroke-width="10"/>
+                      <circle id="gaugeCircle" class="gauge-ring" cx="50" cy="50" r="42" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span id="gaugeScore" class="text-2xl font-extrabold text-ink leading-none">0%</span>
+                      <span class="text-[10px] font-bold uppercase text-muted mt-0.5" data-i18n="riskLabel"></span>
+                    </div>
+                  </div>
+
+                  <div class="flex-1 text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                      <span id="riskLevelPill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+                      <span id="resultEngineBadge" class="px-2.5 py-1 rounded-full bg-surface border border-borderSoft text-[11px] font-semibold text-muted"></span>
+                    </div>
+                    <h3 id="resultHeadline" class="text-base font-extrabold text-ink mb-1"></h3>
+                    <p id="resultSummary" class="text-sm text-muted leading-relaxed"></p>
+                  </div>
+                </div>
+
+                <!-- Notice A: Shown ONLY when NO API key & NO proxy URL are configured -->
+                <div id="localNoKeyNotice" class="hidden mt-4 pt-3.5 border-t border-borderSoft flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="text-muted font-medium" data-i18n="localNoticeText"></span>
+                  <button onclick="openSettings()" class="font-bold text-emeraldBrand hover:underline" data-i18n="localNoticeBtn"></button>
+                </div>
+
+                <!-- Notice B: Transparent Diagnostic Banner when API key IS set but API failed -->
+                <div id="apiDiagnosticBanner" class="hidden mt-4 pt-3.5 border-t border-amber-200 bg-amber-50/70 -mx-5 -mb-5 min-[900px]:-mx-6 min-[900px]:-mb-6 px-5 py-4 min-[900px]:px-6 rounded-b-3xl space-y-2.5">
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <p id="apiDiagText" class="text-xs text-amber-900 leading-relaxed break-words"></p>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="runAnalysis()" class="px-3.5 py-1.5 rounded-full bg-emeraldBrand text-white text-xs font-bold hover:opacity-95 transition" data-i18n="retryAiBtn"></button>
+                    <button type="button" onclick="runAnalysis('gemini-3.8-flash')" class="px-3.5 py-1.5 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">Gemini 3.8 Flash</button>
+                    <button type="button" onclick="runAnalysis('gemini-3.5-flash-lite')" class="px-3.5 py-1.5 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">Flash-Lite</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Proof that AI read the screenshots (Extracted Summary) -->
+              <div id="extractedBox" class="hidden bg-mint/70 rounded-3xl p-4 border border-emeraldBrand/20 shadow-sm">
+                <div class="text-xs font-extrabold text-emeraldBrand uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <span data-i18n="extractedTitle"></span>
+                </div>
+                <p id="extractedText" class="text-xs text-ink leading-relaxed"></p>
+              </div>
+
+              <!-- Red Flags -->
+              <div id="redFlagsBox" class="hidden bg-white rounded-3xl p-5 border border-red-200 shadow-sm">
+                <h3 class="text-sm font-extrabold text-red-700 flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span data-i18n="redFlagsTitle"></span>
+                </h3>
+                <div id="redFlagsList" class="space-y-3"></div>
+              </div>
+
+              <!-- Positive / Safe Signals -->
+              <div id="safeSignalsBox" class="hidden bg-white rounded-3xl p-5 border border-emerald-200 shadow-sm">
+                <h3 class="text-sm font-extrabold text-emeraldBrand flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span data-i18n="safeSignalsTitle"></span>
+                </h3>
+                <ul id="safeSignalsList" class="space-y-2 text-sm text-ink"></ul>
+              </div>
+
+              <!-- 5 Verification Questions -->
+              <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+                <h3 class="text-sm font-extrabold text-ink flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 text-emeraldBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span data-i18n="questionsTitle"></span>
+                </h3>
+                <div id="questionsList" class="divide-y divide-borderSoft/80"></div>
+              </div>
+
+              <!-- Verified Web Sources (Google Search Grounding) -->
+              <div id="sourcesBox" class="hidden bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-muted mb-2.5" data-i18n="sourcesTitle"></h3>
+                <div id="sourcesList" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="reportFromResult()" class="w-full py-3 px-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-red-100 transition">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                  <span data-i18n="reportAdBtn"></span>
+                </button>
+                <button onclick="copyResult()" class="btn-secondary w-full py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 text-emeraldBrand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-i18n="copyResultBtn"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BASE (REGISTRIES & WARNINGS) ==================== -->
+    <section id="tab-base" class="tab-pane hidden max-w-6xl mx-auto px-4 min-[900px]:px-6 pt-5 min-[900px]:pt-8">
+      <div class="mb-5">
+        <h1 class="text-2xl min-[900px]:text-3xl font-extrabold text-ink tracking-tight" data-i18n="baseTitle"></h1>
+        <p class="text-sm text-muted mt-1" data-i18n="baseSubtitle"></p>
+      </div>
+
+      <!-- Search + Filter Pills -->
+      <div class="bg-white rounded-3xl p-4 border border-borderSoft shadow-sm mb-6 space-y-3">
+        <div class="relative">
+          <svg class="w-5 h-5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="baseSearchInput" type="text" oninput="renderBase()" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-surface border border-borderSoft text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:border-emeraldBrand focus:bg-white transition" data-i18n-placeholder="baseSearchPlaceholder" />
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="setBaseFilter('all')" data-base-filter="all" class="base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition"></button>
+          <button onclick="setBaseFilter('official')" data-base-filter="official" class="base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition"></button>
+          <button onclick="setBaseFilter('alerts')" data-base-filter="alerts" class="base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition"></button>
+        </div>
+      </div>
+
+      <!-- Official Registries Bento Grid -->
+      <div id="officialSection" class="mb-8">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-muted mb-3 px-1" data-i18n="officialRegistriesTitle"></h2>
+        <div id="registriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Community Warning List -->
+      <div id="alertsSection">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-muted" data-i18n="communityAlertsTitle"></h2>
+          <button onclick="switchTab('sos')" class="text-xs font-bold text-emeraldBrand hover:underline" data-i18n="addAlertLink"></button>
+        </div>
+        <div id="alertsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RIGHTS (COUNTRY GUIDES) ==================== -->
+    <section id="tab-rights" class="tab-pane hidden max-w-6xl mx-auto px-4 min-[900px]:px-6 pt-5 min-[900px]:pt-8">
+      <div class="mb-5">
+        <h1 class="text-2xl min-[900px]:text-3xl font-extrabold text-ink tracking-tight" data-i18n="rightsTitle"></h1>
+        <p class="text-sm text-muted mt-1" data-i18n="rightsSubtitle"></p>
+      </div>
+
+      <!-- Country Filter Pills -->
+      <div id="countryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5"></div>
+
+      <!-- Country Bento Cards -->
+      <div id="countryGuideGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+
+      <!-- 5 Golden Safety Rules -->
+      <div class="bg-white rounded-3xl p-5 min-[900px]:p-6 border border-borderSoft shadow-sm">
+        <h2 class="text-base font-extrabold text-ink mb-4 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-mint text-emeraldBrand flex items-center justify-center text-xs font-extrabold">5</span>
+          <span data-i18n="goldenRulesTitle"></span>
+        </h2>
+        <div id="goldenRulesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SOS (3-STEP WIZARD + HELP) ==================== -->
+    <section id="tab-sos" class="tab-pane hidden max-w-6xl mx-auto px-4 min-[900px]:px-6 pt-5 min-[900px]:pt-8">
+      <div class="mb-5">
+        <h1 class="text-2xl min-[900px]:text-3xl font-extrabold text-ink tracking-tight" data-i18n="sosTitle"></h1>
+        <p class="text-sm text-muted mt-1" data-i18n="sosSubtitle"></p>
+      </div>
+
+      <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
+        <!-- 3-Step Report Wizard -->
+        <div class="min-[900px]:col-span-7 bg-white rounded-3xl p-5 min-[900px]:p-6 border border-borderSoft shadow-sm">
+          <!-- Stepper -->
+          <div class="flex items-center justify-between max-w-xs mx-auto mb-6">
+            <div id="stepDot1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition">1</div>
+            <div id="stepLine1" class="flex-1 h-0.5 mx-2 bg-borderSoft transition"></div>
+            <div id="stepDot2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition">2</div>
+            <div id="stepLine2" class="flex-1 h-0.5 mx-2 bg-borderSoft transition"></div>
+            <div id="stepDot3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition">3</div>
+          </div>
+
+          <!-- Step 1: Scam Type + Brief Description -->
+          <div id="sosStep1" class="space-y-4">
+            <h2 class="text-base font-extrabold text-ink" data-i18n="sosStep1Title"></h2>
+            <div id="issueChips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="sosDetailsLabel"></label>
+              <textarea id="sosDetails" rows="3" class="w-full rounded-2xl bg-surface border border-borderSoft p-3.5 text-sm text-ink focus:outline-none focus:border-emeraldBrand focus:bg-white resize-none" data-i18n-placeholder="sosDetailsPlaceholder"></textarea>
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" onclick="goSosStep(2)" class="btn-secondary flex-1 py-3 rounded-full text-sm font-bold" data-i18n="skipBtn"></button>
+              <button type="button" onclick="goSosStep(2)" class="btn-3d flex-1 py-3 rounded-full text-sm font-bold" data-i18n="nextBtn"></button>
+            </div>
+          </div>
+
+          <!-- Step 2: Intermediary Contacts -->
+          <div id="sosStep2" class="hidden space-y-4">
+            <h2 class="text-base font-extrabold text-ink" data-i18n="sosStep2Title"></h2>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="sosContactLabel"></label>
+              <input id="sosContact" type="text" class="w-full rounded-2xl bg-surface border border-borderSoft px-3.5 py-3 text-sm text-ink focus:outline-none focus:border-emeraldBrand focus:bg-white" data-i18n-placeholder="sosContactPlaceholder" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="sosCountryLabel"></label>
+              <select id="sosCountry" class="w-full rounded-2xl bg-surface border border-borderSoft px-3.5 py-3 text-sm font-semibold text-ink focus:outline-none focus:border-emeraldBrand">
+                <option value="UK">Великобритания / UK</option>
+                <option value="RU">Россия / Russia</option>
+                <option value="KR">Южная Корея / South Korea</option>
+                <option value="EU">Польша / ЕС (EU)</option>
+                <option value="KZ">Казахстан / Kazakhstan</option>
+                <option value="UAE">ОАЭ / UAE</option>
+                <option value="Other">Другая страна / Other</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3 pt-1">
+              <button type="button" onclick="goSosStep(1)" class="btn-secondary flex-1 py-3 rounded-full text-sm font-bold" data-i18n="backBtn"></button>
+              <button type="button" onclick="goSosStep(3)" class="btn-3d flex-1 py-3 rounded-full text-sm font-bold" data-i18n="nextBtn"></button>
+            </div>
+          </div>
+
+          <!-- Step 3: Ready-to-Send Summary -->
+          <div id="sosStep3" class="hidden space-y-4">
+            <h2 class="text-base font-extrabold text-ink" data-i18n="sosStep3Title"></h2>
+            <div class="rounded-2xl bg-surface border border-borderSoft p-4">
+              <pre id="sosPreviewText" class="text-xs text-ink whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+            <div class="space-y-2.5">
+              <button type="button" onclick="saveAndCopyReport()" class="btn-3d w-full py-3.5 px-5 rounded-full text-sm font-bold" data-i18n="sosSaveCopyBtn"></button>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="copySosReportOnly()" class="btn-secondary py-2.5 px-3 rounded-2xl text-xs font-bold" data-i18n="copyBtn"></button>
+                <button type="button" onclick="shareReportWhatsApp()" class="btn-secondary py-2.5 px-3 rounded-2xl text-xs font-bold">WhatsApp</button>
+                <button type="button" onclick="shareReportEmail()" class="btn-secondary py-2.5 px-3 rounded-2xl text-xs font-bold">Email</button>
+              </div>
+            </div>
+            <button type="button" onclick="goSosStep(2)" class="w-full text-center text-xs font-bold text-muted hover:text-ink pt-1" data-i18n="backBtn"></button>
+            <p class="text-[11px] text-center text-muted pt-1 leading-snug" data-i18n="sosPrivacyNote"></p>
+          </div>
+        </div>
+
+        <!-- Trusted Emergency Help Block -->
+        <div class="min-[900px]:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm space-y-4">
+            <h2 class="text-base font-extrabold text-ink" data-i18n="trustedHelpTitle"></h2>
+
+            <div class="divide-y divide-borderSoft">
+              <!-- IOM Tajikistan -->
+              <div class="pb-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-ink">IOM Tajikistan (МОМ)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-mint text-emeraldBrand text-[10px] font-bold">UN Migration</span>
+                </div>
+                <p class="text-xs text-muted mb-2 leading-relaxed" data-i18n="helpIomDesc"></p>
+                <a href="https://tajikistan.iom.int" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-emeraldBrand hover:underline">tajikistan.iom.int ↗</a>
+              </div>
+
+              <!-- Migration Service & Agency -->
+              <div class="py-3.5">
+                <div class="font-bold text-sm text-ink mb-1" data-i18n="helpMinTitle"></div>
+                <p class="text-xs text-muted mb-2 leading-relaxed" data-i18n="helpMinDesc"></p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://migration.tj" target="_blank" rel="noopener" class="text-xs font-bold text-emeraldBrand hover:underline">migration.tj ↗</a>
+                  <a href="https://mehnat.tj" target="_blank" rel="noopener" class="text-xs font-bold text-emeraldBrand hover:underline">mehnat.tj ↗</a>
+                </div>
+              </div>
+
+              <!-- Universal Emergency Tips -->
+              <div class="pt-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-red-700" data-i18n="helpEmergTitle"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-extrabold">112 / 999</span>
+                </div>
+                <p class="text-xs text-muted leading-relaxed" data-i18n="helpEmergDesc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING iOS GLASSMORPHISM DOCK (< 900px) ==================== -->
+  <nav class="min-[900px]:hidden fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto">
+    <div class="ios-dock rounded-full px-2 py-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('check')" data-mob-nav="check" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="check"></span>
+      </button>
+
+      <button onclick="switchTab('base')" data-mob-nav="base" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="base"></span>
+      </button>
+
+      <button onclick="switchTab('rights')" data-mob-nav="rights" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="rights"></span>
+      </button>
+
+      <button onclick="switchTab('sos')" data-mob-nav="sos" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="sos"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SETTINGS MODAL (DIRECT CHILD OF BODY, Z-99999) ==================== -->
+  <div id="settingsModal" style="z-index: 99999;" onclick="if (event.target === this) closeSettings()" class="modal-backdrop hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-dialog bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl border border-borderSoft">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-ink" data-i18n="settingsTitle"></h3>
+        <button type="button" onclick="closeSettings()" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-muted hover:text-ink" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Status Pill -->
+      <div id="modalStatusPill" class="mb-4 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-2"></div>
+
+      <div class="space-y-4">
+        <!-- Gemini API Key (Accepts AIza... & AQ....) -->
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="apiKeyLabel"></label>
+          <div class="relative">
+            <input id="apiKeyInput" type="password" autocomplete="off" class="w-full rounded-2xl bg-surface border border-borderSoft pl-3.5 pr-16 py-2.5 text-sm text-ink focus:outline-none focus:border-emeraldBrand focus:bg-white" placeholder="AIza... / AQ...." />
+            <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-muted hover:text-ink">
+              <span id="keyEyeText">Show</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-muted mt-1" data-i18n="apiKeyHint"></p>
+        </div>
+
+        <!-- Model Selector -->
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="modelLabel"></label>
+          <select id="modelSelect" class="w-full rounded-2xl bg-surface border border-borderSoft px-3.5 py-2.5 text-sm font-semibold text-ink focus:outline-none focus:border-emeraldBrand">
+            <option value="auto">Auto (Hydrogen → 3.8 Flash → 3.5 Flash-Lite)</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (рекомендуемый 4-го поколения)</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (быстрый и надёжный)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (сверхбыстрый резерв)</option>
+            <option value="gemini-4-neon">Gemini 4 Neon (платный API)</option>
+            <option value="gemini-4-carbon">Gemini 4 Carbon (платный API)</option>
+          </select>
+        </div>
+
+        <!-- Google Search Grounding Toggle -->
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-surface border border-borderSoft cursor-pointer">
+          <div>
+            <div class="text-xs font-bold text-ink" data-i18n="groundingLabel"></div>
+            <div class="text-[11px] text-muted" data-i18n="groundingSub"></div>
+          </div>
+          <input id="groundingToggle" type="checkbox" class="w-5 h-5 accent-emeraldBrand rounded" checked />
+        </label>
+
+        <!-- Test Key Live Feedback Box -->
+        <div id="testKeyResult" class="hidden px-3.5 py-2.5 rounded-2xl text-xs font-bold leading-snug"></div>
+
+        <!-- Post-Hackathon Backend Proxy Hook -->
+        <details class="rounded-2xl bg-surface border border-borderSoft p-3">
+          <summary class="text-xs font-bold text-muted cursor-pointer select-none" data-i18n="advancedProxyTitle"></summary>
+          <div class="mt-2.5">
+            <input id="proxyUrlInput" type="url" class="w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-xs text-ink focus:outline-none focus:border-emeraldBrand" placeholder="https://script.google.com/macros/s/.../exec" />
+            <p class="text-[11px] text-muted mt-1" data-i18n="advancedProxyHint"></p>
+          </div>
+        </details>
+
+        <!-- 3 Clear Action Buttons: Test (auto-saves!), Clear, Save -->
+        <div class="space-y-2.5 pt-1">
+          <button id="testKeyBtn" type="button" onclick="testApiKey()" class="btn-secondary w-full py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2" data-i18n="testKeyBtn"></button>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="clearApiKey()" class="py-3 px-3 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold hover:bg-red-100 transition" data-i18n="clearKeyBtn"></button>
+            <button type="button" onclick="saveSettings()" class="btn-3d col-span-2 py-3 px-4 rounded-full text-sm font-bold" data-i18n="saveBtn"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COLLISION-FREE TOAST ==================== -->
+  <div id="toast" class="toast-container">
+    <div class="px-4 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PRODUCTION CONFIG HOOK (POST-HACKATHON)
+     * Paste your Google Apps Script Web App URL into BACKEND_URL once deployed.
+     * =========================================================================
+     */
+    const CONFIG = {
+      BACKEND_URL: "",
+      DEFAULT_MODEL: "auto",
+      MAX_IMAGES: 6,
+      API_TIMEOUT_MS: 75000,
+      FREE_CASCADE: ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"],
+      MODEL_LABELS: {
+        "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+        "gemini-3.8-flash": "Gemini 3.8 Flash",
+        "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
+        "gemini-4-neon": "Gemini 4 Neon",
+        "gemini-4-carbon": "Gemini 4 Carbon"
+      }
+    };
+
+    // ==================== STATE ====================
+    const state = {
+      lang: localStorage.getItem('truestep_lang') || 'ru',
+      tab: 'check',
+      checkMode: 'job', // 'job' | 'contract'
+      images: [],       // Array of { id, dataUrl, base64, mime, sizeKb }
+      lastResult: null,
+      baseFilter: 'all',
+      selectedCountry: 'RU',
+      sosStep: 1,
+      sosIssue: 'prepayment',
+      settings: {
+        apiKey: (localStorage.getItem('truestep_api_key') || '').trim(),
+        model: localStorage.getItem('truestep_model') || CONFIG.DEFAULT_MODEL,
+        grounding: localStorage.getItem('truestep_grounding') !== 'false',
+        proxyUrl: (localStorage.getItem('truestep_proxy_url') || CONFIG.BACKEND_URL).trim()
+      },
+      userReports: JSON.parse(localStorage.getItem('truestep_reports') || '[]')
+    };
+
+    // ==================== TRILINGUAL DICTIONARY (RU / TJ / EN) ====================
+    const I18N = {
+      ru: {
+        brandSub: 'Безопасная миграция',
+        nav: { check: 'Проверка', base: 'База', rights: 'Права', sos: 'SOS' },
+        desktopBadge: 'ИИ-защита трудовых мигрантов',
+        heroTitle: 'Проверь работу до первого шага',
+        heroSubtitle: 'Загрузи скриншоты вакансии или страницы договора — выявим риски за секунды.',
+        modeJob: 'Вакансия',
+        modeContract: 'Договор',
+        uploadBtnTitle: 'Загрузить скриншоты (до 6 фото)',
+        uploadBtnAddMore: '+ Добавить фото',
+        uploadBtnSub: 'Telegram, Instagram, WhatsApp или страницы контракта',
+        clearPhotosBtn: 'Очистить',
+        inputPlaceholder: 'Вставьте текст объявления, ссылку, номер телефона или условия договора...',
+        checkBtn: 'Проверить вакансию',
+        checkingBtn: 'Анализируем...',
+        demoTitle: 'Быстрые демо-примеры',
+        demoTap: 'В 1 клик',
+        demoScam: 'Сезонная работа в Англии (предоплата 3500 сомони на карту DC)',
+        demoCaution: 'Договор ОАЭ / ЕС по турвизе (вычеты и размытые обязанности)',
+        demoSafe: 'Официальная программа EPS в Южную Корею через госагентство',
+        emptyTitle: 'Результат появится здесь',
+        emptyDesc: 'Вставьте текст или загрузите до 6 скриншотов слева. TrueStep проверит признаки обмана, условия договора и подскажет, что спросить у посредника.',
+        emptyStep1: 'Светофор риска 0–100%',
+        emptyStep2: 'Красные флаги простым языком',
+        emptyStep3: '5 проверочных вопросов',
+        loadingTitle: 'Проверяем объявление...',
+        loadingSub: 'Анализируем риски и сверяем визовые правила',
+        riskLabel: 'риск',
+        riskLow: 'Низкий риск',
+        riskMed: 'Требует проверки',
+        riskHigh: 'Высокий риск',
+        localNoticeText: 'Локальный анализатор. Для чтения фото и глубокого ИИ-разбора подключите ключ.',
+        localNoticeBtn: 'Настроить ключ →',
+        extractedTitle: 'Распознано со скриншотов',
+        retryAiBtn: 'Повторить с ИИ',
+        redFlagsTitle: 'Красные флаги',
+        safeSignalsTitle: 'Положительные признаки',
+        questionsTitle: '5 вопросов рекрутеру',
+        sourcesTitle: 'Проверенные веб-источники',
+        reportAdBtn: 'Сообщить об этом объявлении',
+        copyResultBtn: 'Копировать разбор',
+        baseTitle: 'База и реестры',
+        baseSubtitle: 'Проверяйте лицензии агентств и ищите предупреждения о мошенниках.',
+        baseSearchPlaceholder: 'Поиск по номеру, агентству или стране...',
+        filterAll: 'Все',
+        filterOfficial: 'Официальные реестры',
+        filterAlerts: 'Чёрный список',
+        officialRegistriesTitle: 'Официальные реестры и программы',
+        communityAlertsTitle: 'Чёрный список предупреждений',
+        addAlertLink: '+ Добавить жалобу',
+        rightsTitle: 'Гид по правам',
+        rightsSubtitle: 'Главные правила легальной работы по 5 ключевым направлениям.',
+        goldenRulesTitle: 'Золотые правила безопасности',
+        sosTitle: 'SOS и жалоба',
+        sosSubtitle: 'Зафиксируйте подозрительный случай и обратитесь за проверенной помощью.',
+        sosStep1Title: 'Шаг 1. Что произошло?',
+        sosStep2Title: 'Шаг 2. Контакты посредника',
+        sosStep3Title: 'Шаг 3. Готовое обращение',
+        sosCountryLabel: 'Страна назначения',
+        sosContactLabel: 'Телефон, WhatsApp, @Telegram, Instagram или агентство',
+        sosContactPlaceholder: 'Например: +992... или @visa_express_tj',
+        sosDetailsLabel: 'Краткое описание',
+        sosDetailsPlaceholder: 'Просили предоплату на карту, обещали работу по турвизе...',
+        skipBtn: 'Пропустить',
+        nextBtn: 'Далее',
+        backBtn: 'Назад',
+        copyBtn: 'Копировать',
+        sosSaveCopyBtn: 'Сохранить в базу и скопировать',
+        sosPrivacyNote: 'Отправляя обращение, вы соглашаетесь добавить контакт в локальную базу предупреждений.',
+        trustedHelpTitle: 'Проверенная экстренная помощь',
+        helpIomDesc: 'Консультации по безопасной миграции и поддержка граждан Таджикистана.',
+        helpMinTitle: 'Миграционная служба и Агентство при Минтруде РТ',
+        helpMinDesc: 'Официальная проверка лицензий частных агентств и госпрограмм трудоустройства.',
+        helpEmergTitle: 'Если вы в опасности за рубежом',
+        helpEmergDesc: 'Если у вас отобрали паспорт или угрожают — звоните 112 (ЕС/РФ) или 999 (UK) и свяжитесь с консульством РТ.',
+        settingsTitle: 'Настройки ИИ',
+        apiKeyLabel: 'Gemini API Key (Google AI Studio)',
+        apiKeyHint: 'Хранится только в памяти вашего браузера. Подходят ключи AIza... и AQ....',
+        modelLabel: 'Модель Gemini',
+        groundingLabel: 'Поиск в интернете (Google Search)',
+        groundingSub: 'Проверяет названия компаний и номера онлайн',
+        advancedProxyTitle: 'Продвинутое: Backend Proxy URL (после хакатона)',
+        advancedProxyHint: 'Вставьте URL Google Apps Script для публичной работы без ключа.',
+        testKeyBtn: 'Проверить ключ',
+        testingKeyBtn: 'Проверяем...',
+        clearKeyBtn: 'Очистить ключ',
+        saveBtn: 'Сохранить',
+        statusAiReady: 'Gemini AI подключён',
+        statusLocal: 'Локальный анализатор',
+        toastPhotoAdded: 'Фото добавлено',
+        toastMaxPhotos: 'Максимум 6 фото',
+        toastKeySaved: 'Ключ сохранён',
+        toastKeyCleared: 'Ключ очищен',
+        toastCopied: 'Скопировано',
+        toastSaved: 'Жалоба сохранена',
+        toastEnterData: 'Вставьте текст или фото',
+        toastDeleted: 'Удалено',
+        badgeDemo: 'Демо / Жалоба',
+        badgeUser: 'Ваша жалоба',
+        issues: {
+          prepayment: 'Предоплата',
+          tourist: 'Работа по турвизе',
+          contract: 'Поддельный договор',
+          passport: 'Угроза забрать паспорт',
+          other: 'Другое'
+        }
+      },
+      tj: {
+        brandSub: 'Муҳоҷирати бехатар',
+        nav: { check: 'Санҷиш', base: 'Пойгоҳ', rights: 'Ҳуқуқ', sos: 'SOS' },
+        desktopBadge: 'Ҳифзи зеҳни сунъӣ барои муҳоҷирон',
+        heroTitle: 'Корро пеш аз қадами аввал санҷ',
+        heroSubtitle: 'Скриншотҳои эълон ё саҳифаҳои шартномаро бор кунед — хатарҳоро дар чанд сония меёбем.',
+        modeJob: 'Вакансия',
+        modeContract: 'Шартнома',
+        uploadBtnTitle: 'Боргузории скриншотҳо (то 6 расм)',
+        uploadBtnAddMore: '+ Иловаи расм',
+        uploadBtnSub: 'Telegram, Instagram, WhatsApp ё саҳифаҳои шартнома',
+        clearPhotosBtn: 'Тоза кардан',
+        inputPlaceholder: 'Матни эълон, пайванд, рақами телефон ё шартҳои шартномаро ворид кунед...',
+        checkBtn: 'Санҷиши вакансия',
+        checkingBtn: 'Таҳлил рафта истодааст...',
+        demoTitle: 'Намунаҳои зуди санҷиш',
+        demoTap: 'Бо 1 клик',
+        demoScam: 'Кори мавсимӣ дар Англия (пешпардохт 3500 сомонӣ ба корти DC)',
+        demoCaution: 'Шартнома дар АМА / ИА бо визаи сайёҳӣ (тарҳи маош)',
+        demoSafe: 'Барномаи расмии EPS ба Кореяи Ҷанубӣ тавассути агентии давлатӣ',
+        emptyTitle: 'Натиҷа дар ин ҷо мебарояд',
+        emptyDesc: 'Матн ворид кунед ё то 6 скриншот бор кунед. TrueStep нишонаҳои қаллобиро месанҷад ва саволҳои муҳимро барои миёнарав нишон медиҳад.',
+        emptyStep1: 'Светофори хатар 0–100%',
+        emptyStep2: 'Нишонаҳои хатар бо забони сода',
+        emptyStep3: '5 савол ба рекрутер',
+        loadingTitle: 'Эълон санҷида мешавад...',
+        loadingSub: 'Таҳлили хатарҳо ва санҷиши қоидаҳои виза',
+        riskLabel: 'хатар',
+        riskLow: 'Хатари паст',
+        riskMed: 'Санҷиш лозим',
+        riskHigh: 'Хатари баланд',
+        localNoticeText: 'Таҳлилгари маҳаллӣ. Барои хондани расм ва таҳлили пурраи AI калид пайваст кунед.',
+        localNoticeBtn: 'Танзими калид →',
+        extractedTitle: 'Аз скриншотҳо хонда шуд',
+        retryAiBtn: 'Такрор бо AI',
+        redFlagsTitle: 'Нишонаҳои хатар (Red Flags)',
+        safeSignalsTitle: 'Нишонаҳои мусбат',
+        questionsTitle: '5 савол ба рекрутер',
+        sourcesTitle: 'Сарчашмаҳои санҷидашуда',
+        reportAdBtn: 'Хабар додан дар бораи ин эълон',
+        copyResultBtn: 'Нусхабардории таҳлил',
+        baseTitle: 'Пойгоҳ ва феҳристҳо',
+        baseSubtitle: 'Иҷозатномаи агентиҳоро санҷед ва огоҳиҳоро дар бораи қаллобон бинед.',
+        baseSearchPlaceholder: 'Ҷустуҷӯ бо рақам, агентӣ ё кишвар...',
+        filterAll: 'Ҳама',
+        filterOfficial: 'Феҳристҳои расмӣ',
+        filterAlerts: 'Рӯйхати огоҳиҳо',
+        officialRegistriesTitle: 'Феҳристҳо ва барномаҳои расмӣ',
+        communityAlertsTitle: 'Рӯйхати сиёҳи огоҳиҳо',
+        addAlertLink: '+ Иловаи шикоят',
+        rightsTitle: 'Роҳнамои ҳуқуқ',
+        rightsSubtitle: 'Қоидаҳои асосии кори қонунӣ дар 5 самти асосӣ.',
+        goldenRulesTitle: 'Қоидаҳои тиллоии бехатарӣ',
+        sosTitle: 'SOS ва шикоят',
+        sosSubtitle: 'Ҳолати шубҳанокро сабт кунед ва кумаки боэътимод гиред.',
+        sosStep1Title: 'Қадами 1. Чӣ рӯй дод?',
+        sosStep2Title: 'Қадами 2. Тамоси миёнарав',
+        sosStep3Title: 'Қадами 3. Муроҷиати тайёр',
+        sosCountryLabel: 'Кишвари таъинот',
+        sosContactLabel: 'Телефон, WhatsApp, @Telegram, Instagram ё агентӣ',
+        sosContactPlaceholder: 'Масалан: +992... ё @visa_express_tj',
+        sosDetailsLabel: 'Тавсифи кӯтоҳ',
+        sosDetailsPlaceholder: 'Пешпардохт ба корт талаб карданд, кори бо визаи сайёҳӣ ваъда доданд...',
+        skipBtn: 'Гузаштан',
+        nextBtn: 'Баъдӣ',
+        backBtn: 'Бозгашт',
+        copyBtn: 'Нусха',
+        sosSaveCopyBtn: 'Сабт ба пойгоҳ ва нусхабардорӣ',
+        sosPrivacyNote: 'Бо фиристодани муроҷиат шумо ба илова кардани тамос ба пойгоҳи маҳаллии огоҳиҳо розӣ мешавед.',
+        trustedHelpTitle: 'Кумаки фаврии боэътимод',
+        helpIomDesc: 'Машварат оид ба муҳоҷирати бехатар ва дастгирии шаҳрвандони Тоҷикистон.',
+        helpMinTitle: 'Хадамоти муҳоҷират ва Агентии назди Вазорати меҳнат',
+        helpMinDesc: 'Санҷиши расмии иҷозатномаи агентиҳои хусусӣ ва барномаҳои давлатӣ.',
+        helpEmergTitle: 'Агар дар хориҷа дар хатар бошед',
+        helpEmergDesc: 'Агар шиносномаро гирифтанд ё таҳдид мекунанд — ба 112 (ИА/ФР) ё 999 (UK) занг занед ва бо консулгарӣ тамос гиред.',
+        settingsTitle: 'Танзимоти AI',
+        apiKeyLabel: 'Калиди Gemini API (Google AI Studio)',
+        apiKeyHint: 'Танҳо дар хотираи браузери шумо нигоҳ дошта мешавад. Калидҳои AIza... ва AQ.... кор мекунанд.',
+        modelLabel: 'Модели Gemini',
+        groundingLabel: 'Ҷустуҷӯ дар интернет (Google Search)',
+        groundingSub: 'Номи ширкат ва рақамҳоро онлайн месанҷад',
+        advancedProxyTitle: 'Иловагӣ: Backend Proxy URL (пас аз хакатон)',
+        advancedProxyHint: 'Пайванди Google Apps Script барои кори оммавӣ бе калид.',
+        testKeyBtn: 'Санҷиши калид',
+        testingKeyBtn: 'Санҷида мешавад...',
+        clearKeyBtn: 'Тоза кардан',
+        saveBtn: 'Нигоҳ доштан',
+        statusAiReady: 'Gemini AI пайваст аст',
+        statusLocal: 'Таҳлилгари маҳаллӣ',
+        toastPhotoAdded: 'Расм илова шуд',
+        toastMaxPhotos: 'Ҳадди аксар 6 расм',
+        toastKeySaved: 'Калид сабт шуд',
+        toastKeyCleared: 'Калид тоза шуд',
+        toastCopied: 'Нусхабардорӣ шуд',
+        toastSaved: 'Шикоят сабт шуд',
+        toastEnterData: 'Матн ё расм ворид кунед',
+        toastDeleted: 'Нест карда шуд',
+        badgeDemo: 'Демо / Шикоят',
+        badgeUser: 'Шикояти шумо',
+        issues: {
+          prepayment: 'Пешпардохт',
+          tourist: 'Кор бо визаи сайёҳӣ',
+          contract: 'Шартномаи қалбакӣ',
+          passport: 'Таҳдиди гирифтани шиноснома',
+          other: 'Дигар'
+        }
+      },
+      en: {
+        brandSub: 'Safe Migration',
+        nav: { check: 'Check', base: 'Base', rights: 'Rights', sos: 'SOS' },
+        desktopBadge: 'AI Protection for Migrant Workers',
+        heroTitle: 'Verify any job before you go',
+        heroSubtitle: 'Upload job screenshots or contract pages — spot recruitment scams in seconds.',
+        modeJob: 'Job Offer',
+        modeContract: 'Contract',
+        uploadBtnTitle: 'Upload screenshots (up to 6)',
+        uploadBtnAddMore: '+ Add photo',
+        uploadBtnSub: 'Telegram, Instagram, WhatsApp or contract pages',
+        clearPhotosBtn: 'Clear',
+        inputPlaceholder: 'Paste job ad text, link, recruiter phone number, or contract terms...',
+        checkBtn: 'Check Job Offer',
+        checkingBtn: 'Analyzing...',
+        demoTitle: 'Quick Demo Presets',
+        demoTap: '1-click test',
+        demoScam: 'UK Seasonal Work (3,500 TJS upfront fee to DC card)',
+        demoCaution: 'UAE / EU Contract on tourist visa (deductions & vague duties)',
+        demoSafe: 'Official South Korea EPS program via State Employment Agency',
+        emptyTitle: 'Analysis appears here',
+        emptyDesc: 'Paste a listing or upload up to 6 screenshots on the left. TrueStep checks scam patterns, contract traps, and suggests questions for the recruiter.',
+        emptyStep1: '0–100% Risk Gauge',
+        emptyStep2: 'Plain-language Red Flags',
+        emptyStep3: '5 Recruiter Questions',
+        loadingTitle: 'Scanning offer...',
+        loadingSub: 'Checking fraud signals and visa rules',
+        riskLabel: 'risk',
+        riskLow: 'Low Risk',
+        riskMed: 'Needs Check',
+        riskHigh: 'High Risk',
+        localNoticeText: 'Local heuristic analyzer. Add a Gemini key for photo reading & deep AI analysis.',
+        localNoticeBtn: 'Set up key →',
+        extractedTitle: 'Read from Screenshots',
+        retryAiBtn: 'Retry with AI',
+        redFlagsTitle: 'Red Flags',
+        safeSignalsTitle: 'Positive Signals',
+        questionsTitle: '5 Questions for Recruiter',
+        sourcesTitle: 'Verified Web Sources',
+        reportAdBtn: 'Report this listing',
+        copyResultBtn: 'Copy analysis',
+        baseTitle: 'Registries & Alerts',
+        baseSubtitle: 'Verify agency licenses and search community scam warnings.',
+        baseSearchPlaceholder: 'Search by phone, agency, or country...',
+        filterAll: 'All',
+        filterOfficial: 'Official Registries',
+        filterAlerts: 'Warning List',
+        officialRegistriesTitle: 'Official Registries & Programs',
+        communityAlertsTitle: 'Community Warning List',
+        addAlertLink: '+ Report case',
+        rightsTitle: 'Migrant Rights Guide',
+        rightsSubtitle: 'Key legal rules for working safely in 5 top destinations.',
+        goldenRulesTitle: 'Golden Safety Rules',
+        sosTitle: 'SOS & Report',
+        sosSubtitle: 'Document a suspicious case and reach trusted support.',
+        sosStep1Title: 'Step 1. What happened?',
+        sosStep2Title: 'Step 2. Intermediary contacts',
+        sosStep3Title: 'Step 3. Ready-to-send report',
+        sosCountryLabel: 'Destination country',
+        sosContactLabel: 'Phone, WhatsApp, @Telegram, Instagram, or agency',
+        sosContactPlaceholder: 'e.g. +992... or @visa_express_tj',
+        sosDetailsLabel: 'Brief description',
+        sosDetailsPlaceholder: 'Asked for upfront card transfer, promised tourist visa work...',
+        skipBtn: 'Skip',
+        nextBtn: 'Next',
+        backBtn: 'Back',
+        copyBtn: 'Copy',
+        sosSaveCopyBtn: 'Save to Base & Copy',
+        sosPrivacyNote: 'By submitting, you agree to add this contact to the local community warning list.',
+        trustedHelpTitle: 'Trusted Emergency Help',
+        helpIomDesc: 'Safe migration guidance and assistance for citizens of Tajikistan.',
+        helpMinTitle: 'Migration Service & State Employment Agency RT',
+        helpMinDesc: 'Official private agency license checks and state employment programs.',
+        helpEmergTitle: 'In Danger Abroad',
+        helpEmergDesc: 'If your passport is taken or you face threats, call 112 (EU/RU) or 999 (UK) and contact the Consulate of Tajikistan.',
+        settingsTitle: 'AI Settings',
+        apiKeyLabel: 'Gemini API Key (Google AI Studio)',
+        apiKeyHint: 'Stored locally in your browser only. Supports AIza... and AQ.... keys.',
+        modelLabel: 'Gemini Model',
+        groundingLabel: 'Web Search Grounding (Google Search)',
+        groundingSub: 'Verifies company names and phone numbers online',
+        advancedProxyTitle: 'Advanced: Backend Proxy URL (Post-Hackathon)',
+        advancedProxyHint: 'Paste a Google Apps Script URL for public keyless use.',
+        testKeyBtn: 'Test Key',
+        testingKeyBtn: 'Testing...',
+        clearKeyBtn: 'Clear Key',
+        saveBtn: 'Save',
+        statusAiReady: 'Gemini AI Ready',
+        statusLocal: 'Local Analyzer',
+        toastPhotoAdded: 'Photo added',
+        toastMaxPhotos: 'Max 6 photos',
+        toastKeySaved: 'Key saved',
+        toastKeyCleared: 'Key cleared',
+        toastCopied: 'Copied',
+        toastSaved: 'Report saved',
+        toastEnterData: 'Add text or photo',
+        toastDeleted: 'Deleted',
+        badgeDemo: 'Demo / Report',
+        badgeUser: 'Your report',
+        issues: {
+          prepayment: 'Upfront Fee',
+          tourist: 'Tourist Visa Work',
+          contract: 'Fake Contract',
+          passport: 'Passport Threat',
+          other: 'Other'
+        }
+      }
+    };
+
+    // ==================== OFFICIAL REGISTRIES (BENTO) ====================
+    const REGISTRIES = [
+      {
+        id: 'tj', featured: true, country: 'Таджикистан / Tajikistan',
+        title: { ru: 'ГУ «Агентство по трудоустройству за рубежом» / Минтруд РТ', tj: 'МД «Агентии бокортаъминкунӣ дар хориҷа» / Вазорати меҳнат', en: 'State Agency for Employment Abroad / Ministry of Labor RT' },
+        desc: { ru: 'Главный официальный канал проверки лицензий частных агентств и государственных программ трудоустройства граждан Таджикистана.', tj: 'Сарчашмаи расмии санҷиши иҷозатномаи агентиҳои хусусӣ ва барномаҳои давлатии сафар ба хориҷа.', en: 'Primary official portal to verify private agency licenses and state-backed migration programs.' },
+        url: 'https://mehnat.tj', tag: 'mehnat.tj / migration.tj'
+      },
+      {
+        id: 'uk', featured: false, country: 'Великобритания / UK',
+        title: { ru: 'UK GOV.UK Register of Licensed Sponsors & GLAA', tj: 'Феҳристи расмии спонсорҳои UK (GOV.UK & GLAA)', en: 'UK GOV.UK Licensed Sponsors & GLAA Registry' },
+        desc: { ru: 'Проверьте, имеет ли британская компания право нанимать иностранцев и лицензию оператора сезонных работ.', tj: 'Санҷед, ки оё ширкати бритониёӣ ҳуқуқи киро кардани хориҷиёнро дорад.', en: 'Verify if a UK employer is legally licensed to sponsor foreign or seasonal workers.' },
+        url: 'https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers', tag: 'gov.uk'
+      },
+      {
+        id: 'kr', featured: false, country: 'Южная Корея / South Korea',
+        title: { ru: 'Программа EPS (Employment Permit System)', tj: 'Барномаи давлатии EPS (Кореяи Ҷанубӣ)', en: 'South Korea EPS Program' },
+        desc: { ru: 'Трудоустройство идёт строго по межгосударственной программе после экзамена EPS-TOPIK. Частные агенты не продают квоты.', tj: 'Кор танҳо тавассути барномаи давлатӣ пас аз имтиҳони EPS-TOPIK. Агентҳои хусусӣ квота намефурӯшанд.', en: 'Strictly intergovernmental via EPS-TOPIK exam. Private agencies cannot sell quotas.' },
+        url: 'https://www.eps.go.kr', tag: 'eps.go.kr'
+      },
+      {
+        id: 'eu', featured: false, country: 'Польша / ЕС (EU)',
+        title: { ru: 'Реестры KRAZ и KRS (Польша)', tj: 'Феҳристҳои KRAZ ва KRS (Лаҳистон / ИА)', en: 'Poland KRAZ & KRS Registries' },
+        desc: { ru: 'Государственный реестр агентств занятости (KRAZ) и торговый реестр компаний (KRS) для проверки работодателя.', tj: 'Феҳристи давлатии агентиҳои шуғл (KRAZ) ва ширкатҳо (KRS) барои санҷиши корфармо.', en: 'Verify Polish employment agencies (KRAZ) and legal company registration (KRS).' },
+        url: 'https://stor.praca.gov.pl', tag: 'stor.praca.gov.pl'
+      },
+      {
+        id: 'ru', featured: false, country: 'Россия / Russia',
+        title: { ru: 'ЕГРЮЛ / «Работа России» / Роструд', tj: 'ЕГРЮЛ / «Работа России» / Роструд', en: 'EGRUL / Trudvsem.ru / Rostrud' },
+        desc: { ru: 'Проверяйте ИНН компании в реестре ФНС, список недобросовестных работодателей Роструда и базу «Работа России».', tj: 'ИНН-и ширкатро дар ЕГРЮЛ ва рӯйхати корфармоёни бевиҷдони Роструд санҷед.', en: 'Check employer Tax ID (INN) in EGRUL and verify vacancies on the state portal.' },
+        url: 'https://trudvsem.ru', tag: 'trudvsem.ru'
+      }
+    ];
+
+    // ==================== 4 ANONYMIZED EXAMPLE COMMUNITY WARNINGS ====================
+    const SAMPLE_ALERTS = [
+      {
+        id: 'sample-1', isSample: true, country: 'UK', contact: '@uk_farm_fast_tj / +992 9X XXX 11 22',
+        issue: 'prepayment',
+        details: { ru: 'Просили перевести 3500 сомони на личную карту DC за «приглашение и очередь на визу в Англию». После перевода заблокировали.', tj: 'Барои «даъватнома ва навбати виза ба Англия» 3500 сомонӣ ба корти шахсии DC талаб карданд. Пас аз пардохт блок карданд.', en: 'Demanded 3,500 TJS to a personal DC card for a "UK farm invitation slot" and blocked the applicant after payment.' }
+      },
+      {
+        id: 'sample-2', isSample: true, country: 'KR', contact: 'Korea EPS Express (Instagram)',
+        issue: 'prepayment',
+        details: { ru: 'Обещали «гарантированную квоту в Южную Корею без экзамена EPS-TOPIK» за $1200. Это классическая схема обмана.', tj: 'Ваъдаи «квотаи кафолатдода ба Корея бе имтиҳони EPS-TOPIK» ба $1200. Нақшаи классикии қаллобӣ.', en: 'Promised a "guaranteed South Korea quota without EPS-TOPIK exam" for $1,200. Classic scam.' }
+      },
+      {
+        id: 'sample-3', isSample: true, country: 'UAE', contact: 'Dubai Hotel Jobs WhatsApp (+971 5X XXX)',
+        issue: 'tourist',
+        details: { ru: 'Предлагали вылететь работать в Дубай по туристической визе и «подписать контракт на месте», удерживая стоимость билета из зарплаты.', tj: 'Пешниҳоди кор дар Дубай бо визаи сайёҳӣ ва «имзои шартнома дар ҷояш» бо тарҳ кардани пули чипта.', en: 'Offered hotel work in Dubai on a tourist visa with "contract signed on arrival" and ticket deductions from salary.' }
+      },
+      {
+        id: 'sample-4', isSample: true, country: 'RU', contact: 'ООО «СтройГрупп» (без ИНН)',
+        issue: 'passport',
+        details: { ru: 'Отказывались назвать ИНН компании, просили сдать оригинал паспорта бригадиру «для оформления регистрации».', tj: 'ИНН-и ширкатро нагуфтанд, талаб карданд асли шиносномаро ба бригадир «барои қайд» супоранд.', en: 'Refused to provide company Tax ID and asked to hand over original passport to the foreman "for registration".' }
+      }
+    ];
+
+    // ==================== 5 COUNTRY RIGHTS GUIDES ====================
+    const COUNTRY_GUIDES = {
+      RU: {
+        name: { ru: 'Россия', tj: 'Россия', en: 'Russia' },
+        visa: { ru: 'Въезд с целью «Работа» в миграционной карте, миграционный учёт и оформление патента в течение 30 дней.', tj: 'Дар корти муҳоҷират мақсад «Работа», қайди муҳоҷиратӣ ва гирифтани патент дар 30 рӯз.', en: 'Mark "Work" on migration card, register your stay, and obtain a work patent within 30 days.' },
+        fees: { ru: 'Оплачивайте госпошлины, медкомиссию и экзамен только в официальных ММЦ по чеку. Не платите посредникам за «быстрый патент».', tj: 'Боҷҳои давлатӣ ва муоинаро танҳо дар марказҳои расмӣ бо чек супоред. Ба миёнаравон пул надиҳед.', en: 'Pay official fees and exams only at authorized migration centers with receipts.' },
+        verify: { ru: 'Запросите ИНН работодателя и проверьте компанию в ЕГРЮЛ и базе Роструда. Требуйте письменный договор в 2 экземплярах.', tj: 'ИНН-и корфарморо пурсед ва дар ЕГРЮЛ санҷед. Шартномаи хаттӣ дар 2 нусха талаб кунед.', en: 'Request employer Tax ID (INN), check EGRUL & Rostrud, and sign a written contract in 2 copies.' },
+        rules: { ru: 'Договор должен фиксировать точную зарплату и график. Никто не имеет права забирать ваш паспорт.', tj: 'Дар шартнома маош ва реҷаи кор бояд аниқ бошад. Ҳеҷ кас ҳақ надорад шиносномаи шуморо гирад.', en: 'Contract must specify exact salary and hours. Nobody is allowed to confiscate your passport.' }
+      },
+      UK: {
+        name: { ru: 'Великобритания', tj: 'Британия', en: 'United Kingdom' },
+        visa: { ru: 'Только Seasonal Worker Visa или Skilled Worker Visa. Работа по туристической визе строго запрещена законом.', tj: 'Танҳо Seasonal Worker Visa ё Skilled Worker Visa. Кор бо визаи сайёҳӣ қатъиян манъ аст.', en: 'Seasonal Worker or Skilled Worker Visa only. Working on a visitor/tourist visa is strictly illegal.' },
+        fees: { ru: 'Лицензированные операторы НЕ имеют права брать комиссию за трудоустройство. Вы платите только официальный визовый сбор и билет.', tj: 'Операторони расмӣ ҲАҚ НАДОРАНД барои ёфтани кор пул гиранд. Танҳо боҷи расмии виза ва чипта.', en: 'Licensed operators CANNOT charge recruitment fees. Only official visa fee and travel apply.' },
+        verify: { ru: 'Проверьте компанию в Register of Licensed Sponsors на GOV.UK и запросите номер CoS (Certificate of Sponsorship).', tj: 'Ширкатро дар GOV.UK санҷед ва рақами CoS (Certificate of Sponsorship) талаб кунед.', en: 'Verify the employer on GOV.UK Register of Licensed Sponsors and check your CoS number.' },
+        rules: { ru: 'Минимальная почасовая оплата гарантирована законом. Откажитесь от любых переводов на личные карты.', tj: 'Музди ҳадди ақали соатбайъ бо қонун кафолат дода мешавад. Ба кортҳои шахсӣ пул нагузаронед.', en: 'National Minimum Wage is guaranteed by law. Refuse any transfers to personal bank cards.' }
+      },
+      KR: {
+        name: { ru: 'Южная Корея', tj: 'Кореяи Ҷанубӣ', en: 'South Korea' },
+        visa: { ru: 'Рабочая виза E-9 оформляется исключительно через государственную программу EPS после сдачи экзамена EPS-TOPIK.', tj: 'Визаи кории E-9 танҳо тавассути барномаи давлатии EPS пас аз имтиҳони EPS-TOPIK дода мешавад.', en: 'E-9 work visa is issued strictly through the intergovernmental EPS system after EPS-TOPIK.' },
+        fees: { ru: 'Любые предложения «купить квоту» или «поехать без экзамена» через частного агента — 100% мошенничество.', tj: 'Ҳар гуна пешниҳоди «харидани квота» ё «бе имтиҳон» тавассути агенти хусусӣ — 100% қаллобӣ аст.', en: 'Any offer to "buy a quota" or "skip the exam" through a private agent is 100% fraud.' },
+        verify: { ru: 'Все этапы и статус контракта проверяются только через официальный портал EPS и Агентство при Минтруде РТ.', tj: 'Ҳамаи марҳилаҳо танҳо тавассути портали расмии EPS ва Вазорати меҳнат санҷида мешаванд.', en: 'Track all steps exclusively via the official EPS portal and the State Employment Agency.' },
+        rules: { ru: 'Работники по E-9 имеют право на минимальную зарплату, страховку и защиту прав наравне с местными.', tj: 'Коргарони E-9 ба маоши ҳадди ақал, суғурта ва ҳифзи ҳуқуқ баробар бо маҳаллиён ҳуқуқ доранд.', en: 'E-9 workers have equal rights to minimum wage, insurance, and labor law protection.' }
+      },
+      KZ: {
+        name: { ru: 'Казахстан', tj: 'Қазоқистон', en: 'Kazakhstan' },
+        visa: { ru: 'Уведомление о прибытии в течение 3 рабочих дней и оформление РВП на основании официального трудового договора.', tj: 'Огоҳномаи воридшавӣ дар 3 рӯзи корӣ ва гирифтани РВП дар асоси шартномаи меҳнатӣ.', en: 'Arrival notification within 3 business days and Temporary Residence Permit (RVP) via contract.' },
+        fees: { ru: 'Оформление РВП бесплатно. Не переводите деньги посредникам за «регистрацию без реального договора».', tj: 'Гирифтани РВП ройгон аст. Ба миёнаравон барои «қайди бе шартнома» пул надиҳед.', en: 'RVP issuance is free. Never pay intermediaries for fake registrations without a contract.' },
+        verify: { ru: 'Проверьте БИН работодателя на портале eGov.kz и убедитесь, что трудовой договор внесён в систему ЕСУТД.', tj: 'БИН-и корфарморо дар eGov.kz санҷед ва боварӣ ҳосил кунед, ки шартнома дар ЕСУТД сабт шудааст.', en: 'Check the employer BIN on eGov.kz and confirm your contract is registered in the HR system.' },
+        rules: { ru: 'Официальный договор защищает от невыплаты зарплаты. Всегда храните паспорт только при себе.', tj: 'Шартномаи расмӣ аз напардохтани маош муҳофизат мекунад. Шиносномаро ҳамеша бо худ нигоҳ доред.', en: 'A registered contract protects your wages. Always keep your passport in your own possession.' }
+      },
+      EU: {
+        name: { ru: 'Польша / ЕС', tj: 'Лаҳистон / ИА', en: 'Poland / EU' },
+        visa: { ru: 'Только национальная рабочая виза (категория D) на основании официального разрешения на работу. Работа по турвизе незаконна.', tj: 'Танҳо визаи миллии корӣ (категорияи D) дар асоси иҷозатномаи кор. Кор бо визаи сайёҳӣ ғайриқонунӣ аст.', en: 'National work visa (Type D) with an official work permit only. Tourist visa work is illegal.' },
+        fees: { ru: 'Проверьте, за что именно вы платите: официальный визовый сбор оплачивается в визовом центре, а не на личную карту.', tj: 'Боҷи расмии виза танҳо дар маркази виза пардохт мешавад, на ба корти шахсии миёнарав.', en: 'Official visa fees are paid at the visa center/consulate, never to a recruiter personal card.' },
+        verify: { ru: 'Проверьте агентство в государственном реестре KRAZ, а компанию-работодателя — в реестре KRS.', tj: 'Агентиро дар феҳристи давлатии KRAZ ва ширкати корфарморо дар KRS санҷед.', en: 'Verify the agency in the Polish KRAZ registry and the employer in the KRS business registry.' },
+        rules: { ru: 'Подписывайте договор на понятном вам языке до вылета. Изъятие паспорта в ЕС является преступлением.', tj: 'Шартномаро бо забони фаҳмо пеш аз парвоз имзо кунед. Гирифтани шиноснома дар ИА ҷиноят аст.', en: 'Sign a contract in a language you understand before flying. Passport confiscation is a crime in the EU.' }
+      }
+    };
+
+    const GOLDEN_RULES = {
+      ru: [
+        'Никаких предоплат на личную карту за «визу или бронь».',
+        'Никто не имеет права забирать ваш оригинал паспорта.',
+        'Не соглашайтесь ехать работать по туристической визе.',
+        'Договор должен быть письменным и на понятном вам языке.',
+        'Оставьте семье копию паспорта и точный адрес работы.'
+      ],
+      tj: [
+        'Барои «виза ё ҷой» ба корти шахсӣ пешпардохт накунед.',
+        'Ҳеҷ кас ҳақ надорад асли шиносномаи шуморо гирад.',
+        'Бо визаи сайёҳӣ барои кор кардан розӣ нашавед.',
+        'Шартнома бояд хаттӣ ва бо забони фаҳмо бошад.',
+        'Нусхаи шиноснома ва суроғаи корро ба оилаатон гузоред.'
+      ],
+      en: [
+        'Never send upfront fees to a personal card for a "visa or slot".',
+        'Nobody has the right to confiscate your original passport.',
+        'Never agree to travel for work on a tourist visa.',
+        'Your contract must be written in a language you understand.',
+        'Leave a passport copy and exact workplace address with family.'
+      ]
+    };
+
+    // ==================== 3 DEMO PRESETS ====================
+    const DEMO_PRESETS = {
+      scam: {
+        mode: 'job',
+        text: {
+          ru: 'СРОЧНО! Сезонная работа в Англии (сбор ягод и склад). Зарплата £2800 в месяц, английский и опыт НЕ нужны! Оформление за 7 дней, осталось всего 2 места. Для брони приглашения и визы срочно переведите предоплату 3500 сомони на карту DC сегодня. Пишите только в WhatsApp: +992 90 123 45 67.',
+          tj: 'ФАВРӢ! Кори мавсимӣ дар Англия (ҷамъоварии мева ва анбор). Маош £2800 дар моҳ, забони англисӣ ва таҷриба ЛОЗИМ НЕСТ! Танҳо 2 ҷой монд. Барои даъватнома ва виза имрӯз 3500 сомонӣ пешпардохт ба корти DC гузаронед. Танҳо дар WhatsApp нависед: +992 90 123 45 67.',
+          en: 'URGENT! Seasonal work in England (farm & warehouse). Salary £2,800/month, no English or experience needed! Only 2 spots left. To reserve your visa and invitation, transfer 3,500 TJS upfront to our DC card today. WhatsApp only: +992 90 123 45 67.'
+        }
+      },
+      caution: {
+        mode: 'contract',
+        text: {
+          ru: 'Трудовой договор (ОАЭ / ЕС, гостиничный сервис). Въезд оформляется по туристической визе с последующим переоформлением на месте. Работник обязуется выполнять любые другие обязанности по указанию руководства. Стоимость авиабилета, визы и проживания удерживается из первых трёх зарплат. Реквизиты и лицензия компании не указаны.',
+          tj: 'Шартномаи меҳнатӣ (АМА / ИА, меҳмонхона). Сафар бо визаи сайёҳӣ бо иваз кардан дар ҷойи кор. Коргар вазифадор аст ҳама гуна супориши дигари роҳбариятро иҷро кунад. Пули чипта, виза ва хона аз 3 маоши аввал тарҳ карда мешавад. Реквизитҳои ширкат нишон дода нашудааст.',
+          en: 'Employment Contract (UAE / EU, hospitality). Entry is arranged on a tourist visa to be converted upon arrival. Employee agrees to perform any other duties requested by management. Flight ticket, visa, and housing costs are deducted from the first three salaries. Company registration details are omitted.'
+        }
+      },
+      safe: {
+        mode: 'job',
+        text: {
+          ru: 'Официальная государственная программа EPS (Employment Permit System) для работы в Южной Корее по визе E-9. Регистрация и отбор проходят строго через ГУ «Агентство по трудоустройству за рубежом» при Минтруде РТ (mehnat.tj) после сдачи официального экзамена EPS-TOPIK. Комиссия частным посредникам не требуется, письменный трудовой договор до вылета.',
+          tj: 'Барномаи расмии давлатии EPS барои кор дар Кореяи Ҷанубӣ бо визаи E-9. Бақайдгирӣ танҳо тавассути МД «Агентии бокортаъминкунӣ дар хориҷа» назди Вазорати меҳнат (mehnat.tj) пас аз супурдани имтиҳони расмии EPS-TOPIK. Ба миёнаравон пул дода намешавад, шартномаи расмӣ пеш аз парвоз.',
+          en: 'Official intergovernmental EPS (Employment Permit System) program for work in South Korea on an E-9 visa. Registration goes strictly through the State Agency for Employment Abroad under the Ministry of Labor RT (mehnat.tj) after passing the official EPS-TOPIK exam. Zero private agent fees; written contract before departure.'
+        }
+      }
+    };
+
+    // ==================== MULTI-SCREENSHOT UPLOAD & CLIENT COMPRESSION (UP TO 6) ====================
+    function triggerFileUpload() {
+      if (state.images.length >= CONFIG.MAX_IMAGES) {
+        showToast(I18N[state.lang].toastMaxPhotos);
+        return;
+      }
+      document.getElementById('fileInput').click();
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Read error'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode error'));
+          img.onload = () => {
+            const MAX_SIDE = 1280;
+            let { width, height } = img;
+            if (width > MAX_SIDE || height > MAX_SIDE) {
+              if (width >= height) {
+                height = Math.round((height * MAX_SIDE) / width);
+                width = MAX_SIDE;
+              } else {
+                width = Math.round((width * MAX_SIDE) / height);
+                height = MAX_SIDE;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            const base64 = dataUrl.split(',')[1];
+            const sizeKb = Math.max(1, Math.round((base64.length * 3) / 4 / 1024));
+            resolve({
+              id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+              dataUrl,
+              base64,
+              mime: 'image/jpeg',
+              sizeKb
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addImageFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      const remaining = CONFIG.MAX_IMAGES - state.images.length;
+      if (remaining <= 0) {
+        showToast(I18N[state.lang].toastMaxPhotos);
+        return;
+      }
+
+      const toProcess = files.slice(0, remaining);
+      let addedCount = 0;
+      for (const file of toProcess) {
+        try {
+          const compressed = await compressImageFile(file);
+          state.images.push(compressed);
+          addedCount++;
+        } catch (e) {}
+      }
+
+      renderImageThumbnails();
+      if (addedCount > 0) {
+        showToast(files.length > remaining ? I18N[state.lang].toastMaxPhotos : I18N[state.lang].toastPhotoAdded);
+      }
+    }
+
+    function handleImageUpload(e) {
+      addImageFiles(e.target.files);
+      e.target.value = '';
+    }
+
+    function removeImageById(id) {
+      state.images = state.images.filter(img => img.id !== id);
+      renderImageThumbnails();
+    }
+
+    function clearAllImages() {
+      state.images = [];
+      document.getElementById('fileInput').value = '';
+      renderImageThumbnails();
+    }
+
+    function renderImageThumbnails() {
+      const section = document.getElementById('multiImageSection');
+      const grid = document.getElementById('imageThumbGrid');
+      const badge = document.getElementById('imageCountBadge');
+      const titleEl = document.getElementById('uploadBtnTitleEl');
+      const t = I18N[state.lang];
+
+      if (!state.images.length) {
+        section.classList.add('hidden');
+        grid.innerHTML = '';
+        titleEl.textContent = t.uploadBtnTitle;
+        return;
+      }
+
+      section.classList.remove('hidden');
+      badge.textContent = `${state.images.length} / ${CONFIG.MAX_IMAGES}`;
+      titleEl.textContent = state.images.length < CONFIG.MAX_IMAGES
+        ? `${t.uploadBtnAddMore} (${state.images.length}/${CONFIG.MAX_IMAGES})`
+        : t.toastMaxPhotos;
+
+      grid.innerHTML = state.images.map((img, idx) => `
+        <div class="relative aspect-square rounded-2xl overflow-hidden border border-borderSoft bg-surface">
+          <img src="${img.dataUrl}" alt="Screenshot ${idx + 1}" class="w-full h-full object-cover block" />
+          <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-ink/75 text-white text-[10px] font-bold">${img.sizeKb} KB</span>
+          <button type="button" onclick="removeImageById('${img.id}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-ink/80 text-white flex items-center justify-center hover:bg-red-600 transition" aria-label="Remove">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function setupDragAndDrop() {
+      const zone = document.getElementById('dropZoneCard');
+      ['dragenter', 'dragover'].forEach(evt => {
+        zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.add('drop-active'); });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        zone.addEventListener(evt, e => { e.preventDefault(); zone.classList.remove('drop-active'); });
+      });
+      zone.addEventListener('drop', e => {
+        if (e.dataTransfer?.files?.length) addImageFiles(e.dataTransfer.files);
+      });
+    }
+
+    // ==================== RESILIENT LOCAL HEURISTIC ANALYZER ====================
+    function runLocalHeuristic(text, mode, hasImages, hasApiKeyConfigured) {
+      const lower = (text || '').toLowerCase();
+      const lang = state.lang;
+      let score = 16;
+      const redFlags = [];
+      const safeSignals = [];
+
+      const rules = [
+        {
+          re: /предоплат|на карту|карта dc|карту dc|переведите|пешпардохт|ба корт|корти dc|upfront|transfer.*card|3500/i,
+          weight: 38,
+          title: { ru: 'Требование предоплаты', tj: 'Талаби пешпардохт', en: 'Upfront Fee Demand' },
+          desc: { ru: 'Просят перевести деньги заранее на личную карту (например, DC) за визу или приглашение — главный признак мошенничества.', tj: 'Талаби интиқоли пул ба корти шахсӣ (масалан DC) барои виза ё даъватнома — нишонаи асосии қаллобӣ аст.', en: 'Asking for upfront transfers to a personal card for a visa or invitation is the #1 scam sign.' }
+        },
+        {
+          re: /туристическ|турвиз|на месте переоформ|визаи сайёҳӣ|tourist visa|visitor visa|converted upon arrival/i,
+          weight: 32,
+          title: { ru: 'Работа по туристической визе', tj: 'Кор бо визаи сайёҳӣ', en: 'Tourist Visa Work Scheme' },
+          desc: { ru: 'Работа по турвизе незаконна и грозит депортацией, штрафами и полной незащищённостью работника.', tj: 'Кор бо визаи сайёҳӣ ғайриқонунӣ буда, боиси депортатсия ва беҳуқуқӣ мегардад.', en: 'Working on a tourist visa is illegal and exposes you to deportation and exploitation.' }
+        },
+        {
+          re: /паспорт.*сдат|забер|изъяти|шиноснома.*супор|hand.*passport|keep.*passport/i,
+          weight: 35,
+          title: { ru: 'Риск изъятия паспорта', tj: 'Хатари гирифтани шиноснома', en: 'Passport Confiscation Risk' },
+          desc: { ru: 'Никто не имеет права забирать ваш оригинал паспорта — это признак принудительного труда.', tj: 'Ҳеҷ кас ҳақ надорад асли шиносномаро гирад — ин нишонаи меҳнати маҷбурӣ аст.', en: 'Nobody may hold your original passport — this is a severe forced-labor indicator.' }
+        },
+        {
+          re: /удержива|вычет|любые другие|не указан|тарҳ карда|ҳама гуна|deducted|any other duties|omitted/i,
+          weight: 28,
+          title: { ru: 'Опасные пункты договора', tj: 'Шартҳои хатарноки шартнома', en: 'Risky Contract Clauses' },
+          desc: { ru: 'Вычеты за билет/жильё из зарплаты, размытые обязанности («любые другие работы») или отсутствие реквизитов фирмы.', tj: 'Тарҳ кардани пули чипта/хона аз маош, вазифаҳои норавшан ё набудани реквизитҳои ширкат.', en: 'Salary deductions for travel/housing, vague "any other duties" clauses, or missing company details.' }
+        },
+        {
+          re: /не нужны|без опыта|лозим нест|no english|no experience/i,
+          weight: 16,
+          title: { ru: 'Нереалистичные условия', tj: 'Шартҳои ғайривоқеӣ', en: 'Unrealistic Promises' },
+          desc: { ru: 'Высокая зарплата без знания языка и опыта — частая приманка мошенников.', tj: 'Маоши баланд бе забон ва таҷриба — доми маъмули қаллобон аст.', en: 'High pay promised with zero language or experience requirements is a classic lure.' }
+        },
+        {
+          re: /срочно|осталось.*мест|сегодня|фаврӣ|ҷой монд|urgent|spots left|today/i,
+          weight: 12,
+          title: { ru: 'Искусственная спешка', tj: 'Шитобкории сунъӣ', en: 'Artificial Urgency' },
+          desc: { ru: 'Давление («осталось 2 места, оплатите сегодня») мешает вам спокойно проверить работодателя.', tj: 'Фишор («2 ҷой монд, имрӯз супоред») барои пешгирии санҷиш истифода мешавад.', en: 'Pressuring you to pay today ("only 2 spots left") prevents proper verification.' }
+        },
+        {
+          re: /только в whatsapp|whatsapp only|@gmail\.com|танҳо дар whatsapp/i,
+          weight: 10,
+          title: { ru: 'Только личные контакты', tj: 'Танҳо тамосҳои шахсӣ', en: 'Personal Contacts Only' },
+          desc: { ru: 'Рекрутинг ведётся только через WhatsApp/Telegram без официального корпоративного сайта.', tj: 'Коргирӣ танҳо тавассути WhatsApp бе сомонаи расмии ширкат сурат мегирад.', en: 'Recruiting solely via WhatsApp without an official corporate website or domain.' }
+        }
+      ];
+
+      const safeRules = [
+        {
+          re: /eps-topik|eps|mehnat\.tj|gov\.uk|glaa|kraz|агентство по трудоустройству|государственная программа|барномаи расмии/i,
+          weight: -22,
+          msg: { ru: 'Упомянута официальная государственная программа или лицензированный реестр.', tj: 'Барномаи расмии давлатӣ ё феҳристи иҷозатномадор зикр шудааст.', en: 'References an official government program or licensed registry.' }
+        },
+        {
+          re: /письменный.*договор до вылета|шартномаи расмӣ пеш аз парвоз|written contract before/i,
+          weight: -10,
+          msg: { ru: 'Предусмотрен официальный письменный договор до вылета.', tj: 'Шартномаи расмии хаттӣ пеш аз парвоз пешбинӣ шудааст.', en: 'Provides a written employment contract prior to departure.' }
+        }
+      ];
+
+      rules.forEach(r => {
+        if (r.re.test(lower)) {
+          score += r.weight;
+          redFlags.push({ title: r.title[lang], explanation: r.desc[lang] });
+        }
+      });
+
+      safeRules.forEach(r => {
+        if (r.re.test(lower)) {
+          score += r.weight;
+          safeSignals.push(r.msg[lang]);
+        }
+      });
+
+      // ONLY show "key needed for photo" when NO API key is configured!
+      if (hasImages && !text.trim() && !hasApiKeyConfigured) {
+        score = 50;
+        redFlags.push({
+          title: lang === 'tj' ? 'Барои хондани расм калиди AI лозим аст' : lang === 'en' ? 'AI Key Needed for Photo OCR' : 'Для чтения фото нужен ключ ИИ',
+          explanation: lang === 'tj' ? 'Калиди Gemini API-ро дар танзимот ворид кунед, то расмҳо пурра таҳлил шаванд.' : lang === 'en' ? 'Enter a Gemini API key in Settings to read and verify text inside uploaded screenshots.' : 'Добавьте ключ Gemini API в настройках, чтобы ИИ прочитал и проверил текст на скриншотах.'
+        });
+      } else if (hasImages && !text.trim() && hasApiKeyConfigured) {
+        score = 50;
+      }
+
+      score = Math.max(5, Math.min(96, score));
+      const risk_level = score >= 65 ? 'high' : score >= 35 ? 'medium' : 'low';
+
+      const headlines = {
+        high: { ru: 'Опасно: высокие признаки мошенничества', tj: 'Хатарнок: нишонаҳои баланди қаллобӣ', en: 'Danger: High Fraud Risk Detected' },
+        medium: { ru: 'Осторожно: требуется проверка деталей', tj: 'Эҳтиёт: санҷиши ҷузъиёт лозим аст', en: 'Caution: Further Verification Needed' },
+        low: { ru: 'Выглядит надёжно, но проверьте реестр', tj: 'Боэътимод менамояд, феҳристро санҷед', en: 'Looks Legitimate — Verify Registry' }
+      };
+
+      const summaries = {
+        high: { ru: 'Обнаружены серьёзные признаки обмана. Не переводите деньги на карты и не отправляйте документы.', tj: 'Нишонаҳои ҷиддии фиреб ошкор шуданд. Пул нафиристед ва ҳуҷҷатҳоро надиҳед.', en: 'Strong fraud indicators detected. Do not transfer money or share personal documents.' },
+        medium: { ru: 'Есть спорные условия или риски в договоре. Уточните реквизиты компании и тип визы до любых шагов.', tj: 'Шартҳои баҳснок мавҷуданд. Пеш аз иқдом реквизитҳои ширкат ва навъи визаро дақиқ кунед.', en: 'Risky or incomplete terms found. Verify company registration and visa type before proceeding.' },
+        low: { ru: 'Явных признаков мошенничества не найдено. Перепроверьте программу напрямую на официальном портале.', tj: 'Нишонаҳои ошкори қаллобӣ ёфт нашуд. Барномаро дар портали расмӣ бори дигар санҷед.', en: 'No obvious scam patterns found. Still double-check the program directly on the official portal.' }
+      };
+
+      const questions = lang === 'tj' ? [
+        { q: 'Номи пурраи ҳуқуқии корфармо ва рақами иҷозатнома (ИНН/GLAA/KRAZ) кадом аст?', danger_hint: 'Хатар: агар аз додани рақам саркашӣ кунанд.' },
+        { q: 'Кор бо кадом навъи виза ба расмият дароварда мешавад?', danger_hint: 'Хатар: визаи сайёҳӣ ё «дар ҷояш иваз мекунем».' },
+        { q: 'Оё барои даъватнома ё ҷой ба корти шахсӣ пешпардохт талаб мешавад?', danger_hint: 'Хатар: ҳар гуна пешпардохт ба корти шахсӣ.' },
+        { q: 'Оё шартномаи хаттиро бо забони фаҳмо пеш аз парвоз мефиристед?', danger_hint: 'Хатар: «шартномаро пас аз расидан имзо мекунед».' },
+        { q: 'Асли шиносномаи ман дар дасти кӣ мемонад?', danger_hint: 'Хатар: талаби супурдани шиноснома ба корфармо.' }
+      ] : lang === 'en' ? [
+        { q: 'What is the full legal employer name and license/Tax ID?', danger_hint: 'Warning: refusing to share verifiable details.' },
+        { q: 'What exact visa type will be issued before departure?', danger_hint: 'Warning: tourist visa or "convert on arrival".' },
+        { q: 'Are any upfront fees requested to a personal card or agent?', danger_hint: 'Warning: any prepayment to a personal card.' },
+        { q: 'Will you send the written contract in my language before I fly?', danger_hint: 'Warning: "you will sign after arriving".' },
+        { q: 'Who holds my original passport during employment?', danger_hint: 'Warning: anyone asking to keep your passport.' }
+      ] : [
+        { q: 'Назовите точное юрлицо работодателя и номер лицензии (ИНН / GLAA / KRAZ)?', danger_hint: 'Опасно: уходят от ответа или скрывают название.' },
+        { q: 'По какому точно типу визы оформляется выезд?', danger_hint: 'Опасно: туристическая виза или «переоформим на месте».' },
+        { q: 'Нужно ли переводить предоплату на личную карту за приглашение или бронь?', danger_hint: 'Опасно: любая предоплата на личную карту.' },
+        { q: 'Пришлёте ли вы письменный договор на понятном языке до вылета?', danger_hint: 'Опасно: «подпишете уже по прилёту».' },
+        { q: 'Остаётся ли мой оригинал паспорта всегда у меня на руках?', danger_hint: 'Опасно: просят сдать паспорт на хранение.' }
+      ];
+
+      return {
+        risk_score: score,
+        risk_level,
+        headline: headlines[risk_level][lang],
+        summary: summaries[risk_level][lang],
+        extracted_summary: '',
+        red_flags: redFlags,
+        safe_signals: safeSignals,
+        questions,
+        sources: [],
+        engine: I18N[lang].statusLocal,
+        isLocal: true
+      };
+    }
+
+    // ==================== GEMINI API ENGINE (MULTI-IMAGE + 75s TIMEOUT + SMART FALLBACK) ====================
+    function getModelCascade(selectedModel) {
+      if (!selectedModel || selectedModel === 'auto') {
+        return [...CONFIG.FREE_CASCADE];
+      }
+      return [selectedModel, ...CONFIG.FREE_CASCADE.filter(m => m !== selectedModel)];
+    }
+
+    function updateLoadingProgress(text) {
+      const subEl = document.getElementById('loadingSubEl');
+      const btnText = document.getElementById('analyzeBtnText');
+      if (subEl) subEl.textContent = text;
+      if (btnText) btnText.textContent = text;
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs = CONFIG.API_TIMEOUT_MS) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function extractJSON(rawText) {
+      const cleaned = String(rawText || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+        throw new Error('Invalid JSON response');
+      }
+      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+    }
+
+    async function callGeminiAPI(text, mode, images, forcedModel = null) {
+      const langNames = { ru: 'Russian', tj: 'Tajik (Cyrillic)', en: 'English' };
+      const targetLang = langNames[state.lang] || 'Russian';
+
+      const systemPrompt = `You are TrueStep, an expert safe-migration and anti-fraud analyst for citizens of Tajikistan seeking work abroad (Russia, UK, South Korea, Kazakhstan, Poland/EU, UAE).
+Analyze the provided ${mode === 'contract' ? 'employment contract' : 'job offer / recruiter message'} across ALL attached screenshots/photos and any pasted text. Cross-check details between all images.
+Check for: upfront fees to personal cards (e.g., DC/Alif), tourist-visa work schemes, fake Korea EPS quotas without exam, passport confiscation risks, missing employer legal info/Tax ID, vague "any other duties" clauses, unlawful salary deductions, unrealistic pay without language/experience.
+Respond ONLY with a single raw valid JSON object (no markdown fences, no commentary) in ${targetLang} matching this exact schema:
+{
+  "risk_score": number (0-100),
+  "risk_level": "low" | "medium" | "high",
+  "headline": "short clear verdict title",
+  "summary": "2-sentence plain-language summary",
+  "extracted_summary": "1-2 sentences summarizing what text/details were read across all uploaded screenshots (empty string if no images)",
+  "red_flags": [{"title": "short flag title", "explanation": "plain-language explanation"}],
+  "safe_signals": ["concise positive sign if any"],
+  "questions": [{"q": "verification question", "danger_hint": "short warning answer sign"}]
+}
+Provide exactly 5 questions. Keep text concise, clear, and practical.`;
+
+      const userParts = [];
+      if (text && text.trim()) {
+        userParts.push({ text: `Analyze this ${mode} (and cross-check with any attached ${images.length} screenshots):\n${text.trim()}` });
+      } else {
+        userParts.push({ text: `Read all visible text across these ${images.length} uploaded ${mode} screenshot(s), cross-check them together, summarize what you read in extracted_summary, and evaluate safety.` });
+      }
+
+      // Attach ALL compressed images as multiple inline_data parts
+      images.forEach(img => {
+        userParts.push({
+          inline_data: {
+            mime_type: img.mime || 'image/jpeg',
+            data: img.base64
+          }
+        });
+      });
+
+      const basePayload = {
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: userParts }]
+      };
+
+      // Option A: Post-Hackathon Backend Proxy
+      if (state.settings.proxyUrl) {
+        updateLoadingProgress(state.lang === 'en' ? 'Connecting to TrueStep Cloud AI...' : 'Подключение к TrueStep Cloud AI...');
+        const res = await fetchWithTimeout(state.settings.proxyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            payload: { ...basePayload, generationConfig: { temperature: 0.2 } },
+            model: forcedModel || state.settings.model,
+            grounding: state.settings.grounding
+          })
+        });
+        if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+        const data = await res.json();
+        return parseGeminiResponse(data, 'TrueStep Cloud AI');
+      }
+
+      // Option B: Direct Gemini API with Cascade & Two-Step Fallback per Model
+      const apiKey = state.settings.apiKey.trim();
+      if (!apiKey) return null;
+
+      const modelsToTry = forcedModel ? [forcedModel] : getModelCascade(state.settings.model);
+      const errors = [];
+
+      for (const model of modelsToTry) {
+        const label = CONFIG.MODEL_LABELS[model] || model;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const prefix = state.lang === 'en' ? 'Analyzing with' : state.lang === 'tj' ? 'Таҳлил бо' : 'Анализирует';
+
+        // Attempt 1: With Google Search (NO responseMimeType to avoid HTTP 400)
+        if (state.settings.grounding) {
+          try {
+            updateLoadingProgress(`${prefix} ${label} (Search)...`);
+            const searchPayload = {
+              ...basePayload,
+              tools: [{ google_search: {} }],
+              generationConfig: { temperature: 0.2 }
+            };
+            const res = await fetchWithTimeout(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(searchPayload)
+            });
+
+            if (res.ok) {
+              const data = await res.json();
+              return parseGeminiResponse(data, `${label} + Search`);
+            } else {
+              const errJson = await res.json().catch(() => ({}));
+              const errMsg = errJson?.error?.message || `HTTP ${res.status}`;
+              errors.push(`${label} (Search): ${res.status} ${errMsg}`);
+            }
+          } catch (err) {
+            const msg = err.name === 'AbortError' ? 'Timeout (75s)' : (err.message || 'Network error');
+            errors.push(`${label} (Search): ${msg}`);
+          }
+        }
+
+        // Attempt 2: Same model WITHOUT tools, WITH strict JSON responseMimeType
+        try {
+          updateLoadingProgress(`${prefix} ${label}...`);
+          const jsonPayload = {
+            ...basePayload,
+            generationConfig: {
+              temperature: 0.2,
+              responseMimeType: 'application/json'
+            }
+          };
+          const res = await fetchWithTimeout(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(jsonPayload)
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            return parseGeminiResponse(data, label);
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            const errMsg = errJson?.error?.message || `HTTP ${res.status}`;
+            errors.push(`${label}: ${res.status} ${errMsg}`);
+          }
+        } catch (err) {
+          const msg = err.name === 'AbortError' ? 'Timeout (75s)' : (err.message || 'Network error');
+          errors.push(`${label}: ${msg}`);
+        }
+      }
+
+      throw new Error(errors[0] || 'All Gemini API attempts failed');
+    }
+
+    function parseGeminiResponse(data, engineLabel) {
+      const candidate = data?.candidates?.[0];
+      const rawText = candidate?.content?.parts?.map(p => p.text || '').join('') || '';
+      const parsed = extractJSON(rawText);
+
+      const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+      const sources = chunks
+        .filter(c => c.web && c.web.uri)
+        .map(c => ({ title: c.web.title || c.web.uri, uri: c.web.uri }))
+        .slice(0, 5);
+
+      const normalizedFlags = Array.isArray(parsed.red_flags)
+        ? parsed.red_flags.map(f => typeof f === 'string' ? { title: '', explanation: f } : { title: f.title || '', explanation: f.explanation || '' })
+        : [];
+
+      return {
+        risk_score: Math.max(0, Math.min(100, Number(parsed.risk_score) || 50)),
+        risk_level: ['low', 'medium', 'high'].includes(parsed.risk_level) ? parsed.risk_level : 'medium',
+        headline: parsed.headline || '',
+        summary: parsed.summary || '',
+        extracted_summary: typeof parsed.extracted_summary === 'string' ? parsed.extracted_summary.trim() : '',
+        red_flags: normalizedFlags,
+        safe_signals: Array.isArray(parsed.safe_signals) ? parsed.safe_signals : [],
+        questions: Array.isArray(parsed.questions) ? parsed.questions.slice(0, 5) : [],
+        sources,
+        engine: engineLabel,
+        isLocal: false,
+        apiDiagnostic: ''
+      };
+    }
+
+    // ==================== CORE CHECK ACTIONS ====================
+    async function runAnalysis(forcedModel = null) {
+      const text = document.getElementById('checkTextInput').value;
+      if (!text.trim() && !state.images.length) {
+        showToast(I18N[state.lang].toastEnterData);
+        return;
+      }
+
+      const btn = document.getElementById('analyzeBtn');
+      const btnText = document.getElementById('analyzeBtnText');
+      btn.disabled = true;
+      btnText.textContent = I18N[state.lang].checkingBtn;
+
+      document.getElementById('resultEmpty').classList.add('hidden');
+      document.getElementById('resultContent').classList.add('hidden');
+      document.getElementById('resultLoading').classList.remove('hidden');
+
+      const hasKey = Boolean(state.settings.apiKey.trim() || state.settings.proxyUrl.trim());
+      let result = null;
+      let apiErrorMsg = '';
+
+      if (hasKey) {
+        try {
+          result = await callGeminiAPI(text, state.checkMode, state.images, forcedModel);
+        } catch (e) {
+          apiErrorMsg = e?.message || 'Unknown API error';
+          result = null;
+        }
+      }
+
+      if (!result) {
+        if (!hasKey) await new Promise(r => setTimeout(r, 320));
+        result = runLocalHeuristic(text, state.checkMode, state.images.length > 0, hasKey);
+        if (hasKey && apiErrorMsg) {
+          const prefix = state.lang === 'en'
+            ? `Gemini API error (${apiErrorMsg}) — showing local fallback. Try Gemini 3.8 Flash or Flash-Lite:`
+            : state.lang === 'tj'
+            ? `Хатои Gemini API (${apiErrorMsg}) — таҳлили маҳаллӣ нишон дода шуд. Gemini 3.8 Flash ё Flash-Lite-ро санҷед:`
+            : `Ошибка Gemini API (${apiErrorMsg}) — показан локальный разбор. Попробуйте Gemini 3.8 Flash или Flash-Lite:`;
+          result.apiDiagnostic = prefix;
+        }
+      }
+
+      state.lastResult = { ...result, rawText: text };
+      renderResult(result, hasKey);
+
+      btn.disabled = false;
+      btnText.textContent = I18N[state.lang].checkBtn;
+
+      if (window.innerWidth < 900) {
+        document.getElementById('resultColumn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function runDemo(type) {
+      const preset = DEMO_PRESETS[type];
+      if (!preset) return;
+      setCheckMode(preset.mode);
+      clearAllImages();
+      document.getElementById('checkTextInput').value = preset.text[state.lang];
+      runAnalysis();
+    }
+
+    function renderResult(res, hasKey) {
+      document.getElementById('resultLoading').classList.add('hidden');
+      document.getElementById('resultEmpty').classList.add('hidden');
+      document.getElementById('resultContent').classList.remove('hidden');
+
+      const t = I18N[state.lang];
+      const circumference = 263.89;
+      const offset = circumference - (res.risk_score / 100) * circumference;
+      const circle = document.getElementById('gaugeCircle');
+
+      const colorMap = {
+        low: { stroke: '#059669', pill: 'bg-emerald-50 text-emerald-700 border border-emerald-200', label: '🟢 ' + t.riskLow },
+        medium: { stroke: '#D97706', pill: 'bg-amber-50 text-amber-700 border border-amber-200', label: '🟡 ' + t.riskMed },
+        high: { stroke: '#DC2626', pill: 'bg-red-50 text-red-700 border border-red-200', label: '🔴 ' + t.riskHigh }
+      };
+      const cfg = colorMap[res.risk_level] || colorMap.medium;
+
+      circle.style.stroke = cfg.stroke;
+      circle.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => { circle.style.strokeDashoffset = offset; });
+
+      document.getElementById('gaugeScore').textContent = `${res.risk_score}%`;
+      const pill = document.getElementById('riskLevelPill');
+      pill.className = `px-3 py-1 rounded-full text-xs font-extrabold ${cfg.pill}`;
+      pill.textContent = cfg.label;
+      document.getElementById('resultEngineBadge').textContent = res.engine;
+      document.getElementById('resultHeadline').textContent = res.headline || cfg.label;
+      document.getElementById('resultSummary').textContent = res.summary;
+
+      // Show either "No Key" notice OR transparent API diagnostic banner
+      const noKeyNotice = document.getElementById('localNoKeyNotice');
+      const diagBanner = document.getElementById('apiDiagnosticBanner');
+      if (res.isLocal && res.apiDiagnostic) {
+        noKeyNotice.classList.add('hidden');
+        document.getElementById('apiDiagText').textContent = res.apiDiagnostic;
+        diagBanner.classList.remove('hidden');
+      } else if (res.isLocal && !hasKey) {
+        diagBanner.classList.add('hidden');
+        noKeyNotice.classList.remove('hidden');
+      } else {
+        noKeyNotice.classList.add('hidden');
+        diagBanner.classList.add('hidden');
+      }
+
+      // Extracted Photo Summary
+      const extBox = document.getElementById('extractedBox');
+      if (res.extracted_summary) {
+        document.getElementById('extractedText').textContent = res.extracted_summary;
+        extBox.classList.remove('hidden');
+      } else {
+        extBox.classList.add('hidden');
+      }
+
+      // Red Flags
+      const rfBox = document.getElementById('redFlagsBox');
+      const rfList = document.getElementById('redFlagsList');
+      if (res.red_flags && res.red_flags.length) {
+        rfBox.classList.remove('hidden');
+        rfList.innerHTML = res.red_flags.map(f => `
+          <div class="p-3 rounded-2xl bg-red-50/70 border border-red-100">
+            ${f.title ? `<div class="text-xs font-extrabold text-red-800 mb-0.5">${escapeHtml(f.title)}</div>` : ''}
+            <div class="text-xs text-ink leading-relaxed">${escapeHtml(f.explanation)}</div>
+          </div>
+        `).join('');
+      } else {
+        rfBox.classList.add('hidden');
+      }
+
+      // Safe Signals
+      const sfBox = document.getElementById('safeSignalsBox');
+      const sfList = document.getElementById('safeSignalsList');
+      if (res.safe_signals && res.safe_signals.length) {
+        sfBox.classList.remove('hidden');
+        sfList.innerHTML = res.safe_signals.map(s => `
+          <li class="flex items-start gap-2.5 text-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+            <span class="leading-relaxed">${escapeHtml(s)}</span>
+          </li>
+        `).join('');
+      } else {
+        sfBox.classList.add('hidden');
+      }
+
+      // 5 Verification Questions
+      const qList = document.getElementById('questionsList');
+      qList.innerHTML = (res.questions || []).map((item, idx) => `
+        <div class="py-3 first:pt-0 last:pb-0">
+          <div class="text-xs font-bold text-ink mb-1">${idx + 1}. ${escapeHtml(item.q)}</div>
+          ${item.danger_hint ? `<div class="text-[11px] font-medium text-amber-700">${escapeHtml(item.danger_hint)}</div>` : ''}
+        </div>
+      `).join('');
+
+      // Grounding Web Sources
+      const srcBox = document.getElementById('sourcesBox');
+      const srcList = document.getElementById('sourcesList');
+      if (res.sources && res.sources.length) {
+        srcBox.classList.remove('hidden');
+        srcList.innerHTML = res.sources.map(s => `
+          <a href="${escapeAttr(s.uri)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-surface border border-borderSoft text-xs font-semibold text-emeraldBrand hover:border-emeraldBrand transition truncate max-w-full">
+            ${escapeHtml(s.title)} ↗
+          </a>
+        `).join('');
+      } else {
+        srcBox.classList.add('hidden');
+      }
+    }
+
+    function copyResult() {
+      if (!state.lastResult) return;
+      const r = state.lastResult;
+      const flags = r.red_flags.map(f => `- ${f.title ? f.title + ': ' : ''}${f.explanation}`).join('\n');
+      copyToClipboard(`TrueStep (${r.risk_score}%)\n${r.headline}\n${r.summary}\n\n${flags}`);
+      showToast(I18N[state.lang].toastCopied);
+    }
+
+    function reportFromResult() {
+      const sourceText = state.lastResult?.rawText || state.lastResult?.extracted_summary || '';
+      if (sourceText) {
+        document.getElementById('sosDetails').value = sourceText.slice(0, 260);
+        const match = sourceText.match(/(\+?\d[\d\s\-]{8,16}|@[a-zA-Z0-9_]{3,})/);
+        if (match) document.getElementById('sosContact').value = match[0].trim();
+      }
+      switchTab('sos');
+      goSosStep(1);
+    }
+
+    // ==================== TAB 2: BASE RENDER ====================
+    function setBaseFilter(filter) {
+      state.baseFilter = filter;
+      renderBase();
+    }
+
+    function renderBase() {
+      const q = (document.getElementById('baseSearchInput').value || '').toLowerCase().trim();
+      const lang = state.lang;
+      const t = I18N[lang];
+
+      document.querySelectorAll('.base-filter-btn').forEach(btn => {
+        const active = btn.dataset.baseFilter === state.baseFilter;
+        btn.className = `base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active ? 'bg-emeraldBrand text-white' : 'bg-surface text-muted border border-borderSoft'
+        }`;
+      });
+
+      const showOfficial = state.baseFilter === 'all' || state.baseFilter === 'official';
+      const showAlerts = state.baseFilter === 'all' || state.baseFilter === 'alerts';
+
+      document.getElementById('officialSection').classList.toggle('hidden', !showOfficial);
+      document.getElementById('alertsSection').classList.toggle('hidden', !showAlerts);
+
+      if (showOfficial) {
+        const filtered = REGISTRIES.filter(r =>
+          !q || r.country.toLowerCase().includes(q) || r.title[lang].toLowerCase().includes(q) || r.desc[lang].toLowerCase().includes(q)
+        );
+        document.getElementById('registriesGrid').innerHTML = filtered.map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener" class="${r.featured ? 'md:col-span-2 bg-mint/70 border-emeraldBrand/25' : 'bg-white border-borderSoft'} rounded-3xl p-5 border shadow-sm hover:border-emeraldBrand transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full bg-white text-emeraldBrand text-[11px] font-extrabold border border-borderSoft">${escapeHtml(r.country)}</span>
+                <span class="text-xs font-bold text-muted group-hover:text-emeraldBrand">${escapeHtml(r.tag)} ↗</span>
+              </div>
+              <h3 class="text-base font-extrabold text-ink mb-1.5">${escapeHtml(r.title[lang])}</h3>
+              <p class="text-xs text-muted leading-relaxed">${escapeHtml(r.desc[lang])}</p>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      if (showAlerts) {
+        const allAlerts = [...state.userReports, ...SAMPLE_ALERTS].filter(a => {
+          const det = typeof a.details === 'string' ? a.details : a.details[lang];
+          return !q || (a.contact || '').toLowerCase().includes(q) || (a.country || '').toLowerCase().includes(q) || det.toLowerCase().includes(q);
+        });
+
+        document.getElementById('alertsList').innerHTML = allAlerts.map(a => {
+          const det = typeof a.details === 'string' ? a.details : a.details[lang];
+          const issueText = t.issues[a.issue] || a.issue;
+          const badgeLabel = a.isSample ? t.badgeDemo : t.badgeUser;
+          return `
+            <div class="bg-white rounded-3xl p-4 border border-borderSoft shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold">${escapeHtml(issueText)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface text-muted text-[10px] font-bold border border-borderSoft">${escapeHtml(badgeLabel)}</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] font-bold text-muted">${escapeHtml(a.country)}</span>
+                  ${!a.isSample ? `<button onclick="deleteUserReport('${a.id}')" class="text-sm text-muted hover:text-red-600 font-bold leading-none">×</button>` : ''}
+                </div>
+              </div>
+              <div class="text-sm font-extrabold text-ink mb-1">${escapeHtml(a.contact || '—')}</div>
+              <p class="text-xs text-muted leading-relaxed">${escapeHtml(det)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function deleteUserReport(id) {
+      state.userReports = state.userReports.filter(r => r.id !== id);
+      localStorage.setItem('truestep_reports', JSON.stringify(state.userReports));
+      renderBase();
+      showToast(I18N[state.lang].toastDeleted);
+    }
+
+    // ==================== TAB 3: RIGHTS RENDER ====================
+    function renderRights() {
+      const lang = state.lang;
+      const keys = Object.keys(COUNTRY_GUIDES);
+
+      document.getElementById('countryPills').innerHTML = keys.map(k => {
+        const active = k === state.selectedCountry;
+        return `
+          <button onclick="selectCountry('${k}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+            active ? 'bg-emeraldBrand text-white shadow-sm' : 'bg-white text-ink border border-borderSoft hover:border-emeraldBrand'
+          }">${escapeHtml(COUNTRY_GUIDES[k].name[lang])}</button>
+        `;
+      }).join('');
+
+      const g = COUNTRY_GUIDES[state.selectedCountry];
+      const labels = lang === 'tj'
+        ? { visa: 'Виза ва иҷозат', fees: 'Хароҷоти воқеӣ', verify: 'Санҷиши корфармо', rules: 'Қоидаҳои тиллоӣ' }
+        : lang === 'en'
+        ? { visa: 'Required Visa / Permit', fees: 'Realistic Costs', verify: 'How to Verify Employer', rules: 'Golden Safety Rules' }
+        : { visa: 'Нужная виза / разрешение', fees: 'Реальные расходы', verify: 'Как проверить работодателя', rules: 'Главные правила защиты' };
+
+      document.getElementById('countryGuideGrid').innerHTML = `
+        <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+          <div class="text-xs font-extrabold text-emeraldBrand uppercase tracking-wider mb-1.5">${labels.visa}</div>
+          <p class="text-sm text-ink leading-relaxed">${escapeHtml(g.visa[lang])}</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+          <div class="text-xs font-extrabold text-amber-600 uppercase tracking-wider mb-1.5">${labels.fees}</div>
+          <p class="text-sm text-ink leading-relaxed">${escapeHtml(g.fees[lang])}</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+          <div class="text-xs font-extrabold text-emeraldBrand uppercase tracking-wider mb-1.5">${labels.verify}</div>
+          <p class="text-sm text-ink leading-relaxed">${escapeHtml(g.verify[lang])}</p>
+        </div>
+        <div class="bg-mint/70 rounded-3xl p-5 border border-emeraldBrand/20 shadow-sm">
+          <div class="text-xs font-extrabold text-ink uppercase tracking-wider mb-1.5">${labels.rules}</div>
+          <p class="text-sm text-ink leading-relaxed font-medium">${escapeHtml(g.rules[lang])}</p>
+        </div>
+      `;
+
+      document.getElementById('goldenRulesList').innerHTML = GOLDEN_RULES[lang].map((rule, i) => `
+        <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+          <div class="text-xs font-extrabold text-emeraldBrand mb-1">0${i + 1}</div>
+          <div class="text-xs font-semibold text-ink leading-snug">${escapeHtml(rule)}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectCountry(k) {
+      state.selectedCountry = k;
+      renderRights();
+    }
+
+    // ==================== TAB 4: SOS 3-STEP WIZARD ====================
+    function renderIssueChips() {
+      const issues = I18N[state.lang].issues;
+      document.getElementById('issueChips').innerHTML = Object.entries(issues).map(([key, label]) => {
+        const active = state.sosIssue === key;
+        return `
+          <button type="button" onclick="selectSosIssue('${key}')" class="p-3 rounded-2xl text-xs font-bold text-left border transition ${
+            active ? 'bg-mint border-emeraldBrand text-emeraldBrand' : 'bg-surface border-borderSoft text-ink hover:border-emeraldBrand/50'
+          }">${escapeHtml(label)}</button>
+        `;
+      }).join('');
+    }
+
+    function selectSosIssue(key) {
+      state.sosIssue = key;
+      renderIssueChips();
+    }
+
+    function goSosStep(step) {
+      state.sosStep = step;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`sosStep${n}`).classList.toggle('hidden', n !== step);
+        const dot = document.getElementById(`stepDot${n}`);
+        if (n < step) {
+          dot.className = 'w-8 h-8 rounded-full bg-emeraldBrand text-white flex items-center justify-center text-xs font-extrabold';
+          dot.textContent = '✓';
+        } else if (n === step) {
+          dot.className = 'w-8 h-8 rounded-full bg-emeraldBrand text-white flex items-center justify-center text-xs font-extrabold ring-4 ring-mint';
+          dot.textContent = n;
+        } else {
+          dot.className = 'w-8 h-8 rounded-full bg-surface border border-borderSoft text-muted flex items-center justify-center text-xs font-extrabold';
+          dot.textContent = n;
+        }
+      });
+      document.getElementById('stepLine1').className = `flex-1 h-0.5 mx-2 ${step > 1 ? 'bg-emeraldBrand' : 'bg-borderSoft'}`;
+      document.getElementById('stepLine2').className = `flex-1 h-0.5 mx-2 ${step > 2 ? 'bg-emeraldBrand' : 'bg-borderSoft'}`;
+
+      if (step === 3) {
+        document.getElementById('sosPreviewText').textContent = buildSosReportText();
+      }
+    }
+
+    function buildSosReportText() {
+      const issueLabel = I18N[state.lang].issues[state.sosIssue] || state.sosIssue;
+      const country = document.getElementById('sosCountry').value;
+      const contact = document.getElementById('sosContact').value.trim() || '—';
+      const details = document.getElementById('sosDetails').value.trim() || '—';
+      return `[TrueStep Report]\nType: ${issueLabel}\nCountry: ${country}\nContact: ${contact}\nDetails: ${details}`;
+    }
+
+    function copySosReportOnly() {
+      copyToClipboard(buildSosReportText());
+      showToast(I18N[state.lang].toastCopied);
+    }
+
+    function saveAndCopyReport() {
+      const report = {
+        id: 'rep-' + Date.now(),
+        isSample: false,
+        issue: state.sosIssue,
+        country: document.getElementById('sosCountry').value,
+        contact: document.getElementById('sosContact').value.trim() || 'Unknown contact',
+        details: document.getElementById('sosDetails').value.trim() || I18N[state.lang].issues[state.sosIssue]
+      };
+      state.userReports.unshift(report);
+      localStorage.setItem('truestep_reports', JSON.stringify(state.userReports));
+      copyToClipboard(buildSosReportText());
+      renderBase();
+      showToast(I18N[state.lang].toastSaved);
+    }
+
+    function shareReportWhatsApp() {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildSosReportText())}`, '_blank', 'noopener');
+    }
+
+    function shareReportEmail() {
+      window.location.href = `mailto:?subject=${encodeURIComponent('TrueStep Suspicious Job Report')}&body=${encodeURIComponent(buildSosReportText())}`;
+    }
+
+    // ==================== NAVIGATION, LANGUAGE & SETTINGS MODAL ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      ['check', 'base', 'rights', 'sos'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+
+      document.getElementById('mobileCompactHeader').classList.toggle('hidden', tab === 'check');
+
+      document.querySelectorAll('.nav-desk-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.className = `nav-desk-btn px-4 py-1.5 rounded-full text-sm font-bold transition-all ${
+          active ? 'bg-emeraldBrand text-white shadow-sm' : 'text-muted hover:text-ink'
+        }`;
+      });
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.mobNav === tab;
+        btn.className = `mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition ${
+          active ? 'text-emeraldBrand' : 'text-muted'
+        }`;
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCheckMode(mode) {
+      state.checkMode = mode;
+      const jobBtn = document.getElementById('modeJobBtn');
+      const conBtn = document.getElementById('modeContractBtn');
+      jobBtn.className = `py-2 rounded-xl text-sm font-bold transition ${mode === 'job' ? 'bg-white text-emeraldBrand shadow-sm' : 'text-muted'}`;
+      conBtn.className = `py-2 rounded-xl text-sm font-bold transition ${mode === 'contract' ? 'bg-white text-emeraldBrand shadow-sm' : 'text-muted'}`;
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      localStorage.setItem('truestep_lang', lang);
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      document.querySelectorAll('[data-nav]').forEach(el => { el.textContent = t.nav[el.dataset.nav]; });
+      document.querySelectorAll('[data-nav-label]').forEach(el => { el.textContent = t.nav[el.dataset.navLabel]; });
+
+      document.getElementById('modeJobBtn').textContent = t.modeJob;
+      document.getElementById('modeContractBtn').textContent = t.modeContract;
+
+      document.querySelector('[data-base-filter="all"]').textContent = t.filterAll;
+      document.querySelector('[data-base-filter="official"]').textContent = t.filterOfficial;
+      document.querySelector('[data-base-filter="alerts"]').textContent = t.filterAlerts;
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const active = b.dataset.langBtn === state.lang;
+        b.className = `lang-btn px-2.5 py-1 rounded-full transition ${active ? 'bg-emeraldBrand text-white' : 'text-muted hover:text-ink'}`;
+      });
+      document.querySelectorAll('.lang-hero-btn').forEach(b => {
+        const active = b.dataset.langBtn === state.lang;
+        b.className = `lang-hero-btn px-2 py-1 rounded-full transition ${active ? 'bg-white text-emeraldBrand' : 'text-white/85'}`;
+      });
+
+      renderImageThumbnails();
+      updateAiStatusIndicators();
+      renderBase();
+      renderRights();
+      renderIssueChips();
+      if (state.sosStep === 3) {
+        document.getElementById('sosPreviewText').textContent = buildSosReportText();
+      }
+    }
+
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = state.settings.apiKey;
+      document.getElementById('modelSelect').value = state.settings.model;
+      document.getElementById('groundingToggle').checked = state.settings.grounding;
+      document.getElementById('proxyUrlInput').value = state.settings.proxyUrl;
+      document.getElementById('testKeyResult').classList.add('hidden');
+      updateAiStatusIndicators();
+      document.getElementById('settingsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById('apiKeyInput');
+      const eye = document.getElementById('keyEyeText');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        eye.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        eye.textContent = 'Show';
+      }
+    }
+
+    function persistCurrentSettings() {
+      state.settings.apiKey = document.getElementById('apiKeyInput').value.trim();
+      state.settings.model = document.getElementById('modelSelect').value;
+      state.settings.grounding = document.getElementById('groundingToggle').checked;
+      state.settings.proxyUrl = document.getElementById('proxyUrlInput').value.trim();
+
+      localStorage.setItem('truestep_api_key', state.settings.apiKey);
+      localStorage.setItem('truestep_model', state.settings.model);
+      localStorage.setItem('truestep_grounding', String(state.settings.grounding));
+      localStorage.setItem('truestep_proxy_url', state.settings.proxyUrl);
+      updateAiStatusIndicators();
+    }
+
+    function saveSettings() {
+      persistCurrentSettings();
+      closeSettings();
+      showToast(I18N[state.lang].toastKeySaved);
+    }
+
+    function clearApiKey() {
+      document.getElementById('apiKeyInput').value = '';
+      state.settings.apiKey = '';
+      localStorage.removeItem('truestep_api_key');
+      document.getElementById('testKeyResult').classList.add('hidden');
+      updateAiStatusIndicators();
+      showToast(I18N[state.lang].toastKeyCleared);
+    }
+
+    async function testApiKey() {
+      // Auto-save settings immediately so the user never forgets to save after testing
+      persistCurrentSettings();
+
+      const key = state.settings.apiKey;
+      const selectedModel = state.settings.model;
+      const resultEl = document.getElementById('testKeyResult');
+      const btn = document.getElementById('testKeyBtn');
+      const t = I18N[state.lang];
+
+      if (!key) {
+        resultEl.className = 'px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        resultEl.textContent = state.lang === 'en' ? 'Enter an API key first.' : state.lang === 'tj' ? 'Аввал калиди API-ро ворид кунед.' : 'Сначала введите API-ключ.';
+        resultEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t.testingKeyBtn;
+      resultEl.classList.add('hidden');
+
+      const modelsToTry = getModelCascade(selectedModel);
+      let workingModel = null;
+      let elapsedMs = 0;
+      let lastError = '';
+
+      for (const model of modelsToTry) {
+        const started = performance.now();
+        try {
+          const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with OK' }] }] })
+          }, CONFIG.API_TIMEOUT_MS);
+          if (res.ok) {
+            workingModel = model;
+            elapsedMs = Math.round(performance.now() - started);
+            break;
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            lastError = `${model}: ${errData?.error?.message || 'HTTP ' + res.status}`;
+          }
+        } catch (err) {
+          lastError = err.name === 'AbortError' ? `${model}: Timeout` : (err.message || 'Network error');
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = t.testKeyBtn;
+      resultEl.classList.remove('hidden');
+
+      if (workingModel) {
+        const label = CONFIG.MODEL_LABELS[workingModel] || workingModel;
+        resultEl.className = 'px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-mint text-emeraldBrand border border-emeraldBrand/30';
+        resultEl.textContent = `✓ ${label} (${elapsedMs} ms) — ${t.toastKeySaved}`;
+        showToast(t.toastKeySaved);
+      } else {
+        resultEl.className = 'px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-red-50 text-red-700 border border-red-200';
+        resultEl.textContent = `✕ ${lastError || 'Invalid key or quota exceeded'}`;
+      }
+    }
+
+    function updateAiStatusIndicators() {
+      const hasAi = Boolean(state.settings.apiKey || state.settings.proxyUrl);
+      const t = I18N[state.lang];
+      const dotColor = hasAi ? 'bg-emerald-400' : 'bg-amber-400';
+
+      document.querySelectorAll('.aiStatusDot').forEach(dot => {
+        dot.className = `aiStatusDot absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${dotColor}`;
+      });
+
+      const deskChip = document.getElementById('aiStatusChipDesk');
+      if (deskChip) {
+        deskChip.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${hasAi ? t.statusAiReady : t.statusLocal}</span>`;
+      }
+
+      const modalPill = document.getElementById('modalStatusPill');
+      if (modalPill) {
+        modalPill.className = `mb-4 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-2 ${
+          hasAi ? 'bg-mint text-emeraldBrand' : 'bg-amber-50 text-amber-800'
+        }`;
+        modalPill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${hasAi ? t.statusAiReady : t.statusLocal}</span>`;
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('settingsModal').classList.contains('hidden')) {
+        closeSettings();
+      }
+    });
+
+    // ==================== UTILITIES ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/javascript:/gi, '');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      setCheckMode('job');
+      switchTab('check');
+      goSosStep(1);
+      setupDragAndDrop();
+      applyTranslations();
+    });
+  </script>
+</body>
+</html>
