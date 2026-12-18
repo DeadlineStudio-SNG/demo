@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TrueStep — Safe Migration & Job Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            surface: '#F4F8F6',
+            mint: '#ECFDF5',
+            mintSoft: '#E6F4EE',
+            emeraldBrand: '#0B7A5C',
+            emeraldHover: '#09634A',
+            forest: '#0F231C',
+            slateGreen: '#526860',
+            borderSoft: '#DCE7E2',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --surface: #F4F8F6;
+      --card: #FFFFFF;
+      --emerald: #0B7A5C;
+      --emerald-dark: #075942;
+      --forest: #0F231C;
+      --muted: #526860;
+      --border: #DCE7E2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--forest);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Gradient & Subtle Geometric Pattern */
+    .hero-emerald {
+      background: linear-gradient(145deg, #064E3B 0%, #0B7A5C 55%, #119874 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-emerald::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.25) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    /* Tactile 3D Press Button */
+    .btn-3d {
+      background: linear-gradient(180deg, #109470 0%, #0B7A5C 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+        0 4px 0 #07543F,
+        0 10px 20px -6px rgba(11, 122, 92, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 1px 0 #07543F,
+        0 4px 10px -4px rgba(11, 122, 92, 0.35);
+    }
+    .btn-3d:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Secondary clean stacked buttons */
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--forest);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 35, 28, 0.04);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-secondary:hover {
+      background: #F9FCFA;
+      border-color: #B9D1C7;
+    }
+    .btn-secondary:active {
+      transform: scale(0.99);
+    }
+
+    /* Floating iOS Glassmorphism Bottom Dock */
+    .ios-dock {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 10px 32px rgba(15, 35, 28, 0.12), 0 2px 6px rgba(15, 35, 28, 0.05);
+    }
+
+    /* Desktop Sticky Glass Navbar */
+    .desktop-nav {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220, 231, 226, 0.85);
+    }
+
+    /* Collision-Free Toast */
+    .toast-container {
+      position: fixed;
+      left: 50%;
+      bottom: 94px;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-container.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (min-width: 900px) {
+      .toast-container {
+        bottom: 28px;
+      }
+    }
+
+    /* Circular Risk Gauge Animation */
+    .gauge-ring {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+
+    /* Hide scrollbar for horizontal chip rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth Tab Fade */
+    .tab-pane {
+      animation: fadeSlide 0.22s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 md:pb-12">
+
+  <!-- ==================== DESKTOP STICKY NAVBAR (>= 900px) ==================== -->
+  <header class="desktop-nav hidden min-[900px]:block sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <button onclick="switchTab('check')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-emeraldBrand text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-forest block leading-none">TrueStep</span>
+          <span class="text-[11px] font-medium text-slateGreen" data-i18n="brandSub">Safe Migration</span>
+        </div>
+      </button>
+
+      <!-- 4 Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-surface p-1 rounded-full border border-borderSoft">
+        <button onclick="switchTab('check')" data-nav="check" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all"></button>
+        <button onclick="switchTab('base')" data-nav="base" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all"></button>
+        <button onclick="switchTab('rights')" data-nav="rights" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all"></button>
+        <button onclick="switchTab('sos')" data-nav="sos" class="nav-desk-btn px-4 py-1.5 rounded-full text-sm font-semibold transition-all"></button>
+      </nav>
+
+      <!-- Right Controls: Language + Settings -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center bg-surface p-1 rounded-full border border-borderSoft text-xs font-bold">
+          <button onclick="setLang('tj')" data-lang-btn="tj" class="lang-btn px-2.5 py-1 rounded-full transition">TJ</button>
+          <button onclick="setLang('ru')" data-lang-btn="ru" class="lang-btn px-2.5 py-1 rounded-full transition">RU</button>
+          <button onclick="setLang('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full transition">EN</button>
+        </div>
+        <button onclick="openSettings()" class="relative w-10 h-10 rounded-full bg-white border border-borderSoft flex items-center justify-center text-forest hover:border-emeraldBrand transition" aria-label="Settings">
+          <span id="deskAiDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE COMPACT HEADER (for non-Check tabs) ==================== -->
+  <header id="mobileCompactHeader" class="min-[900px]:hidden hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-borderSoft px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-emeraldBrand text-white flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <span class="font-extrabold text-base text-forest">TrueStep</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="flex items-center bg-surface p-0.5 rounded-full border border-borderSoft text-[11px] font-bold">
+        <button onclick="setLang('tj')" data-lang-btn="tj" class="lang-btn px-2 py-1 rounded-full transition">TJ</button>
+        <button onclick="setLang('ru')" data-lang-btn="ru" class="lang-btn px-2 py-1 rounded-full transition">RU</button>
+        <button onclick="setLang('en')" data-lang-btn="en" class="lang-btn px-2 py-1 rounded-full transition">EN</button>
+      </div>
+      <button onclick="openSettings()" class="relative w-9 h-9 rounded-full bg-surface border border-borderSoft flex items-center justify-center text-forest" aria-label="Settings">
+        <span class="mobAiDot absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400"></span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="w-full">
+
+    <!-- ==================== TAB 1: CHECK ==================== -->
+    <section id="tab-check" class="tab-pane">
+      <!-- Mobile Hero Header (Wayfare-inspired) -->
+      <div class="hero-emerald min-[900px]:hidden px-5 pt-4 pb-12 text-white">
+        <!-- Decorative SVG shield path -->
+        <svg class="absolute -right-6 bottom-2 w-40 h-40 text-white/10 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5l-6 6z"/>
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-between mb-6">
+          <div class="flex items-center bg-white/15 backdrop-blur-md p-0.5 rounded-full border border-white/20 text-[11px] font-bold">
+            <button onclick="setLang('tj')" data-lang-btn="tj" class="lang-hero-btn px-2 py-1 rounded-full transition">TJ</button>
+            <button onclick="setLang('ru')" data-lang-btn="ru" class="lang-hero-btn px-2 py-1 rounded-full transition">RU</button>
+            <button onclick="setLang('en')" data-lang-btn="en" class="lang-hero-btn px-2 py-1 rounded-full transition">EN</button>
+          </div>
+          <span class="font-extrabold text-base tracking-tight">TrueStep</span>
+          <button onclick="openSettings()" class="relative w-9 h-9 rounded-full bg-white/15 border border-white/20 flex items-center justify-center text-white" aria-label="Settings">
+            <span class="mobAiDot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-300"></span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative z-10 max-w-xs">
+          <h1 class="text-[28px] leading-[1.15] font-extrabold tracking-tight mb-2" data-i18n="heroTitle"></h1>
+          <p class="text-sm text-emerald-100/90 leading-snug" data-i18n="heroSubtitle"></p>
+        </div>
+      </div>
+
+      <!-- Main Check Container -->
+      <div class="max-w-6xl mx-auto px-4 min-[900px]:px-6 -mt-6 min-[900px]:mt-8 relative z-20">
+        <!-- Desktop Hero Intro Bar -->
+        <div class="hidden min-[900px]:flex items-end justify-between mb-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint text-emeraldBrand text-xs font-bold mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>
+              <span data-i18n="desktopBadge"></span>
+            </span>
+            <h1 class="text-3xl font-extrabold tracking-tight text-forest" data-i18n="heroTitle"></h1>
+            <p class="text-slateGreen mt-1 text-sm" data-i18n="heroSubtitle"></p>
+          </div>
+          <div id="aiStatusChipDesk" class="px-3.5 py-1.5 rounded-full bg-white border border-borderSoft text-xs font-semibold text-slateGreen flex items-center gap-2 cursor-pointer hover:border-emeraldBrand" onclick="openSettings()">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span data-i18n="statusLocal"></span>
+          </div>
+        </div>
+
+        <!-- 2-Column Responsive Grid -->
+        <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
+
+          <!-- LEFT COLUMN: Input Card + Demo Presets -->
+          <div class="min-[900px]:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-borderSoft">
+              <!-- Mode Toggle Pill -->
+              <div class="grid grid-cols-2 gap-1 bg-surface p-1 rounded-2xl border border-borderSoft mb-4">
+                <button id="modeJobBtn" onclick="setCheckMode('job')" class="py-2 rounded-xl text-sm font-bold transition"></button>
+                <button id="modeContractBtn" onclick="setCheckMode('contract')" class="py-2 rounded-xl text-sm font-bold transition"></button>
+              </div>
+
+              <!-- Image Preview (Hidden until uploaded, clean object-cover) -->
+              <div id="imagePreviewWrap" class="hidden mb-4 relative rounded-2xl overflow-hidden border border-borderSoft bg-surface">
+                <img id="imagePreview" src="" alt="Preview" class="w-full h-44 object-cover block" />
+                <button onclick="clearImage()" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-forest/80 text-white flex items-center justify-center hover:bg-forest transition" aria-label="Remove">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              <!-- Upload Button (Clean full-width white button with left icon) -->
+              <input id="fileInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+              <button onclick="document.getElementById('fileInput').click()" class="btn-secondary w-full py-3 px-4 rounded-2xl flex items-center gap-3 mb-3 text-left">
+                <div class="w-9 h-9 rounded-xl bg-mint text-emeraldBrand flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+                  </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-bold text-forest truncate" data-i18n="uploadBtnTitle"></div>
+                  <div class="text-xs text-slateGreen truncate" data-i18n="uploadBtnSub"></div>
+                </div>
+              </button>
+
+              <!-- Textarea -->
+              <div class="mb-4">
+                <textarea id="checkTextInput" rows="4" class="w-full rounded-2xl bg-surface border border-borderSoft p-3.5 text-sm text-forest placeholder:text-slateGreen/70 focus:outline-none focus:border-emeraldBrand focus:bg-white transition resize-none" data-i18n-placeholder="inputPlaceholder"></textarea>
+              </div>
+
+              <!-- Tactile 3D Primary CTA -->
+              <button id="analyzeBtn" onclick="runAnalysis()" class="btn-3d w-full py-3.5 px-5 rounded-full font-bold text-base flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <span id="analyzeBtnText" data-i18n="checkBtn"></span>
+              </button>
+            </div>
+
+            <!-- Quick Demo Presets -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-borderSoft">
+              <div class="flex items-center justify-between mb-2.5 px-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-slateGreen" data-i18n="demoTitle"></span>
+                <span class="text-[11px] font-semibold text-emeraldBrand" data-i18n="demoTap"></span>
+              </div>
+              <div class="space-y-2">
+                <button onclick="runDemo('scam')" class="btn-secondary w-full py-2.5 px-3.5 rounded-2xl flex items-center gap-3 text-left">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-600 shrink-0"></span>
+                  <span class="text-xs font-semibold text-forest flex-1" data-i18n="demoScam"></span>
+                  <svg class="w-4 h-4 text-slateGreen shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button onclick="runDemo('caution')" class="btn-secondary w-full py-2.5 px-3.5 rounded-2xl flex items-center gap-3 text-left">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                  <span class="text-xs font-semibold text-forest flex-1" data-i18n="demoCaution"></span>
+                  <svg class="w-4 h-4 text-slateGreen shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button onclick="runDemo('safe')" class="btn-secondary w-full py-2.5 px-3.5 rounded-2xl flex items-center gap-3 text-left">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                  <span class="text-xs font-semibold text-forest flex-1" data-i18n="demoSafe"></span>
+                  <svg class="w-4 h-4 text-slateGreen shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Analysis Result Dashboard -->
+          <div id="resultColumn" class="min-[900px]:col-span-7">
+            <!-- Empty Onboarding State -->
+            <div id="resultEmpty" class="bg-white rounded-3xl p-6 min-[900px]:p-8 border border-borderSoft shadow-sm">
+              <div class="w-12 h-12 rounded-2xl bg-mint text-emeraldBrand flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <h2 class="text-lg font-extrabold text-forest mb-1.5" data-i18n="emptyTitle"></h2>
+              <p class="text-sm text-slateGreen mb-5 leading-relaxed" data-i18n="emptyDesc"></p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+                  <div class="text-xs font-extrabold text-emeraldBrand mb-1">01</div>
+                  <div class="text-xs font-bold text-forest" data-i18n="emptyStep1"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+                  <div class="text-xs font-extrabold text-emeraldBrand mb-1">02</div>
+                  <div class="text-xs font-bold text-forest" data-i18n="emptyStep2"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+                  <div class="text-xs font-extrabold text-emeraldBrand mb-1">03</div>
+                  <div class="text-xs font-bold text-forest" data-i18n="emptyStep3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loading Skeleton -->
+            <div id="resultLoading" class="hidden bg-white rounded-3xl p-8 border border-borderSoft shadow-sm text-center">
+              <div class="w-14 h-14 mx-auto mb-4 rounded-full border-4 border-mintSoft border-t-emeraldBrand animate-spin"></div>
+              <h3 class="text-base font-bold text-forest mb-1" data-i18n="loadingTitle"></h3>
+              <p class="text-xs text-slateGreen" data-i18n="loadingSub"></p>
+            </div>
+
+            <!-- Live Analysis Result Card -->
+            <div id="resultContent" class="hidden space-y-4">
+              <!-- Traffic Light Score Header -->
+              <div class="bg-white rounded-3xl p-5 min-[900px]:p-6 border border-borderSoft shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                  <!-- Circular Gauge -->
+                  <div class="relative w-28 h-28 shrink-0 mx-auto sm:mx-0">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#E6F4EE" stroke-width="10"/>
+                      <circle id="gaugeCircle" class="gauge-ring" cx="50" cy="50" r="42" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span id="gaugeScore" class="text-2xl font-extrabold text-forest leading-none">0%</span>
+                      <span class="text-[10px] font-bold uppercase text-slateGreen mt-0.5" data-i18n="riskLabel"></span>
+                    </div>
+                  </div>
+
+                  <!-- Risk Summary -->
+                  <div class="flex-1 text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                      <span id="riskLevelPill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+                      <span id="resultEngineBadge" class="px-2.5 py-1 rounded-full bg-surface border border-borderSoft text-[11px] font-semibold text-slateGreen"></span>
+                    </div>
+                    <p id="resultSummary" class="text-sm text-forest leading-relaxed font-medium"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Red Flags & Safe Signals -->
+              <div id="redFlagsBox" class="hidden bg-white rounded-3xl p-5 border border-red-200/80 shadow-sm">
+                <h3 class="text-sm font-extrabold text-red-700 flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span data-i18n="redFlagsTitle"></span>
+                </h3>
+                <ul id="redFlagsList" class="space-y-2.5 text-sm text-forest"></ul>
+              </div>
+
+              <div id="safeSignalsBox" class="hidden bg-white rounded-3xl p-5 border border-emerald-200/80 shadow-sm">
+                <h3 class="text-sm font-extrabold text-emeraldBrand flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <span data-i18n="safeSignalsTitle"></span>
+                </h3>
+                <ul id="safeSignalsList" class="space-y-2 text-sm text-forest"></ul>
+              </div>
+
+              <!-- 5 Questions for Recruiter -->
+              <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+                <h3 class="text-sm font-extrabold text-forest flex items-center gap-2 mb-3">
+                  <svg class="w-4 h-4 text-emeraldBrand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <span data-i18n="questionsTitle"></span>
+                </h3>
+                <div id="questionsList" class="divide-y divide-borderSoft/70"></div>
+              </div>
+
+              <!-- Web Grounding Sources (if returned by Gemini) -->
+              <div id="sourcesBox" class="hidden bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slateGreen mb-2.5" data-i18n="sourcesTitle"></h3>
+                <div id="sourcesList" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Result Action Bar -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="reportFromResult()" class="w-full py-3 px-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 font-bold text-sm flex items-center justify-center gap-2 hover:bg-red-100 transition">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                  <span data-i18n="reportAdBtn"></span>
+                </button>
+                <button onclick="copyResult()" class="btn-secondary w-full py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4 text-emeraldBrand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-i18n="copyResultBtn"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BASE (REGISTRIES & ALERTS) ==================== -->
+    <section id="tab-base" class="tab-pane hidden max-w-6xl mx-auto px-4 min-[900px]:px-6 pt-5 min-[900px]:pt-8">
+      <div class="mb-5">
+        <h1 class="text-2xl min-[900px]:text-3xl font-extrabold text-forest tracking-tight" data-i18n="baseTitle"></h1>
+        <p class="text-sm text-slateGreen mt-1" data-i18n="baseSubtitle"></p>
+      </div>
+
+      <!-- Search + Filter Pills -->
+      <div class="bg-white rounded-3xl p-4 border border-borderSoft shadow-sm mb-6 space-y-3">
+        <div class="relative">
+          <svg class="w-5 h-5 text-slateGreen absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="baseSearchInput" type="text" oninput="renderBase()" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-surface border border-borderSoft text-sm text-forest placeholder:text-slateGreen/70 focus:outline-none focus:border-emeraldBrand focus:bg-white transition" data-i18n-placeholder="baseSearchPlaceholder" />
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="setBaseFilter('all')" data-base-filter="all" class="base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition"></button>
+          <button onclick="setBaseFilter('official')" data-base-filter="official" class="base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition"></button>
+          <button onclick="setBaseFilter('alerts')" data-base-filter="alerts" class="base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition"></button>
+        </div>
+      </div>
+
+      <!-- Official Registries Bento Grid -->
+      <div id="officialSection" class="mb-8">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slateGreen mb-3 px-1" data-i18n="officialRegistriesTitle"></h2>
+        <div id="registriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Community Watchlist -->
+      <div id="alertsSection">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slateGreen" data-i18n="communityAlertsTitle"></h2>
+          <button onclick="switchTab('sos')" class="text-xs font-bold text-emeraldBrand hover:underline" data-i18n="addAlertLink"></button>
+        </div>
+        <div id="alertsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RIGHTS (COUNTRY GUIDES) ==================== -->
+    <section id="tab-rights" class="tab-pane hidden max-w-6xl mx-auto px-4 min-[900px]:px-6 pt-5 min-[900px]:pt-8">
+      <div class="mb-5">
+        <h1 class="text-2xl min-[900px]:text-3xl font-extrabold text-forest tracking-tight" data-i18n="rightsTitle"></h1>
+        <p class="text-sm text-slateGreen mt-1" data-i18n="rightsSubtitle"></p>
+      </div>
+
+      <!-- Country Filter Pills -->
+      <div id="countryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5"></div>
+
+      <!-- Country Bento Cards -->
+      <div id="countryGuideGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+
+      <!-- 5 Golden Rules Bento -->
+      <div class="bg-white rounded-3xl p-5 min-[900px]:p-6 border border-borderSoft shadow-sm">
+        <h2 class="text-base font-extrabold text-forest mb-4 flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-mint text-emeraldBrand flex items-center justify-center text-xs font-extrabold">5</span>
+          <span data-i18n="goldenRulesTitle"></span>
+        </h2>
+        <div id="goldenRulesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SOS (3-STEP WIZARD + HELP) ==================== -->
+    <section id="tab-sos" class="tab-pane hidden max-w-6xl mx-auto px-4 min-[900px]:px-6 pt-5 min-[900px]:pt-8">
+      <div class="mb-5">
+        <h1 class="text-2xl min-[900px]:text-3xl font-extrabold text-forest tracking-tight" data-i18n="sosTitle"></h1>
+        <p class="text-sm text-slateGreen mt-1" data-i18n="sosSubtitle"></p>
+      </div>
+
+      <div class="grid grid-cols-1 min-[900px]:grid-cols-12 gap-6 items-start">
+        <!-- Group 1: 3-Step Scam Report Wizard -->
+        <div class="min-[900px]:col-span-7 bg-white rounded-3xl p-5 min-[900px]:p-6 border border-borderSoft shadow-sm">
+          <!-- Stepper -->
+          <div class="flex items-center justify-between max-w-xs mx-auto mb-6">
+            <div class="flex items-center gap-2">
+              <div id="stepDot1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition">1</div>
+            </div>
+            <div id="stepLine1" class="flex-1 h-0.5 mx-2 bg-borderSoft transition"></div>
+            <div class="flex items-center gap-2">
+              <div id="stepDot2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition">2</div>
+            </div>
+            <div id="stepLine2" class="flex-1 h-0.5 mx-2 bg-borderSoft transition"></div>
+            <div class="flex items-center gap-2">
+              <div id="stepDot3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition">3</div>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <div id="sosStep1" class="space-y-4">
+            <h2 class="text-base font-extrabold text-forest" data-i18n="sosStep1Title"></h2>
+            <div id="issueChips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div>
+              <label class="block text-xs font-bold text-slateGreen mb-1.5" data-i18n="sosCountryLabel"></label>
+              <select id="sosCountry" class="w-full rounded-2xl bg-surface border border-borderSoft px-3.5 py-3 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand">
+                <option value="UK">Великобритания / UK</option>
+                <option value="RU">Россия / Russia</option>
+                <option value="KR">Южная Корея / South Korea</option>
+                <option value="EU">Польша / ЕС (EU)</option>
+                <option value="KZ">Казахстан / Kazakhstan</option>
+                <option value="UAE">ОАЭ / UAE</option>
+                <option value="Other">Другая страна / Other</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+              <button onclick="goSosStep(2)" class="btn-secondary flex-1 py-3 rounded-full text-sm font-bold" data-i18n="skipBtn"></button>
+              <button onclick="goSosStep(2)" class="btn-3d flex-1 py-3 rounded-full text-sm font-bold" data-i18n="nextBtn"></button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div id="sosStep2" class="hidden space-y-4">
+            <h2 class="text-base font-extrabold text-forest" data-i18n="sosStep2Title"></h2>
+            <div>
+              <label class="block text-xs font-bold text-slateGreen mb-1.5" data-i18n="sosContactLabel"></label>
+              <input id="sosContact" type="text" class="w-full rounded-2xl bg-surface border border-borderSoft px-3.5 py-3 text-sm text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white" data-i18n-placeholder="sosContactPlaceholder" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slateGreen mb-1.5" data-i18n="sosDetailsLabel"></label>
+              <textarea id="sosDetails" rows="3" class="w-full rounded-2xl bg-surface border border-borderSoft p-3.5 text-sm text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white resize-none" data-i18n-placeholder="sosDetailsPlaceholder"></textarea>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+              <button onclick="goSosStep(1)" class="btn-secondary flex-1 py-3 rounded-full text-sm font-bold" data-i18n="backBtn"></button>
+              <button onclick="goSosStep(3)" class="btn-3d flex-1 py-3 rounded-full text-sm font-bold" data-i18n="nextBtn"></button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div id="sosStep3" class="hidden space-y-4">
+            <h2 class="text-base font-extrabold text-forest" data-i18n="sosStep3Title"></h2>
+            <div class="rounded-2xl bg-surface border border-borderSoft p-4">
+              <pre id="sosPreviewText" class="text-xs text-forest whitespace-pre-wrap font-sans leading-relaxed"></pre>
+            </div>
+            <div class="space-y-2.5">
+              <button onclick="saveAndCopyReport()" class="btn-3d w-full py-3.5 px-5 rounded-full text-sm font-bold" data-i18n="sosSaveCopyBtn"></button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="shareReportWhatsApp()" class="btn-secondary py-2.5 px-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2">
+                  <span>WhatsApp</span>
+                </button>
+                <button onclick="shareReportEmail()" class="btn-secondary py-2.5 px-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-2">
+                  <span>Email</span>
+                </button>
+              </div>
+            </div>
+            <button onclick="goSosStep(2)" class="w-full text-center text-xs font-bold text-slateGreen hover:text-forest pt-1" data-i18n="backBtn"></button>
+            <p class="text-[11px] text-center text-slateGreen pt-1" data-i18n="sosPrivacyNote"></p>
+          </div>
+        </div>
+
+        <!-- Group 2: Trusted Help & Official Portals -->
+        <div class="min-[900px]:col-span-5 space-y-4">
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm space-y-4">
+            <h2 class="text-base font-extrabold text-forest" data-i18n="trustedHelpTitle"></h2>
+
+            <div class="divide-y divide-borderSoft">
+              <!-- IOM Tajikistan -->
+              <div class="pb-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-forest">IOM Tajikistan (МОМ)</span>
+                  <span class="px-2 py-0.5 rounded-full bg-mint text-emeraldBrand text-[10px] font-bold">UN Migration</span>
+                </div>
+                <p class="text-xs text-slateGreen mb-2" data-i18n="helpIomDesc"></p>
+                <a href="https://tajikistan.iom.int" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-emeraldBrand hover:underline">
+                  <span>tajikistan.iom.int</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+
+              <!-- Migration Service -->
+              <div class="py-3.5">
+                <div class="font-bold text-sm text-forest mb-1" data-i18n="helpMinTitle"></div>
+                <p class="text-xs text-slateGreen mb-2" data-i18n="helpMinDesc"></p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://mehnat.tj" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-emeraldBrand hover:underline">mehnat.tj ↗</a>
+                  <a href="https://migration.tj" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-emeraldBrand hover:underline">migration.tj ↗</a>
+                </div>
+              </div>
+
+              <!-- Emergency Abroad -->
+              <div class="pt-3.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-sm text-red-700" data-i18n="helpEmergTitle"></span>
+                  <span class="px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-extrabold">112 / 999</span>
+                </div>
+                <p class="text-xs text-slateGreen leading-relaxed" data-i18n="helpEmergDesc"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING iOS GLASSMORPHISM DOCK (< 900px) ==================== -->
+  <nav class="min-[900px]:hidden fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto">
+    <div class="ios-dock rounded-full px-2 py-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('check')" data-mob-nav="check" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="check"></span>
+      </button>
+
+      <button onclick="switchTab('base')" data-mob-nav="base" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="base"></span>
+      </button>
+
+      <button onclick="switchTab('rights')" data-mob-nav="rights" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="rights"></span>
+      </button>
+
+      <button onclick="switchTab('sos')" data-mob-nav="sos" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span class="text-[11px] font-bold leading-none" data-nav-label="sos"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-70 bg-forest/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-xl border border-borderSoft max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-forest" data-i18n="settingsTitle"></h3>
+        <button onclick="closeSettings()" class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-slateGreen hover:text-forest">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Status Pill -->
+      <div id="modalStatusPill" class="mb-4 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-2"></div>
+
+      <div class="space-y-4">
+        <!-- Gemini API Key -->
+        <div>
+          <label class="block text-xs font-bold text-slateGreen mb-1.5" data-i18n="apiKeyLabel"></label>
+          <div class="relative">
+            <input id="apiKeyInput" type="password" class="w-full rounded-2xl bg-surface border border-borderSoft pl-3.5 pr-11 py-2.5 text-sm text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white" placeholder="AIzaSy..." />
+            <button type="button" onclick="toggleKeyVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slateGreen hover:text-forest">
+              <span id="keyEyeText">Show</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slateGreen mt-1" data-i18n="apiKeyHint"></p>
+        </div>
+
+        <!-- Model Selector -->
+        <div>
+          <label class="block text-xs font-bold text-slateGreen mb-1.5" data-i18n="modelLabel"></label>
+          <select id="modelSelect" class="w-full rounded-2xl bg-surface border border-borderSoft px-3.5 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand">
+            <option value="auto">Auto (Best Available Cascade)</option>
+            <option value="gemini-4-neon">gemini-4-neon</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+
+        <!-- Grounding Toggle -->
+        <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-surface border border-borderSoft cursor-pointer">
+          <div>
+            <div class="text-xs font-bold text-forest" data-i18n="groundingLabel"></div>
+            <div class="text-[11px] text-slateGreen" data-i18n="groundingSub"></div>
+          </div>
+          <input id="groundingToggle" type="checkbox" class="w-5 h-5 accent-emeraldBrand rounded" checked />
+        </label>
+
+        <!-- Advanced: Backend Proxy URL -->
+        <details class="rounded-2xl bg-surface border border-borderSoft p-3">
+          <summary class="text-xs font-bold text-slateGreen cursor-pointer select-none" data-i18n="advancedProxyTitle"></summary>
+          <div class="mt-2.5">
+            <input id="proxyUrlInput" type="url" class="w-full rounded-xl bg-white border border-borderSoft px-3 py-2 text-xs text-forest focus:outline-none focus:border-emeraldBrand" placeholder="https://script.google.com/macros/s/.../exec" />
+            <p class="text-[11px] text-slateGreen mt-1" data-i18n="advancedProxyHint"></p>
+          </div>
+        </details>
+
+        <button onclick="saveSettings()" class="btn-3d w-full py-3 rounded-full text-sm font-bold" data-i18n="saveBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COLLISION-FREE TOAST ==================== -->
+  <div id="toast" class="toast-container">
+    <div class="px-4 py-2.5 rounded-full bg-forest text-white text-xs font-bold shadow-lg flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PRODUCTION CONFIGURATION
+     * After the hackathon, deploy a free Google Apps Script proxy that holds
+     * your Gemini API key & connects to Google Sheets, then paste its URL into
+     * BACKEND_URL below for public keyless access.
+     * =========================================================================
+     */
+    const CONFIG = {
+      BACKEND_URL: "",
+      DEFAULT_MODEL: "auto",
+      MODEL_CASCADE: [
+        "gemini-4-neon",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-2.5-flash",
+        "gemini-2.0-flash"
+      ]
+    };
+
+    // ==================== STATE ====================
+    const state = {
+      lang: localStorage.getItem('truestep_lang') || 'ru',
+      tab: 'check',
+      checkMode: 'job', // 'job' | 'contract'
+      imageBase64: null,
+      imageMime: null,
+      lastResult: null,
+      baseFilter: 'all',
+      selectedCountry: 'UK',
+      sosStep: 1,
+      sosIssue: 'prepayment',
+      settings: {
+        apiKey: localStorage.getItem('truestep_api_key') || '',
+        model: localStorage.getItem('truestep_model') || CONFIG.DEFAULT_MODEL,
+        grounding: localStorage.getItem('truestep_grounding') !== 'false',
+        proxyUrl: localStorage.getItem('truestep_proxy_url') || CONFIG.BACKEND_URL
+      },
+      userReports: JSON.parse(localStorage.getItem('truestep_reports') || '[]')
+    };
+
+    // ==================== TRILINGUAL DICTIONARY (RU / TJ / EN) ====================
+    const I18N = {
+      ru: {
+        brandSub: 'Безопасная миграция',
+        nav: { check: 'Проверка', base: 'База', rights: 'Права', sos: 'SOS' },
+        desktopBadge: 'ИИ-защита трудовых мигрантов',
+        heroTitle: 'Проверь работу до первого шага',
+        heroSubtitle: 'Загрузи скриншот вакансии или фото договора — выявим риски и обман за секунды.',
+        modeJob: 'Вакансия',
+        modeContract: 'Договор',
+        uploadBtnTitle: 'Загрузить скриншот или фото',
+        uploadBtnSub: 'Telegram, Instagram, WhatsApp или контракт',
+        inputPlaceholder: 'Вставьте текст объявления, ссылку, номер телефона или условия договора...',
+        checkBtn: 'Проверить сейчас',
+        checkingBtn: 'Анализируем...',
+        demoTitle: 'Быстрые демо-примеры',
+        demoTap: 'В 1 клик',
+        demoScam: 'Склад в Британии (£3200, предоплата $450)',
+        demoCaution: 'Договор на стройку (вычеты и нет ИНН)',
+        demoSafe: 'Сезонная работа UK (официальный оператор)',
+        emptyTitle: 'Результат появится здесь',
+        emptyDesc: 'Вставьте текст объявления или загрузите скриншот слева. TrueStep проверит признаки мошенничества, условия договора и подскажет, что спросить у посредника.',
+        emptyStep1: 'Светофор риска 0–100%',
+        emptyStep2: 'Красные флаги простым языком',
+        emptyStep3: '5 проверочных вопросов',
+        loadingTitle: 'Проверяем объявление...',
+        loadingSub: 'Ищем признаки обмана и сверяем правила',
+        riskLabel: 'риск',
+        riskLow: 'Низкий риск',
+        riskMed: 'Требует проверки',
+        riskHigh: 'Высокий риск',
+        redFlagsTitle: 'Красные флаги',
+        safeSignalsTitle: 'Положительные признаки',
+        questionsTitle: '5 вопросов рекрутеру',
+        sourcesTitle: 'Источники проверки',
+        reportAdBtn: 'Сообщить об объявлении',
+        copyResultBtn: 'Копировать разбор',
+        baseTitle: 'База и реестры',
+        baseSubtitle: 'Проверяйте лицензии агентств и ищите сигналы о мошенниках.',
+        baseSearchPlaceholder: 'Поиск по номеру, агентству или стране...',
+        filterAll: 'Все',
+        filterOfficial: 'Официальные реестры',
+        filterAlerts: 'Сигналы сообщества',
+        officialRegistriesTitle: 'Официальные реестры и программы',
+        communityAlertsTitle: 'Сигналы сообщества',
+        addAlertLink: '+ Добавить сигнал',
+        rightsTitle: 'Гид по правам',
+        rightsSubtitle: 'Главные правила легальной работы по популярным странам.',
+        goldenRulesTitle: '5 главных правил до вылета',
+        sosTitle: 'SOS и жалоба',
+        sosSubtitle: 'Зафиксируйте подозрительный случай и получите проверенную помощь.',
+        sosStep1Title: 'Шаг 1. Что произошло?',
+        sosStep2Title: 'Шаг 2. Контакты посредника',
+        sosStep3Title: 'Шаг 3. Готовое обращение',
+        sosCountryLabel: 'Страна назначения',
+        sosContactLabel: 'Телефон, @Telegram, Instagram или название фирмы',
+        sosContactPlaceholder: 'Например: @visa_express_tj или +992...',
+        sosDetailsLabel: 'Краткое описание',
+        sosDetailsPlaceholder: 'Просили предоплату на карту, обещали работу по турвизе...',
+        skipBtn: 'Пропустить',
+        nextBtn: 'Далее',
+        backBtn: 'Назад',
+        sosSaveCopyBtn: 'Сохранить в базу и скопировать',
+        sosPrivacyNote: 'Отправляя форму, вы помогаете предупредить других. Ваши личные данные не публикуются.',
+        trustedHelpTitle: 'Надёжная помощь и порталы',
+        helpIomDesc: 'Консультации по безопасной миграции и поддержка граждан Таджикистана.',
+        helpMinTitle: 'Минтруд и Миграционная служба РТ',
+        helpMinDesc: 'Официальная проверка лицензий частных агентств и госпрограмм.',
+        helpEmergTitle: 'Экстренная помощь за рубежом',
+        helpEmergDesc: 'Если у вас отобрали паспорт или угрожают — звоните 112 (ЕС/РФ) или 999 (UK). Локальные горячие линии уточняются у менторов IOM.',
+        settingsTitle: 'Настройки ИИ',
+        apiKeyLabel: 'Gemini API Key (Google AI Studio)',
+        apiKeyHint: 'Хранится только в памяти вашего браузера.',
+        modelLabel: 'Модель Gemini',
+        groundingLabel: 'Поиск в интернете (Google Search)',
+        groundingSub: 'Проверяет фирмы и номера в реальном времени',
+        advancedProxyTitle: 'Продвинутое: Backend Proxy URL (после хакатона)',
+        advancedProxyHint: 'Вставьте URL Google Apps Script для публичной работы без ключа.',
+        saveBtn: 'Сохранить',
+        statusAiReady: 'Gemini AI подключён',
+        statusLocal: 'Локальный режим',
+        toastPhotoLoaded: 'Фото загружено',
+        toastCopied: 'Скопировано',
+        toastSaved: 'Жалоба сохранена',
+        toastSettingsSaved: 'Настройки сохранены',
+        toastEnterData: 'Вставьте текст или фото',
+        toastDeleted: 'Удалено',
+        issues: {
+          prepayment: 'Предоплата за визу',
+          fake: 'Фальшивая вакансия',
+          contract: 'Ловушка в договоре',
+          passport: 'Угроза изъятия паспорта'
+        }
+      },
+      tj: {
+        brandSub: 'Муҳоҷирати бехатар',
+        nav: { check: 'Санҷиш', base: 'Пойгоҳ', rights: 'Ҳуқуқ', sos: 'SOS' },
+        desktopBadge: 'Ҳифзи зеҳни сунъӣ барои муҳоҷирон',
+        heroTitle: 'Корро пеш аз қадами аввал санҷ',
+        heroSubtitle: 'Скриншоти эълон ё расми шартномаро бор кунед — хатарҳоро дар чанд сония меёбем.',
+        modeJob: 'Вакансия',
+        modeContract: 'Шартнома',
+        uploadBtnTitle: 'Боргузории скриншот ё расм',
+        uploadBtnSub: 'Telegram, Instagram, WhatsApp ё шартнома',
+        inputPlaceholder: 'Матни эълон, пайванд, рақами телефон ё шартҳои шартномаро гузоред...',
+        checkBtn: 'Ҳоло санҷидан',
+        checkingBtn: 'Таҳлил рафта истодааст...',
+        demoTitle: 'Намунаҳои зуди санҷиш',
+        demoTap: 'Бо 1 клик',
+        demoScam: 'Анбор дар Британия (£3200, пешпардохт $450)',
+        demoCaution: 'Шартномаи сохтмон (тарҳи маош, бе ИНН)',
+        demoSafe: 'Кори мавсимӣ UK (оператори расмӣ)',
+        emptyTitle: 'Натиҷа дар ин ҷо мебарояд',
+        emptyDesc: 'Матни эълонро ворид кунед ё скриншотро бор кунед. TrueStep нишонаҳои қаллобиро месанҷад ва саволҳои муҳимро барои миёнарав нишон медиҳад.',
+        emptyStep1: 'Светофори хатар 0–100%',
+        emptyStep2: 'Нишонаҳои хатар бо забони сода',
+        emptyStep3: '5 савол ба рекрутер',
+        loadingTitle: 'Эълон санҷида мешавад...',
+        loadingSub: 'Ҷустуҷӯи нишонаҳои фиреб ва санҷиши қоидаҳо',
+        riskLabel: 'хатар',
+        riskLow: 'Хатари паст',
+        riskMed: 'Санҷиш лозим',
+        riskHigh: 'Хатари баланд',
+        redFlagsTitle: 'Нишонаҳои хатар (Red Flags)',
+        safeSignalsTitle: 'Нишонаҳои мусбат',
+        questionsTitle: '5 савол ба рекрутер',
+        sourcesTitle: 'Сарчашмаҳои санҷиш',
+        reportAdBtn: 'Хабар додан дар бораи эълон',
+        copyResultBtn: 'Нусхабардории таҳлил',
+        baseTitle: 'Пойгоҳ ва феҳристҳо',
+        baseSubtitle: 'Иҷозатномаи агентиҳоро санҷед ва сигналҳои қаллобиро бинед.',
+        baseSearchPlaceholder: 'Ҷустуҷӯ бо рақам, агентӣ ё кишвар...',
+        filterAll: 'Ҳама',
+        filterOfficial: 'Феҳристҳои расмӣ',
+        filterAlerts: 'Сигналҳои ҷомеа',
+        officialRegistriesTitle: 'Феҳристҳо ва барномаҳои расмӣ',
+        communityAlertsTitle: 'Сигналҳои ҷомеа',
+        addAlertLink: '+ Илова кардан',
+        rightsTitle: 'Роҳнамои ҳуқуқ',
+        rightsSubtitle: 'Қоидаҳои асосии кори қонунӣ дар кишварҳои маъмул.',
+        goldenRulesTitle: '5 қоидаи асосӣ пеш аз сафар',
+        sosTitle: 'SOS ва шикоят',
+        sosSubtitle: 'Ҳолати шубҳанокро сабт кунед ва кумаки боэътимод гиред.',
+        sosStep1Title: 'Қадами 1. Чӣ рӯй дод?',
+        sosStep2Title: 'Қадами 2. Тамоси миёнарав',
+        sosStep3Title: 'Қадами 3. Муроҷиати тайёр',
+        sosCountryLabel: 'Кишвари таъинот',
+        sosContactLabel: 'Телефон, @Telegram, Instagram ё номи ширкат',
+        sosContactPlaceholder: 'Масалан: @visa_express_tj ё +992...',
+        sosDetailsLabel: 'Тавсифи кӯтоҳ',
+        sosDetailsPlaceholder: 'Пешпардохт ба корт талаб карданд, кори бе виза ваъда доданд...',
+        skipBtn: 'Гузаштан',
+        nextBtn: 'Баъдӣ',
+        backBtn: 'Бозгашт',
+        sosSaveCopyBtn: 'Сабт ба пойгоҳ ва нусхабардорӣ',
+        sosPrivacyNote: 'Бо фиристодани шакл шумо дигаронро огоҳ мекунед. Маълумоти шахсӣ нашр намешавад.',
+        trustedHelpTitle: 'Кумаки боэътимод ва порталҳо',
+        helpIomDesc: 'Машварат оид ба муҳоҷирати бехатар ва дастгирии шаҳрвандони Тоҷикистон.',
+        helpMinTitle: 'Вазорати меҳнат ва Хадамоти муҳоҷират',
+        helpMinDesc: 'Санҷиши расмии иҷозатномаи агентиҳои хусусӣ ва барномаҳои давлатӣ.',
+        helpEmergTitle: 'Кумаки фаврӣ дар хориҷа',
+        helpEmergDesc: 'Агар шиносномаро гирифтанд ё таҳдид мекунанд — ба 112 (ИА/ФР) ё 999 (UK) занг занед.',
+        settingsTitle: 'Танзимоти AI',
+        apiKeyLabel: 'Калиди Gemini API (Google AI Studio)',
+        apiKeyHint: 'Танҳо дар хотираи браузери шумо нигоҳ дошта мешавад.',
+        modelLabel: 'Модели Gemini',
+        groundingLabel: 'Ҷустуҷӯ дар интернет (Google Search)',
+        groundingSub: 'Ширкат ва рақамҳоро дар вақти воқеӣ месанҷад',
+        advancedProxyTitle: 'Иловагӣ: Backend Proxy URL (пас аз хакатон)',
+        advancedProxyHint: 'Пайванди Google Apps Script барои кори оммавӣ бе калид.',
+        saveBtn: 'Нигоҳ доштан',
+        statusAiReady: 'Gemini AI пайваст аст',
+        statusLocal: 'Реҷаи маҳаллӣ',
+        toastPhotoLoaded: 'Расм бор шуд',
+        toastCopied: 'Нусхабардорӣ шуд',
+        toastSaved: 'Шикоят сабт шуд',
+        toastSettingsSaved: 'Танзимот сабт шуд',
+        toastEnterData: 'Матн ё расм ворид кунед',
+        toastDeleted: 'Нест карда шуд',
+        issues: {
+          prepayment: 'Пешпардохт барои виза',
+          fake: 'Вакансияи қалбакӣ',
+          contract: 'Доми шартнома',
+          passport: 'Таҳдиди гирифтани шиноснома'
+        }
+      },
+      en: {
+        brandSub: 'Safe Migration',
+        nav: { check: 'Check', base: 'Base', rights: 'Rights', sos: 'SOS' },
+        desktopBadge: 'AI Protection for Migrant Workers',
+        heroTitle: 'Verify any job before you go',
+        heroSubtitle: 'Upload a job screenshot or contract photo — spot recruitment scams in seconds.',
+        modeJob: 'Job Offer',
+        modeContract: 'Contract',
+        uploadBtnTitle: 'Upload screenshot or photo',
+        uploadBtnSub: 'Telegram, Instagram, WhatsApp or contract',
+        inputPlaceholder: 'Paste job ad text, link, recruiter phone number, or contract terms...',
+        checkBtn: 'Check Now',
+        checkingBtn: 'Analyzing...',
+        demoTitle: 'Quick Demo Presets',
+        demoTap: '1-click test',
+        demoScam: 'UK Warehouse (£3,200/mo, $450 upfront fee)',
+        demoCaution: 'Construction Contract (deductions, no Tax ID)',
+        demoSafe: 'UK Seasonal Worker (official licensed scheme)',
+        emptyTitle: 'Analysis appears here',
+        emptyDesc: 'Paste a listing or upload a screenshot on the left. TrueStep checks scam patterns, contract traps, and suggests questions for the recruiter.',
+        emptyStep1: '0–100% Risk Gauge',
+        emptyStep2: 'Plain-language Red Flags',
+        emptyStep3: '5 Recruiter Questions',
+        loadingTitle: 'Scanning offer...',
+        loadingSub: 'Checking fraud signals and visa rules',
+        riskLabel: 'risk',
+        riskLow: 'Low Risk',
+        riskMed: 'Needs Check',
+        riskHigh: 'High Risk',
+        redFlagsTitle: 'Red Flags',
+        safeSignalsTitle: 'Positive Signals',
+        questionsTitle: '5 Questions for Recruiter',
+        sourcesTitle: 'Verification Sources',
+        reportAdBtn: 'Report this listing',
+        copyResultBtn: 'Copy analysis',
+        baseTitle: 'Registries & Alerts',
+        baseSubtitle: 'Verify agency licenses and search community scam reports.',
+        baseSearchPlaceholder: 'Search by phone, agency, or country...',
+        filterAll: 'All',
+        filterOfficial: 'Official Registries',
+        filterAlerts: 'Community Alerts',
+        officialRegistriesTitle: 'Official Registries & Programs',
+        communityAlertsTitle: 'Community Watchlist',
+        addAlertLink: '+ Report case',
+        rightsTitle: 'Migrant Rights Guide',
+        rightsSubtitle: 'Key legal rules for working safely in top destinations.',
+        goldenRulesTitle: '5 Golden Rules Before Departure',
+        sosTitle: 'SOS & Report',
+        sosSubtitle: 'Document a suspicious case and reach trusted support.',
+        sosStep1Title: 'Step 1. What happened?',
+        sosStep2Title: 'Step 2. Recruiter details',
+        sosStep3Title: 'Step 3. Ready-to-send report',
+        sosCountryLabel: 'Destination country',
+        sosContactLabel: 'Phone, @Telegram, Instagram, or agency name',
+        sosContactPlaceholder: 'e.g. @visa_express_tj or +992...',
+        sosDetailsLabel: 'Brief details',
+        sosDetailsPlaceholder: 'Asked for upfront card transfer, promised tourist visa work...',
+        skipBtn: 'Skip',
+        nextBtn: 'Next',
+        backBtn: 'Back',
+        sosSaveCopyBtn: 'Save to Base & Copy',
+        sosPrivacyNote: 'Submitting helps warn others. Your personal data is never published.',
+        trustedHelpTitle: 'Trusted Help & Portals',
+        helpIomDesc: 'Safe migration guidance and assistance for citizens of Tajikistan.',
+        helpMinTitle: 'Ministry of Labor & Migration Service RT',
+        helpMinDesc: 'Official agency license checks and state employment programs.',
+        helpEmergTitle: 'Emergency Abroad',
+        helpEmergDesc: 'If your passport is confiscated or you face threats, call 112 (EU/RU) or 999 (UK). Local hotlines can be added after IOM mentor review.',
+        settingsTitle: 'AI Settings',
+        apiKeyLabel: 'Gemini API Key (Google AI Studio)',
+        apiKeyHint: 'Stored locally in your browser only.',
+        modelLabel: 'Gemini Model',
+        groundingLabel: 'Web Search Grounding (Google Search)',
+        groundingSub: 'Verifies agencies and numbers in real time',
+        advancedProxyTitle: 'Advanced: Backend Proxy URL (Post-Hackathon)',
+        advancedProxyHint: 'Paste a Google Apps Script URL for public keyless use.',
+        saveBtn: 'Save',
+        statusAiReady: 'Gemini AI Ready',
+        statusLocal: 'Local Mode',
+        toastPhotoLoaded: 'Photo loaded',
+        toastCopied: 'Copied',
+        toastSaved: 'Report saved',
+        toastSettingsSaved: 'Settings saved',
+        toastEnterData: 'Add text or photo first',
+        toastDeleted: 'Deleted',
+        issues: {
+          prepayment: 'Upfront Visa Fee',
+          fake: 'Fake Job Listing',
+          contract: 'Contract Trap',
+          passport: 'Passport Threat'
+        }
+      }
+    };
+
+    // ==================== OFFICIAL REGISTRIES DATA ====================
+    const REGISTRIES = [
+      {
+        id: 'tj', featured: true, country: 'Таджикистан / Tajikistan',
+        title: { ru: 'ГУ «Агентство по трудоустройству за рубежом» / Минтруд РТ', tj: 'МД «Агентии бокортаъминкунӣ дар хориҷа» / Вазорати меҳнат', en: 'State Agency for Employment Abroad / Ministry of Labor RT' },
+        desc: { ru: 'Главный официальный канал проверки лицензий частных агентств и госпрограмм выезда из Таджикистана.', tj: 'Сарчашмаи расмии санҷиши иҷозатномаи агентиҳои хусусӣ ва барномаҳои давлатии сафар.', en: 'Primary official portal to verify private agency licenses and state-backed migration programs.' },
+        url: 'https://mehnat.tj', tag: 'mehnat.tj / migration.tj'
+      },
+      {
+        id: 'uk', featured: false, country: 'Великобритания / UK',
+        title: { ru: 'GOV.UK Register of Licensed Sponsors & GLAA', tj: 'Феҳристи расмии спонсорҳои UK (GOV.UK & GLAA)', en: 'GOV.UK Licensed Sponsors & GLAA Registry' },
+        desc: { ru: 'Проверьте, имеет ли британская компания право нанимать иностранцев и лицензию на сезонные работы.', tj: 'Санҷед, ки оё ширкати бритониёӣ ҳуқуқи киро кардани хориҷиёнро дорад.', en: 'Verify if a UK employer is legally licensed to sponsor foreign or seasonal workers.' },
+        url: 'https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers', tag: 'gov.uk'
+      },
+      {
+        id: 'kr', featured: false, country: 'Южная Корея / South Korea',
+        title: { ru: 'Программа EPS (Employment Permit System)', tj: 'Барномаи давлатии EPS (Кореяи Ҷанубӣ)', en: 'EPS Intergovernmental Program' },
+        desc: { ru: 'Трудоустройство идёт строго через госорганы и экзамен EPS-TOPIK. Частные посредники не могут продавать квоты.', tj: 'Кор танҳо тавассути мақомоти давлатӣ ва имтиҳони EPS-TOPIK. Миёнаравон квота фурӯхта наметавонанд.', en: 'Strictly intergovernmental via EPS-TOPIK exam. Private agencies cannot sell quotas.' },
+        url: 'https://www.eps.go.kr', tag: 'eps.go.kr'
+      },
+      {
+        id: 'eu', featured: false, country: 'Польша / ЕС (EU)',
+        title: { ru: 'Реестры KRAZ и KRS (Польша)', tj: 'Феҳристҳои KRAZ ва KRS (Лаҳистон / ИА)', en: 'KRAZ & KRS Official Registries (Poland / EU)' },
+        desc: { ru: 'Государственный реестр агентств занятости (KRAZ) и торговый реестр компаний (KRS) для проверки работодателя.', tj: 'Феҳристи давлатии агентиҳои шуғл (KRAZ) ва ширкатҳо (KRS) барои санҷиши корфармо.', en: 'Verify Polish employment agencies (KRAZ) and legal company registration (KRS).' },
+        url: 'https://stor.praca.gov.pl', tag: 'stor.praca.gov.pl'
+      },
+      {
+        id: 'ru', featured: false, country: 'Россия / Russia',
+        title: { ru: 'Портал «Работа России» и ЕГРЮЛ', tj: 'Портали «Работа России» ва ЕГРЮЛ', en: 'Trudvsem.ru & EGRUL Tax ID Check' },
+        desc: { ru: 'Проверяйте ИНН компании в реестре ФНС и сравнивайте условия с государственной базой вакансий.', tj: 'ИНН-и ширкатро дар феҳристи андоз санҷед ва шартҳоро бо базаи давлатӣ муқоиса кунед.', en: 'Check employer Tax ID (INN) in the official registry and compare with state listings.' },
+        url: 'https://trudvsem.ru', tag: 'trudvsem.ru'
+      }
+    ];
+
+    // ==================== EXAMPLE COMMUNITY ALERTS ====================
+    const SAMPLE_ALERTS = [
+      {
+        id: 'sample-1', isSample: true, country: 'UK', contact: '@visa_express_tj (пример)',
+        issue: 'prepayment',
+        details: { ru: 'Требовали $450 предоплаты на личную карту за «приглашение на склад в Лондоне» по туристической визе.', tj: 'Барои «даъватнома ба анбор дар Лондон» бо визаи сайёҳӣ $450 пешпардохт ба корт талаб карданд.', en: 'Demanded $450 upfront to a personal card for a "London warehouse invitation" on a tourist visa.' }
+      },
+      {
+        id: 'sample-2', isSample: true, country: 'KR', contact: 'Korea Quota Fast (пример)',
+        issue: 'fake',
+        details: { ru: 'Обещали «квоту в Корею без экзамена EPS-TOPIK» за $1200. Это гарантированный обман.', tj: 'Ваъдаи «квота ба Корея бе имтиҳони EPS-TOPIK» ба маблағи $1200. Ин қаллобии аниқ аст.', en: 'Promised a "Korea work quota without EPS-TOPIK exam" for $1,200. Guaranteed scam.' }
+      },
+      {
+        id: 'sample-3', isSample: true, country: 'RU', contact: 'СтройБригада WhatsApp (пример)',
+        issue: 'contract',
+        details: { ru: 'Отказывались назвать ИНН фирмы, предлагали подписать договор «уже на месте» и сдать паспорт прорабу.', tj: 'ИНН-и ширкатро нагуфтанд, шартномаро «дар ҷойи кор» ва супурдани шиносномаро талаб карданд.', en: 'Refused to share company Tax ID, insisted on signing contract on arrival and handing over passport.' }
+      }
+    ];
+
+    // ==================== COUNTRY RIGHTS GUIDES ====================
+    const COUNTRY_GUIDES = {
+      UK: {
+        name: { ru: 'Великобритания', tj: 'Британия', en: 'United Kingdom' },
+        visa: { ru: 'Seasonal Worker Visa или Skilled Worker Visa. Работа по туристической визе строго запрещена.', tj: 'Seasonal Worker Visa ё Skilled Worker Visa. Кор бо визаи сайёҳӣ қатъиян манъ аст.', en: 'Seasonal Worker or Skilled Worker Visa. Working on a visitor/tourist visa is strictly illegal.' },
+        fees: { ru: 'Лицензированные операторы НЕ имеют права брать комиссию за трудоустройство. Вы платите только официальный визовый сбор и билет.', tj: 'Операторони расмӣ ҲАҚ НАДОРАНД барои ёфтани кор пул гиранд. Танҳо боҷи расмии виза ва чипта.', en: 'Licensed operators CANNOT charge recruitment fees. You only pay the official visa fee and travel.' },
+        verify: { ru: 'Проверьте название компании в Register of Licensed Sponsors на GOV.UK и запросите номер CoS (Certificate of Sponsorship).', tj: 'Номи ширкатро дар GOV.UK санҷед ва рақами CoS (Certificate of Sponsorship) талаб кунед.', en: 'Check the sponsor on GOV.UK Register of Licensed Sponsors and verify your CoS number.' },
+        rights: { ru: 'Минимальная почасовая оплата гарантирована законом. Никто не имеет права забирать ваш паспорт.', tj: 'Музди ҳадди ақали соатбайъ бо қонун кафолат дода мешавад. Ҳеҷ кас ҳақ надорад шиносномаи шуморо гирад.', en: 'National Minimum Wage is guaranteed by law. Nobody is allowed to confiscate your passport.' }
+      },
+      RU: {
+        name: { ru: 'Россия', tj: 'Россия', en: 'Russia' },
+        visa: { ru: 'Въезд с целью «Работа» в миграционной карте + оформление патента в течение 30 дней и миграционный учёт.', tj: 'Дар корти муҳоҷират мақсад «Работа» + гирифтани патент дар давоми 30 рӯз ва қайди муҳоҷиратӣ.', en: 'Mark "Work" on migration card + obtain work patent within 30 days and register your stay.' },
+        fees: { ru: 'Оплачивайте госпошлины, медкомиссию и экзамен только в официальных ММЦ (например, Сахарово) по чеку.', tj: 'Боҷҳои давлатӣ, муоинаи тиббӣ ва имтиҳонро танҳо дар марказҳои расмӣ бо чек супоред.', en: 'Pay official fees, medical checks, and exams only at authorized migration centers with receipts.' },
+        verify: { ru: 'Запросите ИНН работодателя и проверьте компанию в ЕГРЮЛ. Требуйте письменный трудовой договор в 2 экземплярах.', tj: 'ИНН-и корфарморо пурсед ва дар ЕГРЮЛ санҷед. Шартномаи хаттӣ дар 2 нусха талаб кунед.', en: 'Ask for the employer Tax ID (INN), verify it in EGRUL, and sign a written contract in 2 copies.' },
+        rights: { ru: 'Договор должен указывать точную зарплату и график. Храните паспорт и копию договора всегда при себе.', tj: 'Дар шартнома маош ва реҷаи кор бояд аниқ бошад. Шиноснома ва нусхаи шартномаро ҳамеша бо худ нигоҳ доред.', en: 'Contract must specify exact salary and schedule. Always keep your passport and contract copy.' }
+      },
+      KR: {
+        name: { ru: 'Южная Корея', tj: 'Кореяи Ҷанубӣ', en: 'South Korea' },
+        visa: { ru: 'Рабочая виза E-9 оформляется исключительно через государственную систему EPS после сдачи экзамена EPS-TOPIK.', tj: 'Визаи кории E-9 танҳо тавассути низоми давлатии EPS пас аз имтиҳони EPS-TOPIK дода мешавад.', en: 'E-9 work visa is issued strictly through the intergovernmental EPS system after EPS-TOPIK.' },
+        fees: { ru: 'Любые предложения «купить квоту» или «ускорить выезд» через частного агента — 100% мошенничество.', tj: 'Ҳар гуна пешниҳоди «харидани квота» тавассути агенти хусусӣ — 100% қаллобӣ аст.', en: 'Any offer to "buy a quota" or "skip the exam" through a private agent is 100% fraud.' },
+        verify: { ru: 'Все этапы и статус контракта проверяются только через официальный сайт EPS и Минтруд РТ.', tj: 'Ҳамаи марҳилаҳо танҳо тавассути сомонаи расмии EPS ва Вазорати меҳнат санҷида мешаванд.', en: 'Track all steps and contracts exclusively via the official EPS portal and Ministry of Labor.' },
+        rights: { ru: 'Иностранные работники по E-9 имеют право на минимальную зарплату, страховку и защиту трудовых прав наравне с местными.', tj: 'Коргарони E-9 ба маоши ҳадди ақал, суғурта ва ҳифзи ҳуқуқи меҳнатӣ баробар бо маҳаллиён ҳуқуқ доранд.', en: 'E-9 workers are entitled to minimum wage, insurance, and equal labor law protection.' }
+      },
+      KZ: {
+        name: { ru: 'Казахстан', tj: 'Қазоқистон', en: 'Kazakhstan' },
+        visa: { ru: 'Уведомление о прибытии в течение 3 рабочих дней + РВП (разрешение на временное проживание) на основании трудового договора.', tj: 'Огоҳномаи воридшавӣ дар 3 рӯзи корӣ + РВП дар асоси шартномаи меҳнатӣ.', en: 'Arrival notification within 3 business days + Temporary Residence Permit (RVP) based on contract.' },
+        fees: { ru: 'Оформление РВП бесплатно. Не переводите деньги посредникам за «регистрацию без договора».', tj: 'Ба расмият даровардани РВП ройгон аст. Ба миёнаравон барои «қайди бе шартнома» пул надиҳед.', en: 'RVP issuance is free. Never pay intermediaries for fake registrations without a real contract.' },
+        verify: { ru: 'Проверьте БИН работодателя на портале eGov.kz и убедитесь, что договор внесён в систему ЕСУТД.', tj: 'БИН-и корфарморо дар eGov.kz санҷед ва боварӣ ҳосил кунед, ки шартнома дар ЕСУТД сабт шудааст.', en: 'Verify the employer BIN on eGov.kz and ensure your contract is registered in the unified HR system.' },
+        rights: { ru: 'Официальный договор защищает от невыплаты зарплаты. Паспорт остаётся только у вас.', tj: 'Шартномаи расмӣ аз напардохтани маош муҳофизат мекунад. Шиноснома танҳо дар дасти шумо мемонад.', en: 'An official registered contract protects your wages. Never hand over your passport.' }
+      },
+      EU: {
+        name: { ru: 'ЕС / ОАЭ', tj: 'ИА / АМА', en: 'EU / UAE' },
+        visa: { ru: 'Только национальная рабочая виза (D в ЕС) или Employment Visa (в ОАЭ). Работа по туристической визе грозит депортацией.', tj: 'Танҳо визаи миллии корӣ (D дар ИА) ё Employment Visa (дар АМА). Кор бо визаи сайёҳӣ хатари депортатсия дорад.', en: 'National work visa (Type D in EU) or Employment Visa (UAE) only. Tourist visa work risks deportation.' },
+        fees: { ru: 'В ОАЭ по закону все расходы на визу и найм оплачивает работодатель. В ЕС проверьте лицензию агентства в KRAZ.', tj: 'Дар АМА тибқи қонун хароҷоти визаро корфармо мепардозад. Дар ИА иҷозатномаро дар KRAZ санҷед.', en: 'In the UAE, employers must legally pay visa & recruitment costs. In the EU, verify agencies via KRAZ.' },
+        verify: { ru: 'Проверьте официальный сайт компании, корпоративную почту (не @gmail.com) и регистрацию юрлица.', tj: 'Сомонаи расмии ширкат, почтаи корпоративӣ (на @gmail.com) ва бақайдгириро санҷед.', en: 'Verify the official company website, corporate email domain (not @gmail.com), and business registry.' },
+        rights: { ru: 'Письменный договор на понятном языке до вылета. Изъятие паспорта работодателем незаконно и в ЕС, и в ОАЭ.', tj: 'Шартномаи хаттӣ бо забони фаҳмо пеш аз парвоз. Гирифтани шиноснома дар ИА ва АМА ғайриқонунӣ аст.', en: 'Written contract in a language you understand before departure. Passport retention is illegal in both EU and UAE.' }
+      }
+    };
+
+    const GOLDEN_RULES = {
+      ru: [
+        'Никаких предоплат на личную карту за «визу или бронь».',
+        'Никогда не отдавайте оригинал паспорта посреднику или работодателю.',
+        'Не соглашайтесь ехать работать по туристической визе.',
+        'Подписывайте договор до вылета и на понятном вам языке.',
+        'Оставьте семье копию паспорта, контакты работодателя и адрес.'
+      ],
+      tj: [
+        'Ҳеҷ гоҳ барои «виза ё ҷой» ба корти шахсӣ пешпардохт накунед.',
+        'Асли шиносномаро ба миёнарав ё корфармо насупоред.',
+        'Бо визаи сайёҳӣ барои кор кардан розӣ нашавед.',
+        'Шартномаро пеш аз парвоз ва бо забони фаҳмо имзо кунед.',
+        'Нусхаи шиноснома ва суроғаи корро ба оилаатон гузоред.'
+      ],
+      en: [
+        'Never send upfront fees to a personal card for a "visa or slot".',
+        'Never hand over your original passport to an agent or employer.',
+        'Never agree to travel for work on a tourist visa.',
+        'Sign a written contract in a language you understand before flying.',
+        'Leave a passport copy, employer details, and address with family.'
+      ]
+    };
+
+    // ==================== DEMO PRESETS ====================
+    const DEMO_PRESETS = {
+      scam: {
+        mode: 'job',
+        text: {
+          ru: 'СРОЧНО! Склад Amazon в Лондоне (UK). Зарплата £3200 в месяц + бесплатное жильё и билеты. Английский и опыт НЕ нужны, берём всех! Оформление за 5 дней по туристической визе, на месте переоформим. Осталось 2 места! Для брони приглашения переведите $450 на карту сегодня. Пишите только в WhatsApp: +44 7700 900123.',
+          tj: 'ФАВРӢ! Анбори Amazon дар Лондон (UK). Маош £3200 дар моҳ + хона ва чипта ройгон. Забони англисӣ ва таҷриба ЛОЗИМ НЕСТ! Бо визаи сайёҳӣ дар 5 рӯз, дар ҷойи кор иваз мекунем. 2 ҷой монд! Барои даъватнома имрӯз $450 ба корт гузаронед. Танҳо дар WhatsApp нависед: +44 7700 900123.',
+          en: 'URGENT! Amazon Warehouse in London (UK). Salary £3,200/month + free housing & flights. No English or experience needed! Fast 5-day processing on a tourist visa, we will switch it on arrival. Only 2 spots left! Transfer $450 to our card today for your invitation. WhatsApp only: +44 7700 900123.'
+        }
+      },
+      caution: {
+        mode: 'contract',
+        text: {
+          ru: 'Трудовой договор (строительные работы). Работодатель: ООО «СтройМастер» (ИНН и юридический адрес не указаны). Оклад: от 70 000 до 140 000 руб. по решению бригадира. Работник обязуется выполнять любые другие работы по требованию руководства. Стоимость проживания, спецодежды и авиабилета удерживается из первых трёх зарплат.',
+          tj: 'Шартномаи меҳнатӣ (корҳои сохтмонӣ). Корфармо: ҶДММ «СтройМастер» (ИНН ва суроға нишон дода нашудааст). Маош: аз 70 000 то 140 000 рубл бо қарори бригадир. Коргар вазифадор аст ҳама гуна кори дигарро бо талаби роҳбарият иҷро кунад. Пули хона ва чипта аз 3 маоши аввал тарҳ карда мешавад.',
+          en: 'Employment Contract (Construction). Employer: StroyMaster LLC (Tax ID and legal address omitted). Salary: 70,000–140,000 RUB at foreman discretion. Worker agrees to perform any other tasks requested by management. Costs of housing, uniform, and flight tickets will be deducted from the first three salaries.'
+        }
+      },
+      safe: {
+        mode: 'job',
+        text: {
+          ru: 'Официальный набор по программе UK Seasonal Worker Visa (сельское хозяйство, сбор ягод). Лицензированный оператор из реестра GOV.UK (GLAA). Оплата по закону Великобритании (£11.44+/час), официальный письменный договор до вылета. Комиссия за трудоустройство 0$ (запрещена законом). Оплата только официального визового сбора на сайте GOV.UK.',
+          tj: 'Қабули расмӣ бо барномаи UK Seasonal Worker Visa (кишоварзӣ). Оператори дорои иҷозатнома аз феҳристи GOV.UK (GLAA). Маош тибқи қонуни Британия (£11.44+/соат), шартномаи расмии хаттӣ пеш аз парвоз. Комиссия барои кор 0$. Пардохт танҳо боҷи расмии виза дар сомонаи GOV.UK.',
+          en: 'Official recruitment under the UK Seasonal Worker Visa scheme (agriculture). Licensed GOV.UK & GLAA operator. Legal UK hourly pay (£11.44+/hr), written contract provided before departure. Zero recruitment fees ($0, prohibited by law). Applicants only pay the official visa fee directly on GOV.UK.'
+        }
+      }
+    };
+
+    // ==================== SMART LOCAL HEURISTIC ANALYZER ====================
+    function runLocalHeuristic(text, mode, hasImage) {
+      const lower = (text || '').toLowerCase();
+      const lang = state.lang;
+      let score = 18;
+      const redFlags = [];
+      const safeSignals = [];
+
+      const rules = [
+        {
+          re: /предоплат|на карту|переведите|перевод|пешпардохт|ба корт|upfront|transfer.*card|fee.*invitation|\$\d{3,4}|450|1200/i,
+          weight: 35,
+          msg: {
+            ru: 'Требование предоплаты (особенно на личную карту) — главный признак мошенничества.',
+            tj: 'Талаби пешпардохт (махсусан ба корти шахсӣ) — нишонаи асосии қаллобӣ аст.',
+            en: 'Demanding upfront payment (especially to a personal card) is the #1 recruitment scam indicator.'
+          }
+        },
+        {
+          re: /туристическ|турвиз|на месте переоформ|визаи сайёҳӣ|tourist visa|visitor visa|switch.*arrival/i,
+          weight: 30,
+          msg: {
+            ru: 'Предложение работать по туристической визе незаконно и ведёт к депортации или эксплуатации.',
+            tj: 'Пешниҳоди кор бо визаи сайёҳӣ ғайриқонунӣ буда, боиси депортатсия мегардад.',
+            en: 'Working on a tourist visa is illegal and exposes you to deportation and exploitation.'
+          }
+        },
+        {
+          re: /паспорт.*сдат|забер|изъяти|шиноснома.*супор|hand.*passport|keep.*passport/i,
+          weight: 35,
+          msg: {
+            ru: 'Упоминание сдачи паспорта — серьёзный риск принудительного труда.',
+            tj: 'Талаби супурдани шиноснома — хатари ҷиддии меҳнати маҷбурӣ аст.',
+            en: 'Requesting to hold your passport is a severe indicator of forced labor.'
+          }
+        },
+        {
+          re: /не нужны|без опыта|берём всех|лозим нест|бе имтиҳон|no english|no experience|without.*exam/i,
+          weight: 18,
+          msg: {
+            ru: 'Обещание высокой зарплаты без знания языка, опыта или экзаменов выглядит нереалистично.',
+            tj: 'Ваъдаи маоши баланд бе забон, таҷриба ё имтиҳон ғайривоқеӣ менамояд.',
+            en: 'High pay promised with no language, experience, or required exams is unrealistic.'
+          }
+        },
+        {
+          re: /срочно|осталось.*мест|сегодня|фаврӣ|ҷой монд|urgent|spots left|today only/i,
+          weight: 12,
+          msg: {
+            ru: 'Искусственная спешка («осталось 2 места, оплатите сегодня») используется, чтобы вы не успели проверить фирму.',
+            tj: 'Шитобкории сунъӣ («2 ҷой монд, имрӯз супоред») барои фиреб истифода мешавад.',
+            en: 'Artificial urgency ("only 2 spots left, pay today") pressures you to skip verification.'
+          }
+        },
+        {
+          re: /удержива|вычет|любые другие работы|не указан|тарҳ карда|ҳама гуна кор|deducted|any other tasks|omitted/i,
+          weight: 28,
+          msg: {
+            ru: 'Опасные пункты договора: вычеты из зарплаты, размытые обязанности или отсутствие реквизитов (ИНН).',
+            tj: 'Шартҳои хатарноки шартнома: тарҳ аз маош, вазифаҳои норавшан ё набудани ИНН.',
+            en: 'Risky contract terms: salary deductions, vague "any other tasks" clauses, or missing Tax ID.'
+          }
+        },
+        {
+          re: /только в whatsapp|whatsapp only|@gmail\.com|@mail\.ru|танҳо дар whatsapp/i,
+          weight: 10,
+          msg: {
+            ru: 'Связь только через личный мессенджер или бесплатную почту без официального сайта компании.',
+            tj: 'Тамос танҳо тавассути мессенҷери шахсӣ бидуни сомонаи расмии ширкат.',
+            en: 'Recruiting exclusively via personal messaging apps or free email without an official domain.'
+          }
+        }
+      ];
+
+      const safeRules = [
+        {
+          re: /gov\.uk|glaa|eps|kraz|mehnat\.tj|лицензированный оператор|официальный набор|zero recruitment|0\$/i,
+          weight: -20,
+          msg: {
+            ru: 'Упомянута официальная государственная программа или лицензированный реестр.',
+            tj: 'Барномаи расмии давлатӣ ё феҳристи иҷозатномадор зикр шудааст.',
+            en: 'References an official government program or licensed sponsor registry.'
+          }
+        },
+        {
+          re: /письменный договор до вылета|шартномаи расмии хаттӣ|written contract.*before/i,
+          weight: -10,
+          msg: {
+            ru: 'Предусмотрен письменный трудовой договор до вылета.',
+            tj: 'Шартномаи хаттии меҳнатӣ пеш аз парвоз пешбинӣ шудааст.',
+            en: 'Provides a written employment contract prior to departure.'
+          }
+        }
+      ];
+
+      rules.forEach(r => {
+        if (r.re.test(lower)) {
+          score += r.weight;
+          redFlags.push(r.msg[lang]);
+        }
+      });
+
+      safeRules.forEach(r => {
+        if (r.re.test(lower)) {
+          score += r.weight;
+          safeSignals.push(r.msg[lang]);
+        }
+      });
+
+      if (hasImage && !text.trim()) {
+        score = 52;
+        redFlags.push(
+          lang === 'tj' ? 'Барои таҳлили пурраи матни расм калиди Gemini API-ро дар танзимот ворид кунед.' :
+          lang === 'en' ? 'Add a Gemini API key in Settings for full OCR and visual analysis of this photo.' :
+          'Для полного распознавания текста на фото добавьте ключ Gemini API в настройках.'
+        );
+      }
+
+      score = Math.max(5, Math.min(96, score));
+      const risk_level = score >= 65 ? 'high' : score >= 35 ? 'medium' : 'low';
+
+      const summaries = {
+        high: {
+          ru: 'Обнаружены серьёзные признаки мошеннической схемы. Не переводите деньги и не отправляйте документы этому контакту.',
+          tj: 'Нишонаҳои ҷиддии қаллобӣ ошкор шуданд. Пул нафиристед ва ҳуҷҷатҳоро надиҳед.',
+          en: 'Strong indicators of recruitment fraud detected. Do not send money or personal documents to this contact.'
+        },
+        medium: {
+          ru: 'Есть спорные или неполные условия. Перед подписанием или поездкой обязательно проверьте работодателя и уточните детали.',
+          tj: 'Шартҳои норавшан мавҷуданд. Пеш аз имзо ё сафар корфарморо ҳатман санҷед.',
+          en: 'Several unclear or risky terms found. Verify the employer and clarify all contract details before proceeding.'
+        },
+        low: {
+          ru: 'Явных признаков мошенничества не найдено, условия выглядят корректно. Всё равно перепроверьте лицензию на официальном сайте.',
+          tj: 'Нишонаҳои ошкори қаллобӣ ёфт нашуд. Бо вуҷуди ин, иҷозатномаро дар сомонаи расмӣ санҷед.',
+          en: 'No obvious scam patterns found and terms look standard. Still double-check the license on the official portal.'
+        }
+      };
+
+      const questions = lang === 'tj' ? [
+        { q: 'Номи пурраи ҳуқуқии ширкат ва рақами иҷозатнома (ИНН/GLAA) кадом аст?', danger_hint: 'Хатар: агар аз додани рақам саркашӣ кунанд.' },
+        { q: 'Кор бо кадом навъи виза ба расмият дароварда мешавад?', danger_hint: 'Хатар: агар визаи сайёҳӣ ё «дар ҷояш иваз мекунем» гӯянд.' },
+        { q: 'Оё барои даъватнома ё ҷой пешпардохт талаб мешавад?', danger_hint: 'Хатар: талаби пул ба корти шахсӣ.' },
+        { q: 'Оё нусхаи шартномаро бо забони фаҳмо пеш аз парвоз мефиристед?', danger_hint: 'Хатар: «шартномаро дар ҷойи кор имзо мекунед».' },
+        { q: 'Шиносномаи ман дар дасти кӣ мемонад?', danger_hint: 'Хатар: талаби супурдани шиноснома ба корфармо.' }
+      ] : lang === 'en' ? [
+        { q: 'What is the full legal name of the employer and license/Tax ID?', danger_hint: 'Red flag: refusing to share verifiable details.' },
+        { q: 'What exact visa type will be issued for this job?', danger_hint: 'Red flag: tourist visa or "switch on arrival".' },
+        { q: 'Are there any upfront fees paid to a personal card or agent?', danger_hint: 'Red flag: any prepayment before official visa.' },
+        { q: 'Can you send the written contract in my language before departure?', danger_hint: 'Red flag: "you will sign it after arriving".' },
+        { q: 'Who keeps my original passport during employment?', danger_hint: 'Red flag: employer or agent asking to hold it.' }
+      ] : [
+        { q: 'Назовите точное юрлицо работодателя и номер лицензии (ИНН / GLAA / KRAZ)?', danger_hint: 'Опасно: уходят от ответа или скрывают название.' },
+        { q: 'По какому точно типу визы оформляется выезд?', danger_hint: 'Опасно: предлагают туристическую визу или «переоформим на месте».' },
+        { q: 'Нужно ли переводить предоплату на карту за приглашение или бронь?', danger_hint: 'Опасно: любая предоплата на личную карту.' },
+        { q: 'Пришлёте ли вы текст договора на понятном языке до вылета?', danger_hint: 'Опасно: «подпишете уже по прилёту».' },
+        { q: 'Остаётся ли мой паспорт всегда у меня на руках?', danger_hint: 'Опасно: просят сдать паспорт на хранение.' }
+      ];
+
+      return {
+        risk_score: score,
+        risk_level,
+        summary: summaries[risk_level][lang],
+        red_flags: redFlags,
+        safe_signals: safeSignals,
+        questions,
+        sources: [],
+        engine: I18N[lang].statusLocal
+      };
+    }
+
+    // ==================== GEMINI API CLIENT ====================
+    async function callGeminiAPI(text, mode, imageBase64, imageMime) {
+      const langNames = { ru: 'Russian', tj: 'Tajik (Cyrillic)', en: 'English' };
+      const targetLang = langNames[state.lang] || 'Russian';
+
+      const systemPrompt = `You are TrueStep, an expert safe-migration and anti-fraud analyst for citizens of Tajikistan and Central Asia seeking work abroad (UK, Russia, South Korea, Poland/EU, Kazakhstan, UAE).
+Analyze the provided ${mode === 'contract' ? 'employment contract' : 'job offer / recruiter message'} (text and/or image).
+Check for: upfront fees to personal cards, tourist-visa work schemes, fake quotas (e.g. Korea EPS without exam), passport confiscation risks, missing employer legal info/Tax ID, vague "any other tasks" clauses, unlawful salary deductions, unrealistic pay without language/experience.
+Respond ONLY with valid JSON (no markdown fences) in ${targetLang} matching this exact schema:
+{
+  "risk_score": number (0-100),
+  "risk_level": "low" | "medium" | "high",
+  "summary": "2-sentence plain-language verdict",
+  "red_flags": ["concise concrete red flag 1", "..."],
+  "safe_signals": ["concise positive sign if any"],
+  "questions": [{"q": "verification question", "danger_hint": "short red-flag answer hint"}]
+}
+Provide exactly 5 questions. Keep language simple, clear, and practical.`;
+
+      const userParts = [];
+      if (text && text.trim()) {
+        userParts.push({ text: `Analyze this ${mode}:\n${text.trim()}` });
+      } else {
+        userParts.push({ text: `Analyze this uploaded ${mode} image carefully. Extract key claims and evaluate safety.` });
+      }
+      if (imageBase64 && imageMime) {
+        userParts.push({ inline_data: { mime_type: imageMime, data: imageBase64 } });
+      }
+
+      const payload = {
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: userParts }],
+        generationConfig: { temperature: 0.2 }
+      };
+
+      // Option A: Post-hackathon Backend Proxy (Google Apps Script)
+      if (state.settings.proxyUrl) {
+        const res = await fetch(state.settings.proxyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ payload, model: state.settings.model, grounding: state.settings.grounding })
+        });
+        if (!res.ok) throw new Error('Proxy error');
+        const data = await res.json();
+        return parseGeminiResponse(data, 'TrueStep Cloud AI');
+      }
+
+      // Option B: Direct Gemini API with Model Cascade
+      const apiKey = state.settings.apiKey.trim();
+      if (!apiKey) return null;
+
+      const modelsToTry = state.settings.model === 'auto'
+        ? CONFIG.MODEL_CASCADE
+        : [state.settings.model, ...CONFIG.MODEL_CASCADE.filter(m => m !== state.settings.model)];
+
+      for (const model of modelsToTry) {
+        try {
+          const bodyWithTools = state.settings.grounding
+            ? { ...payload, tools: [{ google_search: {} }] }
+            : payload;
+
+          let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyWithTools)
+          });
+
+          // If grounding tool is rejected on this model/tier, retry cleanly without tools
+          if (!res.ok && state.settings.grounding && res.status === 400) {
+            res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          }
+
+          if (res.ok) {
+            const data = await res.json();
+            return parseGeminiResponse(data, `Gemini (${model})`);
+          }
+        } catch (err) {
+          // Try next model in cascade
+        }
+      }
+      throw new Error('All models failed');
+    }
+
+    function parseGeminiResponse(data, engineLabel) {
+      const candidate = data?.candidates?.[0];
+      const rawText = candidate?.content?.parts?.map(p => p.text || '').join('') || '';
+      const cleaned = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error('Invalid JSON');
+      const parsed = JSON.parse(jsonMatch[0]);
+
+      // Extract Google Search Grounding sources if present
+      const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+      const sources = chunks
+        .filter(c => c.web && c.web.uri)
+        .map(c => ({ title: c.web.title || c.web.uri, uri: c.web.uri }))
+        .slice(0, 5);
+
+      return {
+        risk_score: Math.max(0, Math.min(100, Number(parsed.risk_score) || 50)),
+        risk_level: ['low', 'medium', 'high'].includes(parsed.risk_level) ? parsed.risk_level : 'medium',
+        summary: parsed.summary || '',
+        red_flags: Array.isArray(parsed.red_flags) ? parsed.red_flags : [],
+        safe_signals: Array.isArray(parsed.safe_signals) ? parsed.safe_signals : [],
+        questions: Array.isArray(parsed.questions) ? parsed.questions.slice(0, 5) : [],
+        sources,
+        engine: engineLabel
+      };
+    }
+
+    // ==================== CORE ACTIONS ====================
+    async function runAnalysis() {
+      const text = document.getElementById('checkTextInput').value;
+      if (!text.trim() && !state.imageBase64) {
+        showToast(I18N[state.lang].toastEnterData);
+        return;
+      }
+
+      const btn = document.getElementById('analyzeBtn');
+      const btnText = document.getElementById('analyzeBtnText');
+      btn.disabled = true;
+      btnText.textContent = I18N[state.lang].checkingBtn;
+
+      document.getElementById('resultEmpty').classList.add('hidden');
+      document.getElementById('resultContent').classList.add('hidden');
+      document.getElementById('resultLoading').classList.remove('hidden');
+
+      let result = null;
+      try {
+        if (state.settings.apiKey || state.settings.proxyUrl) {
+          result = await callGeminiAPI(text, state.checkMode, state.imageBase64, state.imageMime);
+        }
+      } catch (e) {
+        result = null;
+      }
+
+      if (!result) {
+        // Brief smooth delay for UX clarity when running local analyzer
+        await new Promise(r => setTimeout(r, 450));
+        result = runLocalHeuristic(text, state.checkMode, Boolean(state.imageBase64));
+      }
+
+      state.lastResult = { ...result, rawText: text };
+      renderResult(result);
+
+      btn.disabled = false;
+      btnText.textContent = I18N[state.lang].checkBtn;
+
+      // Smooth scroll to result on mobile
+      if (window.innerWidth < 900) {
+        document.getElementById('resultColumn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function runDemo(type) {
+      const preset = DEMO_PRESETS[type];
+      if (!preset) return;
+      setCheckMode(preset.mode);
+      clearImage();
+      document.getElementById('checkTextInput').value = preset.text[state.lang];
+      runAnalysis();
+    }
+
+    function renderResult(res) {
+      document.getElementById('resultLoading').classList.add('hidden');
+      document.getElementById('resultEmpty').classList.add('hidden');
+      document.getElementById('resultContent').classList.remove('hidden');
+
+      const t = I18N[state.lang];
+      const circumference = 263.89;
+      const offset = circumference - (res.risk_score / 100) * circumference;
+      const circle = document.getElementById('gaugeCircle');
+
+      const colorMap = {
+        low: { stroke: '#10B981', pill: 'bg-emerald-50 text-emerald-700 border border-emerald-200', label: '🟢 ' + t.riskLow },
+        medium: { stroke: '#F59E0B', pill: 'bg-amber-50 text-amber-700 border border-amber-200', label: '🟡 ' + t.riskMed },
+        high: { stroke: '#DC2626', pill: 'bg-red-50 text-red-700 border border-red-200', label: '🔴 ' + t.riskHigh }
+      };
+      const cfg = colorMap[res.risk_level] || colorMap.medium;
+
+      circle.style.stroke = cfg.stroke;
+      // Trigger smooth gauge animation
+      circle.style.strokeDashoffset = circumference;
+      requestAnimationFrame(() => {
+        circle.style.strokeDashoffset = offset;
+      });
+
+      document.getElementById('gaugeScore').textContent = `${res.risk_score}%`;
+      const pill = document.getElementById('riskLevelPill');
+      pill.className = `px-3 py-1 rounded-full text-xs font-extrabold ${cfg.pill}`;
+      pill.textContent = cfg.label;
+      document.getElementById('resultEngineBadge').textContent = res.engine;
+      document.getElementById('resultSummary').textContent = res.summary;
+
+      // Red Flags
+      const rfBox = document.getElementById('redFlagsBox');
+      const rfList = document.getElementById('redFlagsList');
+      if (res.red_flags && res.red_flags.length) {
+        rfBox.classList.remove('hidden');
+        rfList.innerHTML = res.red_flags.map(f => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 mt-2 shrink-0"></span>
+            <span class="leading-snug">${escapeHtml(f)}</span>
+          </li>
+        `).join('');
+      } else {
+        rfBox.classList.add('hidden');
+      }
+
+      // Safe Signals
+      const sfBox = document.getElementById('safeSignalsBox');
+      const sfList = document.getElementById('safeSignalsList');
+      if (res.safe_signals && res.safe_signals.length) {
+        sfBox.classList.remove('hidden');
+        sfList.innerHTML = res.safe_signals.map(s => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+            <span class="leading-snug">${escapeHtml(s)}</span>
+          </li>
+        `).join('');
+      } else {
+        sfBox.classList.add('hidden');
+      }
+
+      // Questions
+      const qList = document.getElementById('questionsList');
+      qList.innerHTML = (res.questions || []).map((item, idx) => `
+        <div class="py-3 first:pt-0 last:pb-0">
+          <div class="text-sm font-bold text-forest">${idx + 1}. ${escapeHtml(item.q)}</div>
+          <div class="text-xs text-slateGreen mt-0.5">${escapeHtml(item.danger_hint || '')}</div>
+        </div>
+      `).join('');
+
+      // Grounding Sources
+      const srcBox = document.getElementById('sourcesBox');
+      const srcList = document.getElementById('sourcesList');
+      if (res.sources && res.sources.length) {
+        srcBox.classList.remove('hidden');
+        srcList.innerHTML = res.sources.map(s => `
+          <a href="${escapeAttr(s.uri)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-surface border border-borderSoft text-xs font-semibold text-emeraldBrand hover:border-emeraldBrand transition truncate max-w-[220px]">
+            ${escapeHtml(s.title)} ↗
+          </a>
+        `).join('');
+      } else {
+        srcBox.classList.add('hidden');
+      }
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        document.getElementById('imagePreview').src = dataUrl;
+        document.getElementById('imagePreviewWrap').classList.remove('hidden');
+        const parts = dataUrl.split(',');
+        state.imageMime = file.type || 'image/jpeg';
+        state.imageBase64 = parts[1];
+        showToast(I18N[state.lang].toastPhotoLoaded);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      state.imageBase64 = null;
+      state.imageMime = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('imagePreviewWrap').classList.add('hidden');
+    }
+
+    function copyResult() {
+      if (!state.lastResult) return;
+      const r = state.lastResult;
+      const text = `TrueStep (${r.risk_score}%)\n${r.summary}\n\n${r.red_flags.map(f => '- ' + f).join('\n')}`;
+      copyToClipboard(text);
+      showToast(I18N[state.lang].toastCopied);
+    }
+
+    function reportFromResult() {
+      if (state.lastResult?.rawText) {
+        document.getElementById('sosDetails').value = state.lastResult.rawText.slice(0, 260);
+        const phoneMatch = state.lastResult.rawText.match(/(\+?\d[\d\s\-]{8,16}|@[a-zA-Z0-9_]{3,})/);
+        if (phoneMatch) document.getElementById('sosContact').value = phoneMatch[0].trim();
+      }
+      switchTab('sos');
+      goSosStep(1);
+    }
+
+    // ==================== TAB 2: BASE RENDER ====================
+    function setBaseFilter(filter) {
+      state.baseFilter = filter;
+      renderBase();
+    }
+
+    function renderBase() {
+      const q = (document.getElementById('baseSearchInput').value || '').toLowerCase().trim();
+      const lang = state.lang;
+
+      // Update filter pills
+      document.querySelectorAll('.base-filter-btn').forEach(btn => {
+        const active = btn.dataset.baseFilter === state.baseFilter;
+        btn.className = `base-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active ? 'bg-emeraldBrand text-white' : 'bg-surface text-slateGreen border border-borderSoft'
+        }`;
+      });
+
+      const showOfficial = state.baseFilter === 'all' || state.baseFilter === 'official';
+      const showAlerts = state.baseFilter === 'all' || state.baseFilter === 'alerts';
+
+      document.getElementById('officialSection').classList.toggle('hidden', !showOfficial);
+      document.getElementById('alertsSection').classList.toggle('hidden', !showAlerts);
+
+      if (showOfficial) {
+        const filtered = REGISTRIES.filter(r =>
+          !q || r.country.toLowerCase().includes(q) || r.title[lang].toLowerCase().includes(q) || r.desc[lang].toLowerCase().includes(q)
+        );
+        document.getElementById('registriesGrid').innerHTML = filtered.map(r => `
+          <a href="${r.url}" target="_blank" rel="noopener" class="${r.featured ? 'md:col-span-2 bg-mint/60 border-emeraldBrand/25' : 'bg-white border-borderSoft'} rounded-3xl p-5 border shadow-sm hover:border-emeraldBrand transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-full bg-white text-emeraldBrand text-[11px] font-extrabold border border-borderSoft">${escapeHtml(r.country)}</span>
+                <span class="text-xs font-bold text-slateGreen group-hover:text-emeraldBrand">${escapeHtml(r.tag)} ↗</span>
+              </div>
+              <h3 class="text-base font-extrabold text-forest mb-1.5">${escapeHtml(r.title[lang])}</h3>
+              <p class="text-xs text-slateGreen leading-relaxed">${escapeHtml(r.desc[lang])}</p>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      if (showAlerts) {
+        const allAlerts = [...state.userReports, ...SAMPLE_ALERTS].filter(a => {
+          const det = typeof a.details === 'string' ? a.details : a.details[lang];
+          return !q || (a.contact || '').toLowerCase().includes(q) || (a.country || '').toLowerCase().includes(q) || det.toLowerCase().includes(q);
+        });
+
+        document.getElementById('alertsList').innerHTML = allAlerts.map(a => {
+          const det = typeof a.details === 'string' ? a.details : a.details[lang];
+          const issueText = I18N[lang].issues[a.issue] || a.issue;
+          return `
+            <div class="bg-white rounded-3xl p-4 border border-borderSoft shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold">${escapeHtml(issueText)}</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold text-slateGreen">${escapeHtml(a.country)}</span>
+                  ${!a.isSample ? `<button onclick="deleteUserReport('${a.id}')" class="text-xs text-slateGreen hover:text-red-600 font-bold">×</button>` : ''}
+                </div>
+              </div>
+              <div class="text-sm font-extrabold text-forest mb-1">${escapeHtml(a.contact || '—')}</div>
+              <p class="text-xs text-slateGreen leading-relaxed">${escapeHtml(det)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function deleteUserReport(id) {
+      state.userReports = state.userReports.filter(r => r.id !== id);
+      localStorage.setItem('truestep_reports', JSON.stringify(state.userReports));
+      renderBase();
+      showToast(I18N[state.lang].toastDeleted);
+    }
+
+    // ==================== TAB 3: RIGHTS RENDER ====================
+    function renderRights() {
+      const lang = state.lang;
+      const keys = Object.keys(COUNTRY_GUIDES);
+
+      document.getElementById('countryPills').innerHTML = keys.map(k => {
+        const active = k === state.selectedCountry;
+        return `
+          <button onclick="selectCountry('${k}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+            active ? 'bg-emeraldBrand text-white shadow-sm' : 'bg-white text-forest border border-borderSoft hover:border-emeraldBrand'
+          }">${escapeHtml(COUNTRY_GUIDES[k].name[lang])}</button>
+        `;
+      }).join('');
+
+      const g = COUNTRY_GUIDES[state.selectedCountry];
+      const labels = lang === 'tj'
+        ? { visa: 'Виза ва иҷозат', fees: 'Хароҷоти қонунӣ ва манъшуда', verify: 'Санҷиши корфармо', rights: 'Ҳуқуқҳои асосии шумо' }
+        : lang === 'en'
+        ? { visa: 'Required Visa / Permit', fees: 'Legitimate vs Illegal Fees', verify: 'Employer Verification', rights: 'Core Migrant Rights' }
+        : { visa: 'Нужная виза / разрешение', fees: 'Реальные расходы vs обман', verify: 'Проверка работодателя', rights: 'Базовые права мигранта' };
+
+      document.getElementById('countryGuideGrid').innerHTML = `
+        <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+          <div class="text-xs font-extrabold text-emeraldBrand uppercase tracking-wider mb-1.5">${labels.visa}</div>
+          <p class="text-sm text-forest leading-relaxed">${escapeHtml(g.visa[lang])}</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+          <div class="text-xs font-extrabold text-amber-600 uppercase tracking-wider mb-1.5">${labels.fees}</div>
+          <p class="text-sm text-forest leading-relaxed">${escapeHtml(g.fees[lang])}</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-sm">
+          <div class="text-xs font-extrabold text-emeraldBrand uppercase tracking-wider mb-1.5">${labels.verify}</div>
+          <p class="text-sm text-forest leading-relaxed">${escapeHtml(g.verify[lang])}</p>
+        </div>
+        <div class="bg-mint/60 rounded-3xl p-5 border border-emeraldBrand/20 shadow-sm">
+          <div class="text-xs font-extrabold text-forest uppercase tracking-wider mb-1.5">${labels.rights}</div>
+          <p class="text-sm text-forest leading-relaxed font-medium">${escapeHtml(g.rights[lang])}</p>
+        </div>
+      `;
+
+      document.getElementById('goldenRulesList').innerHTML = GOLDEN_RULES[lang].map((rule, i) => `
+        <div class="p-3.5 rounded-2xl bg-surface border border-borderSoft">
+          <div class="text-xs font-extrabold text-emeraldBrand mb-1">0${i + 1}</div>
+          <div class="text-xs font-semibold text-forest leading-snug">${escapeHtml(rule)}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectCountry(k) {
+      state.selectedCountry = k;
+      renderRights();
+    }
+
+    // ==================== TAB 4: SOS WIZARD ====================
+    function renderIssueChips() {
+      const issues = I18N[state.lang].issues;
+      document.getElementById('issueChips').innerHTML = Object.entries(issues).map(([key, label]) => {
+        const active = state.sosIssue === key;
+        return `
+          <button type="button" onclick="selectSosIssue('${key}')" class="p-3 rounded-2xl text-xs font-bold text-left border transition ${
+            active ? 'bg-mint border-emeraldBrand text-emeraldBrand' : 'bg-surface border-borderSoft text-forest hover:border-emeraldBrand/50'
+          }">${escapeHtml(label)}</button>
+        `;
+      }).join('');
+    }
+
+    function selectSosIssue(key) {
+      state.sosIssue = key;
+      renderIssueChips();
+    }
+
+    function goSosStep(step) {
+      state.sosStep = step;
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`sosStep${n}`).classList.toggle('hidden', n !== step);
+        const dot = document.getElementById(`stepDot${n}`);
+        if (n < step) {
+          dot.className = 'w-8 h-8 rounded-full bg-emeraldBrand text-white flex items-center justify-center text-xs font-extrabold';
+          dot.innerHTML = '✓';
+        } else if (n === step) {
+          dot.className = 'w-8 h-8 rounded-full bg-emeraldBrand text-white flex items-center justify-center text-xs font-extrabold ring-4 ring-mint';
+          dot.textContent = n;
+        } else {
+          dot.className = 'w-8 h-8 rounded-full bg-surface border border-borderSoft text-slateGreen flex items-center justify-center text-xs font-extrabold';
+          dot.textContent = n;
+        }
+      });
+      document.getElementById('stepLine1').className = `flex-1 h-0.5 mx-2 ${step > 1 ? 'bg-emeraldBrand' : 'bg-borderSoft'}`;
+      document.getElementById('stepLine2').className = `flex-1 h-0.5 mx-2 ${step > 2 ? 'bg-emeraldBrand' : 'bg-borderSoft'}`;
+
+      if (step === 3) {
+        document.getElementById('sosPreviewText').textContent = buildSosReportText();
+      }
+    }
+
+    function buildSosReportText() {
+      const issueLabel = I18N[state.lang].issues[state.sosIssue];
+      const country = document.getElementById('sosCountry').value;
+      const contact = document.getElementById('sosContact').value.trim() || '—';
+      const details = document.getElementById('sosDetails').value.trim() || '—';
+      return `[TrueStep Report]\nType: ${issueLabel}\nCountry: ${country}\nRecruiter/Contact: ${contact}\nDetails: ${details}`;
+    }
+
+    function saveAndCopyReport() {
+      const report = {
+        id: 'rep-' + Date.now(),
+        isSample: false,
+        issue: state.sosIssue,
+        country: document.getElementById('sosCountry').value,
+        contact: document.getElementById('sosContact').value.trim() || 'Unknown contact',
+        details: document.getElementById('sosDetails').value.trim() || I18N[state.lang].issues[state.sosIssue]
+      };
+      state.userReports.unshift(report);
+      localStorage.setItem('truestep_reports', JSON.stringify(state.userReports));
+      copyToClipboard(buildSosReportText());
+      renderBase();
+      showToast(I18N[state.lang].toastSaved);
+    }
+
+    function shareReportWhatsApp() {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildSosReportText())}`, '_blank', 'noopener');
+    }
+
+    function shareReportEmail() {
+      window.location.href = `mailto:?subject=${encodeURIComponent('TrueStep Suspicious Job Report')}&body=${encodeURIComponent(buildSosReportText())}`;
+    }
+
+    // ==================== NAVIGATION, LANGUAGE & SETTINGS ====================
+    function switchTab(tab) {
+      state.tab = tab;
+      ['check', 'base', 'rights', 'sos'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+
+      // Mobile compact header shown on non-Check tabs
+      const mobHeader = document.getElementById('mobileCompactHeader');
+      mobHeader.classList.toggle('hidden', tab === 'check');
+
+      // Update desktop nav active state
+      document.querySelectorAll('.nav-desk-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.className = `nav-desk-btn px-4 py-1.5 rounded-full text-sm font-bold transition-all ${
+          active ? 'bg-emeraldBrand text-white shadow-sm' : 'text-slateGreen hover:text-forest'
+        }`;
+      });
+
+      // Update mobile iOS dock active state
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.mobNav === tab;
+        btn.className = `mob-nav-btn flex flex-col items-center justify-center py-1 rounded-full transition ${
+          active ? 'text-emeraldBrand' : 'text-slateGreen'
+        }`;
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCheckMode(mode) {
+      state.checkMode = mode;
+      const jobBtn = document.getElementById('modeJobBtn');
+      const conBtn = document.getElementById('modeContractBtn');
+      jobBtn.className = `py-2 rounded-xl text-sm font-bold transition ${mode === 'job' ? 'bg-white text-emeraldBrand shadow-sm' : 'text-slateGreen'}`;
+      conBtn.className = `py-2 rounded-xl text-sm font-bold transition ${mode === 'contract' ? 'bg-white text-emeraldBrand shadow-sm' : 'text-slateGreen'}`;
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      localStorage.setItem('truestep_lang', lang);
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      // Nav labels
+      document.querySelectorAll('[data-nav]').forEach(el => { el.textContent = t.nav[el.dataset.nav]; });
+      document.querySelectorAll('[data-nav-label]').forEach(el => { el.textContent = t.nav[el.dataset.navLabel]; });
+
+      // Mode buttons
+      document.getElementById('modeJobBtn').textContent = t.modeJob;
+      document.getElementById('modeContractBtn').textContent = t.modeContract;
+
+      // Base filter labels
+      document.querySelector('[data-base-filter="all"]').textContent = t.filterAll;
+      document.querySelector('[data-base-filter="official"]').textContent = t.filterOfficial;
+      document.querySelector('[data-base-filter="alerts"]').textContent = t.filterAlerts;
+
+      // Language buttons highlight
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const active = b.dataset.langBtn === state.lang;
+        b.className = `lang-btn px-2.5 py-1 rounded-full transition ${active ? 'bg-emeraldBrand text-white' : 'text-slateGreen hover:text-forest'}`;
+      });
+      document.querySelectorAll('.lang-hero-btn').forEach(b => {
+        const active = b.dataset.langBtn === state.lang;
+        b.className = `lang-hero-btn px-2 py-1 rounded-full transition ${active ? 'bg-white text-emeraldBrand' : 'text-white/85'}`;
+      });
+
+      updateAiStatusIndicators();
+      renderBase();
+      renderRights();
+      renderIssueChips();
+      if (state.sosStep === 3) {
+        document.getElementById('sosPreviewText').textContent = buildSosReportText();
+      }
+    }
+
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = state.settings.apiKey;
+      document.getElementById('modelSelect').value = state.settings.model;
+      document.getElementById('groundingToggle').checked = state.settings.grounding;
+      document.getElementById('proxyUrlInput').value = state.settings.proxyUrl;
+      updateAiStatusIndicators();
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function toggleKeyVisibility() {
+      const inp = document.getElementById('apiKeyInput');
+      const eye = document.getElementById('keyEyeText');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        eye.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        eye.textContent = 'Show';
+      }
+    }
+
+    function saveSettings() {
+      state.settings.apiKey = document.getElementById('apiKeyInput').value.trim();
+      state.settings.model = document.getElementById('modelSelect').value;
+      state.settings.grounding = document.getElementById('groundingToggle').checked;
+      state.settings.proxyUrl = document.getElementById('proxyUrlInput').value.trim();
+
+      localStorage.setItem('truestep_api_key', state.settings.apiKey);
+      localStorage.setItem('truestep_model', state.settings.model);
+      localStorage.setItem('truestep_grounding', String(state.settings.grounding));
+      localStorage.setItem('truestep_proxy_url', state.settings.proxyUrl);
+
+      updateAiStatusIndicators();
+      closeSettings();
+      showToast(I18N[state.lang].toastSettingsSaved);
+    }
+
+    function updateAiStatusIndicators() {
+      const hasAi = Boolean(state.settings.apiKey || state.settings.proxyUrl);
+      const t = I18N[state.lang];
+      const dotColor = hasAi ? 'bg-emerald-500' : 'bg-amber-400';
+
+      document.getElementById('deskAiDot').className = `absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${dotColor}`;
+      document.querySelectorAll('.mobAiDot').forEach(d => {
+        d.className = `mobAiDot absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${dotColor}`;
+      });
+
+      const deskChip = document.getElementById('aiStatusChipDesk');
+      deskChip.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${hasAi ? t.statusAiReady : t.statusLocal}</span>`;
+
+      const modalPill = document.getElementById('modalStatusPill');
+      modalPill.className = `mb-4 px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-2 ${
+        hasAi ? 'bg-mint text-emeraldBrand' : 'bg-amber-50 text-amber-700'
+      }`;
+      modalPill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor}"></span><span>${hasAi ? t.statusAiReady : t.statusLocal}</span>`;
+    }
+
+    // ==================== UTILITIES ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/javascript:/gi, '');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      setCheckMode('job');
+      switchTab('check');
+      goSosStep(1);
+      applyTranslations();
+    });
+  </script>
+</body>
+</html>
